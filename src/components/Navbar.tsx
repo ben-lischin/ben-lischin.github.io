@@ -98,7 +98,7 @@ const Navbar = () => {
       <nav>
         <a
           href="#home"
-          className={`home${activeSection === "home" ? " active" : ""}`}
+          className={`home-button${activeSection === "home" ? " active" : ""}`}
           onClick={(e) => {
             e.preventDefault();
             handleClick("home");

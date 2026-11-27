@@ -190,7 +190,7 @@ nav a.section.active::before {
   background-color: var(--main-color);
 }
 
-nav a.home {
+nav a.home-button {
   border-radius: 50px;
   border: 2px solid transparent;
   background: var(--main-color);
@@ -200,7 +200,7 @@ nav a.home {
     border-color 0.5s,
     color 0.5s;
 }
-nav a.home.active {
+nav a.home-button.active {
   border-color: #fff;
   color: #fff;
 }
@@ -232,7 +232,7 @@ nav a.home.active {
   section h2.section {
     font-size: 50px;
   }
-  nav a.home {
+  nav a.home-button {
     font-size: 14px;
   }
   nav a.section {
@@ -1034,7 +1034,7 @@ footer {
     width: 100%;
     background-color: var(--main-color);
   }
-  nav a.home:hover {
+  nav a.home-button:hover {
     border-color: #fff;
     color: #fff;
   }
