@@ -35,7 +35,7 @@ const ExperienceBlock: React.FC<ExperienceBlockProps> = ({
                 setExpand(!expand);
                 return;
               }
-              var lock = !locked;
+              let lock = !locked;
               if ((e.target as HTMLElement).closest("span.expand")) {
                 lock = false;
               }
