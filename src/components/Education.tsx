@@ -42,7 +42,7 @@ const Education = () => {
                 Structures, Algorithms for Scalable Computing, Software
                 Engineering, Object-Oriented Design, Databases, Computer
                 Systems, Artificial Intelligence, iOS Development, Logic &
-                Computation, Theory of Comutation, Discrete Structures,
+                Computation, Theory of Computation, Discrete Structures,
                 Cybersecurity, Data Science
               </div>
               <div className="courses">

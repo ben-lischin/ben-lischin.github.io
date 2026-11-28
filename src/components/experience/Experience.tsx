@@ -31,9 +31,8 @@ const Experience = () => {
               <li>
                 Reengineered the email channel provider's sync send path
                 with concurrent batch sends, utilizing bulk queries and
-                session caching. Raised peak throughput 66% (15M → 25M
-                transmission/min) in load tests, and achieved 1.7x lower
-                p99 send latency.
+                session caching. Raised peak throughput 66% in load tests,
+                and achieved 1.7x lower p99 send latency.
               </li>
               <li>
                 Converted the account-to-sending-domain relationship from

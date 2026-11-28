@@ -81,7 +81,7 @@ const Sketching = () => {
         <p>
           Evaluated the precision, recall, update time, and space usage of the
           sketching algorithms against a ground truth hash table, ingesting a
-          Zipfian disitribution stream to model naturally occurring skewed
+          Zipfian distribution stream to model naturally occurring skewed
           frequencies.
         </p>
       </div>
