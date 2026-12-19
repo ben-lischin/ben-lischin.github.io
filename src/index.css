@@ -1099,9 +1099,81 @@ footer {
     transform: translateX(-50%) translateY(50%);
     box-shadow: 0 1px 1px #b4b4b4;
   }
+
+  a.note-link:hover .name {
+    background-position: 0 100%;
+  }
+  a.note-link:hover svg {
+    transform: translate(2px, -2px);
+  }
+  a.back-link:hover svg {
+    stroke: var(--main-color);
+    transform: translateX(-3px);
+  }
 }
 @media (max-width: 768px) and (hover: hover) {
   .timeline-block-left h3:hover {
     background-position: 0 100%;
+  }
+}
+
+/* 
+-------------
+|    NOTES   |
+-------------
+ */
+
+ul.notes-list {
+  list-style: none;
+  width: 60%;
+  margin: 50px auto 0;
+  padding: 0;
+  font-size: 16px;
+  li + li {
+    margin-top: 14px;
+  }
+}
+a.note-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  cursor: pointer;
+  .name {
+    color: #d1d1d1;
+  }
+  svg {
+    width: 14px;
+    height: 14px;
+    flex: none;
+    stroke: var(--main-color);
+    transition: transform 0.3s ease;
+  }
+}
+
+a.back-link {
+  position: fixed;
+  top: 22px;
+  left: 22px;
+  z-index: 3;
+  display: flex;
+  padding: 6px;
+  cursor: pointer;
+  svg {
+    width: 26px;
+    height: 26px;
+    stroke: #b4b4b4;
+    transition: stroke 0.3s ease, transform 0.3s ease;
+  }
+}
+
+@media (max-width: 768px) {
+  ul.notes-list {
+    width: 80%;
+  }
+}
+@media (max-width: 500px) {
+  ul.notes-list {
+    font-size: 14px;
   }
 }
