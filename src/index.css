@@ -1194,7 +1194,6 @@ a.notes-row {
   padding: 14px 22px;
   color: #d1d1d1;
   text-decoration: none;
-  cursor: pointer;
   transition: background-color 0.3s ease;
   .code {
     color: var(--main-color);
