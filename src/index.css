@@ -1138,10 +1138,10 @@ footer {
     transform: translate(2px, -2px);
   }
 
-  a.note-link:hover .name {
-    background-position: 0 100%;
+  a.notes-row:hover {
+    background-color: rgba(255, 255, 255, 0.04);
   }
-  a.note-link:hover svg {
+  a.notes-row:hover svg {
     transform: translate(2px, -2px);
   }
   a.back-link:hover svg {
@@ -1161,34 +1161,6 @@ footer {
 -------------
  */
 
-ul.notes-list {
-  list-style: none;
-  width: 60%;
-  margin: 50px auto 0;
-  padding: 0;
-  font-size: 16px;
-  li + li {
-    margin-top: 14px;
-  }
-}
-a.note-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  text-decoration: none;
-  cursor: pointer;
-  .name {
-    color: #d1d1d1;
-  }
-  svg {
-    width: 14px;
-    height: 14px;
-    flex: none;
-    stroke: var(--main-color);
-    transition: transform 0.3s ease;
-  }
-}
-
 a.back-link {
   position: fixed;
   top: 22px;
@@ -1205,13 +1177,55 @@ a.back-link {
   }
 }
 
+/* the /notes page list: one dark box of rows */
+.notes-rows {
+  width: 60%;
+  margin: 50px auto 0;
+  border-radius: 15px;
+  background-color: rgb(69, 69, 69, 0.8);
+  overflow: hidden;
+  font-size: 14px;
+}
+a.notes-row {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  padding: 14px 22px;
+  color: #d1d1d1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  .code {
+    color: var(--main-color);
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  svg {
+    width: 12px;
+    height: 12px;
+    stroke: var(--main-color);
+    transition: transform 0.3s ease;
+  }
+}
+a.notes-row + a.notes-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
 @media (max-width: 768px) {
-  ul.notes-list {
-    width: 80%;
+  .notes-rows {
+    width: 85%;
   }
 }
 @media (max-width: 500px) {
-  ul.notes-list {
-    font-size: 14px;
+  a.notes-row {
+    grid-template-columns: 62px minmax(0, 1fr) auto;
+    gap: 10px;
+    padding: 13px 16px;
+    font-size: 13px;
+    .code {
+      font-size: 12px;
+    }
   }
 }
