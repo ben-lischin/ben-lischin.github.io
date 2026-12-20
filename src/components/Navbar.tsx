@@ -1,8 +1,13 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
+import { createNavIndicator, NavIndicator } from "./navIndicator";
 
 const Navbar = () => {
   const defaultSection = "home";
   const headerRef = useRef<HTMLElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const pathRef = useRef<SVGPathElement>(null);
+  const lineRef = useRef<HTMLSpanElement>(null);
+  const indicator = useRef<NavIndicator | null>(null);
 
   const [activeSection, setActiveSection] = useState(defaultSection);
   const [lock, setLock] = useState(false);
@@ -93,9 +98,32 @@ const Navbar = () => {
     };
   }, [updateNavPosition]);
 
+  // white ring on Home that unravels into the section underline
+  useLayoutEffect(() => {
+    if (!navRef.current || !pathRef.current || !lineRef.current) return;
+    const ind = createNavIndicator(navRef.current, pathRef.current, lineRef.current);
+    indicator.current = ind;
+    ind.setActive(defaultSection, true);
+    document.fonts?.ready.then(ind.relayout);
+    window.addEventListener("resize", ind.relayout);
+    return () => {
+      window.removeEventListener("resize", ind.relayout);
+      ind.destroy();
+      indicator.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    indicator.current?.setActive(activeSection);
+  }, [activeSection]);
+
   return (
     <header ref={headerRef}>
-      <nav>
+      <nav ref={navRef}>
+        <svg className="nav-snake" aria-hidden="true">
+          <path ref={pathRef} />
+        </svg>
+        <span ref={lineRef} className="nav-line" aria-hidden="true" />
         <a
           href="#home"
           className={`home-button${activeSection === "home" ? " active" : ""}`}
