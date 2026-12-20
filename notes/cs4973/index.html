@@ -174,6 +174,7 @@ svg.d .bm4{fill:color-mix(in srgb,var(--p7) 22%,transparent);stroke:var(--p7);st
 .tlc{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px 15px}
 .tlc h4{font-size:16px;font-weight:600;margin-bottom:4px;color:var(--teal)}
 .tlc p{margin:0 0 8px;font-size:14.5px;color:var(--txt)}
+.tlc{display:flex;flex-direction:column}.tlc .chips{margin-top:auto}
 .tlc .chips a{font-size:12.5px;padding:2px 8px}
 </style>
 <div class="wrap">
@@ -1748,18 +1749,39 @@ const map=$('#lanes'), lov=$('svg.lov',map);
 map.insertAdjacentHTML('beforeend',UNITS.map((u,i)=>`<div class="lane" style="--c:${PV(u.id)}"><a class="lt" href="#part-${i+1}"><b>${String(i+1).padStart(2,'0')}</b><span>${u.t}</span></a><div class="ch">${u.chain.map(([c,id])=>`<a class="chip${linksOf(u.id,c).length?' has':''}" href="#${id}" data-id="${id}" data-u="${u.id}" data-c="${c}" style="--c:${PV(u.id)}">${c}</a>`).join('<span class="ar" aria-hidden="true">→</span>')}</div></div>`).join(''));
 const tip=document.createElement('div'); tip.className='ctip'; tip.id='maptip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
 let tipFor=null;
-function placeTip(){ if(!tipFor) return; const c=tipFor.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight;
-  let x=Math.min(c.left,innerWidth-10-w), y=c.bottom+8; if(y+h>innerHeight-10) y=c.top-8-h; tip.style.left=Math.max(8,x)+'px'; tip.style.top=Math.max(8,y)+'px' }
+const TIP_AVOID='#lanes svg.lov path', TIP_CHIPS='#lanes .chip.on';
+/* hover card placement: try spots around the topic and pick the one that covers the fewest
+   points of the highlighted connector lines and none of the linked chips */
+function placeTip(){
+  if(!tipFor) return;
+  const c=tipFor.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight, G=8, M=8;
+  const pts=[], boxes=[];
+  document.querySelectorAll(TIP_AVOID).forEach(p=>{ if(!p.getTotalLength) return; const L=p.getTotalLength(), m=p.getScreenCTM(); if(!m) return;
+    for(let i=0;i<=40;i++){ const q=p.getPointAtLength(L*i/40); pts.push([m.a*q.x+m.c*q.y+m.e, m.b*q.x+m.d*q.y+m.f]) } });
+  document.querySelectorAll(TIP_CHIPS).forEach(e=>{ if(e!==tipFor) boxes.push(e.getBoundingClientRect()) });
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v)), mid=c.top+c.height/2-h/2;
+  const cands=[[c.left,c.bottom+G],[c.right-w,c.bottom+G],[c.left,c.top-G-h],[c.right-w,c.top-G-h],
+    [c.right+G,mid],[c.left-G-w,mid],[c.right+G,c.bottom+G],[c.left-G-w,c.bottom+G],[c.right+G,c.top-G-h],[c.left-G-w,c.top-G-h]]
+    .map(([x,y])=>[cl(x,M,innerWidth-M-w),cl(y,M,innerHeight-M-h)]);
+  let best=cands[0], bs=Infinity;
+  cands.forEach(([x,y],i)=>{ let s=i*0.01; const pad=6;
+    for(const [px,py] of pts) if(px>x-pad&&px<x+w+pad&&py>y-pad&&py<y+h+pad) s+=1;
+    for(const b of boxes) if(b.right>x&&b.left<x+w&&b.bottom>y&&b.top<y+h) s+=20;
+    if(c.right>x&&c.left<x+w&&c.bottom>y&&c.top<y+h) s+=1000;
+    if(s<bs){bs=s;best=[x,y]} });
+  tip.style.left=best[0]+'px'; tip.style.top=best[1]+'px';
+}
 function hideTip(){ if(tipFor) tipFor.removeAttribute('aria-describedby'); tipFor=null; tip.classList.remove('show') }
 addEventListener('scroll',placeTip,{passive:true}); addEventListener('resize',placeTip);
 const canHover=matchMedia('(hover: hover) and (pointer: fine)');
 const tipAllowed=(ev,ch)=>ev&&ev.type==='mouseenter'?canHover.matches:ch.matches(':focus-visible');
 function laneOn(ev){ const ch=ev.currentTarget, u=ch.dataset.u, c=ch.dataset.c, ls=linksOf(u,c); if(!ls.length) return;
-  const b=map.getBoundingClientRect(), ends=new Set([ch]); let svg='';
+  const b=map.getBoundingClientRect(), ends=new Set([ch]); let svg='', gi=0;
   ls.forEach(l=>{ const o2=l[0]===u&&l[1]===c?[l[2],l[3]]:[l[0],l[1]]; const o=$(`.chip[data-u="${o2[0]}"][data-c="${o2[1]}"]`,map); if(!o) return; ends.add(o);
     const a=ch.getBoundingClientRect(), d=o.getBoundingClientRect(), down=d.top>a.top;
     const x1=a.left+a.width/2-b.left, y1=(down?a.bottom:a.top)-b.top, x2=d.left+d.width/2-b.left, y2=(down?d.top:d.bottom)-b.top, k=down?40:-40;
-    svg+=`<path d="M${x1} ${y1} C${x1} ${y1+k}, ${x2} ${y2-k}, ${x2} ${y2}" fill="none" stroke="var(--ink)" stroke-width="1.6" opacity=".9"/><circle cx="${x1}" cy="${y1}" r="3" fill="${PV(u)}"/><circle cx="${x2}" cy="${y2}" r="3.5" fill="${PV(o2[0])}"/>` });
+    const gid='lg'+(gi++);
+    svg+=`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${PV(u)}"/><stop offset="1" stop-color="${PV(o2[0])}"/></linearGradient></defs><path d="M${x1} ${y1} C${x1} ${y1+k}, ${x2} ${y2-k}, ${x2} ${y2}" fill="none" stroke="url(#${gid})" stroke-width="2"/><circle cx="${x1}" cy="${y1}" r="3" fill="${PV(u)}"/><circle cx="${x2}" cy="${y2}" r="3.5" fill="${PV(o2[0])}"/>` });
   lov.innerHTML=svg; map.classList.add('hov'); $$('.chip',map).forEach(x=>x.classList.toggle('on',ends.has(x)));
   if(tipAllowed(ev,ch)){ tip.innerHTML=ls.map(l=>`<div class="ln"><div class="pair"><i style="background:${PV(l[0])}"></i>${l[1]}<span class="ar">→</span><i style="background:${PV(l[2])}"></i>${l[3]}</div><div class="why">${l[4]}</div></div>`).join('');
     tipFor=ch; ch.setAttribute('aria-describedby','maptip'); tip.classList.add('show'); placeTip() } }

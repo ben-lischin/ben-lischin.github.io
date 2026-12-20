@@ -113,6 +113,7 @@ mark{background:var(--tealbg);color:var(--ink);border-radius:3px;padding:0 .1em}
 .tlc{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px 15px}
 .tlc h4{font-size:16px;font-weight:600;margin-bottom:4px;color:var(--teal)}
 .tlc p{margin:0 0 8px;font-size:14.5px;color:var(--txt)}
+.tlc{display:flex;flex-direction:column}.tlc .chips{margin-top:auto}
 .tstrip{display:flex;gap:4px;margin-top:12px}.tstrip i{height:4px;flex:1;border-radius:2px;background:var(--line)}.tstrip i.on{background:var(--c)}
 .tlc .chips a{font-size:12.5px;padding:2px 8px}
 </style>
@@ -2158,11 +2159,27 @@ document.fonts&&document.fonts.ready.then(drawEdges);
 const tip=document.createElement('div'); tip.className='ctip'; tip.id='maptip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
 const partOf=id=>{const c=COLS.find(c=>c.g.some(g=>g[1].includes(id)));return c?c.p:1};
 let tipFor=null;
+const TIP_AVOID='#map svg.edges g.on path', TIP_CHIPS='#map .chip.on';
+/* hover card placement: try spots around the topic and pick the one that covers the fewest
+   points of the highlighted connector lines and none of the linked chips */
 function placeTip(){
   if(!tipFor) return;
-  const c=tipFor.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight;
-  let x=Math.min(c.left, innerWidth-10-w), y=c.bottom+8; if(y+h>innerHeight-10) y=c.top-8-h;
-  tip.style.left=Math.max(8,x)+'px'; tip.style.top=Math.max(8,y)+'px';
+  const c=tipFor.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight, G=8, M=8;
+  const pts=[], boxes=[];
+  document.querySelectorAll(TIP_AVOID).forEach(p=>{ if(!p.getTotalLength) return; const L=p.getTotalLength(), m=p.getScreenCTM(); if(!m) return;
+    for(let i=0;i<=40;i++){ const q=p.getPointAtLength(L*i/40); pts.push([m.a*q.x+m.c*q.y+m.e, m.b*q.x+m.d*q.y+m.f]) } });
+  document.querySelectorAll(TIP_CHIPS).forEach(e=>{ if(e!==tipFor) boxes.push(e.getBoundingClientRect()) });
+  const cl=(v,a,b)=>Math.max(a,Math.min(b,v)), mid=c.top+c.height/2-h/2;
+  const cands=[[c.left,c.bottom+G],[c.right-w,c.bottom+G],[c.left,c.top-G-h],[c.right-w,c.top-G-h],
+    [c.right+G,mid],[c.left-G-w,mid],[c.right+G,c.bottom+G],[c.left-G-w,c.bottom+G],[c.right+G,c.top-G-h],[c.left-G-w,c.top-G-h]]
+    .map(([x,y])=>[cl(x,M,innerWidth-M-w),cl(y,M,innerHeight-M-h)]);
+  let best=cands[0], bs=Infinity;
+  cands.forEach(([x,y],i)=>{ let s=i*0.01; const pad=6;
+    for(const [px,py] of pts) if(px>x-pad&&px<x+w+pad&&py>y-pad&&py<y+h+pad) s+=1;
+    for(const b of boxes) if(b.right>x&&b.left<x+w&&b.bottom>y&&b.top<y+h) s+=20;
+    if(c.right>x&&c.left<x+w&&c.bottom>y&&c.top<y+h) s+=1000;
+    if(s<bs){bs=s;best=[x,y]} });
+  tip.style.left=best[0]+'px'; tip.style.top=best[1]+'px';
 }
 function showTip(ch,rel){
   if(!rel.length){hideTip();return}
