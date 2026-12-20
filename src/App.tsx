@@ -1,4 +1,4 @@
-import Navbar from './components/Navbar.tsx';
+import Navbar from './components/navbar/Navbar.tsx';
 import Home from './components/Home.tsx';
 import Experience from './components/experience/Experience.tsx';
 import Projects from './components/projects/Projects.tsx';

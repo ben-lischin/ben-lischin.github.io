@@ -1,5 +1,5 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from "react";
-import { createNavIndicator, NavIndicator } from "./navIndicator";
+import { createNavIndicator, NavIndicator } from "../navIndicator";
 
 const Navbar = () => {
   const defaultSection = "home";
