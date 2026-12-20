@@ -22,6 +22,7 @@ pre,.scroll{overflow-x:auto}
 ::selection{background:var(--teal);color:#2a2a2a}
 mark{background:var(--tealbg);color:var(--ink);border-radius:3px;padding:0 .1em}
 ::highlight(q){background:rgba(232,144,111,.45);color:var(--ink)}
+::highlight(qcur){background:var(--warm);color:#1e1e1e}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -740,7 +741,34 @@ svg.d .dotm{fill:var(--mut)}
 <rect x="150" y="184" width="170" height="30" rx="6" class="bx"/><text x="235" y="204" text-anchor="middle" class="mono">memory: x</text>
 </svg></div>
 </figure>
+
+
 </div>
+<figure class="fig st" id="f-falseshare">
+<div class="fs"><svg class="d" viewBox="0 0 680 220" role="img" aria-label="False sharing: two CPUs write different variables on one cache line">
+<rect x="20" y="20" width="290" height="96" rx="10" class="bx" data-h="1,3"/><text x="36" y="44" class="tb">CPU 0's cache</text><text x="294" y="44" text-anchor="end" class="ts">writes only a</text>
+<rect x="370" y="20" width="290" height="96" rx="10" class="bx" data-h="2"/><text x="386" y="44" class="tb">CPU 1's cache</text><text x="644" y="44" text-anchor="end" class="ts">writes only b</text>
+<g data-e="4"><rect x="36" y="60" width="126" height="36" rx="6" class="bt"/><text x="99" y="83" text-anchor="middle" class="mono">a</text><rect x="168" y="60" width="126" height="36" rx="6" class="bx"/><text x="231" y="83" text-anchor="middle" class="mono">b</text>
+<rect x="386" y="60" width="126" height="36" rx="6" class="bx"/><text x="449" y="83" text-anchor="middle" class="mono">a</text><rect x="518" y="60" width="126" height="36" rx="6" class="bt"/><text x="581" y="83" text-anchor="middle" class="mono">b</text></g>
+<g data-s="1" data-e="2"><rect x="382" y="56" width="266" height="44" rx="8" class="bw" style="fill:none"/><text x="515" y="134" text-anchor="middle" class="tt">line invalidated</text></g>
+<g data-s="2" data-e="3"><rect x="32" y="56" width="266" height="44" rx="8" class="bw" style="fill:none"/><text x="165" y="134" text-anchor="middle" class="tt">line invalidated</text><path d="M440 116 L440 160" class="lt ar"/></g>
+<g data-s="3" data-e="4"><rect x="382" y="56" width="266" height="44" rx="8" class="bw" style="fill:none"/><text x="515" y="134" text-anchor="middle" class="tt">invalidated again</text><path d="M90 116 L90 160" class="lt ar"/></g>
+<g data-s="4"><rect x="36" y="60" width="126" height="36" rx="6" class="bt"/><text x="99" y="83" text-anchor="middle" class="mono">a</text><rect x="168" y="60" width="126" height="36" rx="6" class="bx dash" style="fill:none;stroke-dasharray:4 4"/><text x="231" y="83" text-anchor="middle" class="ts">padding</text>
+<rect x="386" y="60" width="126" height="36" rx="6" class="bt"/><text x="449" y="83" text-anchor="middle" class="mono">b</text><rect x="518" y="60" width="126" height="36" rx="6" class="bx dash" style="fill:none;stroke-dasharray:4 4"/><text x="581" y="83" text-anchor="middle" class="ts">padding</text></g>
+<line x1="20" y1="166" x2="660" y2="166" class="ln" style="stroke-width:3"/><text x="660" y="158" text-anchor="end" class="ts">bus</text>
+<text x="340" y="196" text-anchor="middle" class="ts" data-e="4">one cache line holds both a and b</text>
+<text x="340" y="196" text-anchor="middle" class="tt" data-s="4">a and b on separate lines: no coherence traffic</text>
+</svg></div>
+<div class="cap"></div>
+<ol class="caps">
+<li>Two threads, no programmatic sharing: CPU 0 only uses <code>a</code>, CPU 1 only uses <code>b</code>. But both variables sit in the same cache block.</li>
+<li>CPU 0 writes <code>a</code>. Coherence works on whole lines, so CPU 1's copy of the line is invalidated, even though <code>b</code> didn't change.</li>
+<li>CPU 1 writes <code>b</code>: miss, refetch the line, and now CPU 0's copy is invalidated.</li>
+<li>CPU 0 writes <code>a</code> again: another miss. The line ping-pongs on every write, as if the data were shared. Larger cache blocks make this more likely.</li>
+<li>Fix: pad or align the data so each variable gets its own cache line, and the traffic disappears.</li>
+</ol>
+<div class="ctl"><button class="btn" data-a="prev">Back</button><button class="btn pr" data-a="next">Next</button><button class="btn" data-a="play">Play</button><span class="ct"></span></div>
+</figure>
 </section>
 
 <section class="topic" id="locks" data-part="1" data-mod="Parallel systems" style="--c:var(--p1)">
@@ -1083,6 +1111,24 @@ else: while sense != local_sense: spin</pre>
 </ol>
 <div class="ctl"><button class="btn" data-a="prev">Back</button><button class="btn pr" data-a="next">Next</button><button class="btn" data-a="play">Play</button><span class="ct"></span></div>
 </figure>
+<figure class="fig vf" id="f-mutex-defer">
+<div class="ctl" style="margin-top:0"><button class="btn" data-pick="basic" aria-pressed="true">Basic: 3(N−1)</button><button class="btn" data-pick="defer" aria-pressed="false">Deferred acks: 2(N−1)</button></div>
+<div class="fs"><svg class="d" viewBox="0 0 680 190" role="img" aria-label="Messages per lock use with and without deferred acks, N = 3">
+<text x="20" y="26" class="tb">Messages for one lock acquire + release, N = 3</text>
+<g><rect x="20" y="44" width="56" height="30" rx="6" class="bp2"/><rect x="82" y="44" width="56" height="30" rx="6" class="bp2"/><text x="79" y="94" text-anchor="middle" class="ts">request × (N−1)</text></g>
+<g data-only="basic"><rect x="168" y="44" width="56" height="30" rx="6" class="bx"/><rect x="230" y="44" width="56" height="30" rx="6" class="bx"/><text x="227" y="94" text-anchor="middle" class="ts">ack × (N−1)</text>
+<rect x="316" y="44" width="56" height="30" rx="6" class="bp3"/><rect x="378" y="44" width="56" height="30" rx="6" class="bp3"/><text x="375" y="94" text-anchor="middle" class="ts">unlock × (N−1)</text>
+<text x="460" y="65" class="tb">= 6 = 3(N−1)</text></g>
+<g data-only="defer"><rect x="168" y="44" width="56" height="30" rx="6" class="bp3"/><rect x="230" y="44" width="56" height="30" rx="6" class="bp3"/><text x="227" y="94" text-anchor="middle" class="ts">unlock × (N−1), doubles as ack</text>
+<text x="320" y="65" class="tb">= 4 = 2(N−1)</text></g>
+<text x="20" y="134" class="ts" data-only="basic">Every node acks every request as soon as it queues it.</text>
+<text x="20" y="152" class="ts" data-only="basic">P1 acks P2's (3, P2) right away, then later sends unlock too.</text>
+<text x="20" y="134" class="ts" data-only="defer">If a node's own pending request is earlier, it holds back its ack.</text>
+<text x="20" y="152" class="ts" data-only="defer">P2 requested at 3, so it defers its ack to P1's (4, P1) request;</text>
+<text x="20" y="170" class="ts" data-only="defer">P2's unlock later tells P1 everything the ack would have.</text>
+</svg></div>
+</figure>
+
 <div class="two">
 <ul>
 <li><b>Do I have the lock?</b> My request is at the top of my queue, AND I have an ack from all others, or some other message from all others with a later timestamp than my request.</li>
@@ -1376,18 +1422,7 @@ else: while sense != local_sense: spin</pre>
 </svg></div>
 <div class="cap"><span data-only="g1"><b>Common case.</b> Fault for x on P hits in Q's global memory. x moves into P's local part; P sends its oldest global page y to Q to make room. Effectively a trade: P's local +1, global −1.</span><span data-only="g2"><b>Memory pressure at P.</b> All of P's memory is its working set, no community service. Same swap, but the victim y is P's LRU local page.</span><span data-only="g3"><b>Faulting page on disk only.</b> Read x from disk into P's local part. P's victim y goes to the node holding the globally oldest page o (local or global there). If o is global it's clean, so drop it; if local it may be dirty, so write it to disk.</span><span data-only="g4"><b>Page actively shared.</b> x is in Q's local working set, so don't take it: copy it to P. P evicts a global page to the node with the globally oldest page, which writes that page back to disk as in case 3. Cases 1–3 were for private pages.</span></div>
 </figure>
-<div class="two">
-<div>
-<h4>Epochs: approximating global LRU</h4>
-<ul>
-<li>Management is distributed. The manager ("initiator") changes each epoch; an epoch lasts at most T and allows at most M replacements.</li>
-<li>At the start, every node sends the age of its local and global pages to the initiator.</li>
-<li>The initiator finds the oldest M pages, computes <b>minAge</b> and each node's <b>weight</b> (the share of those M pages it holds), and sends them out.</li>
-<li>The node with the highest weight is probably the least active: it becomes the next initiator.</li>
-<li>On eviction of page y: age(y) &gt; minAge → discard, no need to send to a peer. age(y) &lt; minAge → send to a peer chosen by weight.</li>
-</ul>
-</div>
-<div>
+<div class="gms-find">
 <h4>Finding a page</h4>
 <div class="tbl"><table class="stack"><thead><tr><th>Structure</th><th>Maps</th><th>Where</th></tr></thead><tbody>
 <tr><td>UID</td><td>From VA; cluster-wide page name</td><td>Normal tables</td></tr>
@@ -1397,7 +1432,43 @@ else: while sense != local_sense: spin</pre>
 </tbody></table></div>
 <p>For non-shared pages the faulting node usually holds the GCD entry too, saving a hop. A PFD miss (evicted mid-lookup) or a stale POD (node added or removed) means retry. Every node runs a <b>paging daemon</b> that keeps a free list and evicts in aggregate rather than on every fault, then updates the GCD.</p>
 </div>
+<div class="gms-epoch">
+<h4>Epochs: approximating global LRU</h4>
+<ul>
+<li>Management is distributed. The manager ("initiator") changes each epoch; an epoch lasts at most T and allows at most M replacements.</li>
+<li>At the start, every node sends the age of its local and global pages to the initiator.</li>
+<li>The initiator finds the oldest M pages, computes <b>minAge</b> and each node's <b>weight</b> (the share of those M pages it holds), and sends them out.</li>
+<li>The node with the highest weight is probably the least active: it becomes the next initiator.</li>
+<li>On eviction of page y: age(y) &gt; minAge → discard, no need to send to a peer. age(y) &lt; minAge → send to a peer chosen by weight.</li>
+</ul>
 </div>
+<figure class="fig st" id="f-gms-epoch">
+<div class="fs"><svg class="d" viewBox="0 0 680 270" role="img" aria-label="One GMS epoch: ages go to the initiator, minAge and weights come back, evictions follow">
+<rect x="20" y="30" width="180" height="70" rx="10" class="bx" data-h="1,4,5"/><text x="110" y="58" text-anchor="middle" class="tb">P (busy)</text><text x="110" y="80" text-anchor="middle" class="ts">few old pages</text>
+<rect x="250" y="30" width="180" height="70" rx="10" class="bx" data-h="1,6"/><text x="340" y="58" text-anchor="middle" class="tb">Q (idle)</text><text x="340" y="80" text-anchor="middle" class="ts">many old pages</text>
+<rect x="480" y="30" width="180" height="70" rx="10" class="bw" data-h="0,2"/><text x="570" y="58" text-anchor="middle" class="tb">R · initiator</text><text x="570" y="80" text-anchor="middle" class="ts" data-s="2">finds the M oldest</text>
+<g data-s="1" data-e="2"><path d="M110 100 C 200 150, 470 150, 545 102" class="lt ar"/><path d="M340 100 C 400 135, 480 135, 560 102" class="lt ar"/><text x="340" y="160" text-anchor="middle" class="tt">ages of every local + global page</text></g>
+<g data-s="3" data-e="4"><path d="M580 102 C 520 150, 220 160, 120 102" class="lt ar"/><path d="M590 102 C 540 132, 420 132, 350 102" class="lt ar"/><text x="340" y="168" text-anchor="middle" class="tt">{ minAge, weight per node }</text></g>
+<g data-s="3"><text x="20" y="198" class="ts">weight = share of the M oldest pages each node holds</text>
+<rect x="20" y="208" width="60" height="16" rx="4" class="bp2"/><text x="88" y="221" class="ts">P 0.1</text>
+<rect x="140" y="208" width="300" height="16" rx="4" class="bp2"/><text x="448" y="221" class="ts">Q 0.6</text>
+<rect x="500" y="208" width="120" height="16" rx="4" class="bp2"/><text x="628" y="221" class="ts">R 0.3</text></g>
+<g data-s="4" data-e="5"><rect x="44" y="114" width="44" height="26" rx="5" class="bx"/><text x="66" y="132" text-anchor="middle" class="mono">y</text><text x="100" y="132" class="ts">age(y) &gt; minAge → discard</text></g>
+<g data-s="5" data-e="6"><rect x="44" y="114" width="44" height="26" rx="5" class="bt"/><text x="66" y="132" text-anchor="middle" class="mono">y</text><path d="M88 127 C 180 150, 260 150, 300 102" class="lt ar"/><text x="150" y="168" class="tt">age(y) &lt; minAge → to Q (weight 0.6)</text></g>
+<text x="340" y="252" text-anchor="middle" class="tt" data-s="6">Q has the highest weight → next epoch's initiator</text>
+</svg></div>
+<div class="cap"></div>
+<ol class="caps">
+<li>Management is split into epochs: each lasts at most T, or M page replacements. One node, the initiator, runs the epoch.</li>
+<li>At the start, every node sends the initiator the age of each page it holds, local and global.</li>
+<li>The initiator finds the M oldest pages in the cluster: those are this epoch's replacement candidates.</li>
+<li>It sends back <b>minAge</b> (any page older than it is a candidate) and each node's <b>weight</b>: the share of the M oldest pages that node holds.</li>
+<li>When P evicts page y and age(y) &gt; minAge, y is one of the cluster's oldest: just discard it, no need to send it to a peer.</li>
+<li>If age(y) &lt; minAge, y is still useful: send it to a peer, picked by the weights, so most go to idle Q.</li>
+<li>The node with the highest weight is probably the least active, so it becomes the initiator for the next epoch.</li>
+</ol>
+<div class="ctl"><button class="btn" data-a="prev">Back</button><button class="btn pr" data-a="next">Next</button><button class="btn" data-a="play">Play</button><span class="ct"></span></div>
+</figure>
 </section>
 
 <section class="topic" id="dsm" data-part="2" data-mod="Distributed subsystems" style="--c:var(--p2)">
@@ -1603,6 +1674,28 @@ else: while sense != local_sense: spin</pre>
 <ol class="caps"><li>The runtime splits the input key-value space into M splits and spawns a master plus workers. The app developer chooses R (e.g. number of unique names).</li><li>The master assigns M map workers, one per split. Each reads its split from local disk, parses it and calls the user's map().</li><li>Intermediate results go to files on the mapper's local disk: R files per mapper, one per reducer, partitioned with a hash function.</li><li>Barrier: the master waits for all mappers to report done before reducers start, since a reducer needs every value for its keys.</li><li>Each reducer pulls its piece from every mapper's local disk with remote reads.</li><li>It sorts so equal keys are together, calls reduce(), and writes a local output file for its partition.</li><li>The master renames each file as the final output and wakes the user program once all reducers report.</li></ol>
 <div class="ctl"><button class="btn" data-a="prev">Back</button><button class="btn pr" data-a="next">Next</button><button class="btn" data-a="play">Play</button><span class="ct"></span></div>
 </figure>
+<figure class="fig vf" id="f-mr-fault">
+<div class="ctl" style="margin-top:0"><button class="btn" data-pick="slow" aria-pressed="true">Worker stops responding</button><button class="btn" data-pick="dup" aria-pressed="false">Straggler finishes too</button><button class="btn" data-pick="red" aria-pressed="false">Reducer fails</button></div>
+<div class="fs"><svg class="d" viewBox="0 0 680 250" role="img" aria-label="How the MapReduce master handles slow and failed workers">
+<rect x="260" y="10" width="160" height="38" rx="8" class="bw"/><text x="340" y="34" text-anchor="middle" class="tb">Master</text>
+<text x="40" y="72" class="ts">map workers</text><text x="520" y="72" class="ts">reducers</text>
+<rect x="30" y="84" width="140" height="34" rx="6" class="bt"/><text x="100" y="106" text-anchor="middle">map: split 1</text>
+<rect x="30" y="130" width="140" height="34" rx="6" class="bt" data-only="dup red"/><rect x="30" y="130" width="140" height="34" rx="6" class="bw dash" style="stroke-dasharray:5 4" data-only="slow"/><text x="100" y="152" text-anchor="middle">map: split 2</text>
+<rect x="30" y="176" width="140" height="34" rx="6" class="bt"/><text x="100" y="198" text-anchor="middle">map: split 3</text>
+<rect x="510" y="100" width="140" height="34" rx="6" class="bp3"/><text x="580" y="122" text-anchor="middle">reduce 1</text>
+<rect x="510" y="160" width="140" height="34" rx="6" class="bp3" data-only="slow dup"/><rect x="510" y="160" width="140" height="34" rx="6" class="bw dash" style="stroke-dasharray:5 4" data-only="red"/><text x="580" y="182" text-anchor="middle">reduce 2</text>
+<g data-only="slow dup"><rect x="250" y="130" width="160" height="34" rx="6" class="bt"/><text x="330" y="152" text-anchor="middle">new instance: split 2</text><path d="M330 48 L330 128" class="lt ar"/></g>
+<text x="190" y="120" class="tt" data-only="slow">no timely response</text>
+<text x="190" y="226" class="tt" data-only="dup">the original split-2 worker reports done too</text>
+<text x="190" y="242" class="ts" data-only="dup">master already has a completion for split 2 → ignore it</text>
+<g data-only="red"><rect x="320" y="200" width="160" height="34" rx="6" class="bp3"/><text x="400" y="222" text-anchor="middle">rerun reduce 2</text><path d="M380 48 L400 198" class="lt ar"/></g>
+<text x="20" y="242" class="ts" data-only="slow">the master's scoreboard notices and reassigns the split</text>
+</svg></div>
+<p class="cap" data-only="slow"><b>Fault tolerance:</b> if a worker doesn't respond in time, the master starts a new instance of its task on another machine. The scoreboard of map/reduce assignments is what lets it reassign work.</p>
+<p class="cap" data-only="dup"><b>Redundant stragglers:</b> the slow original may still finish. The master already got a completion for that split, so it ignores the second one. Because map and reduce must be idempotent, two workers doing the same split can't change the result.</p>
+<p class="cap" data-only="red"><b>Same for reducers:</b> a failed reducer's task is simply run again; the mappers' intermediate files are still on their local disks, and a duplicate finish is ignored the same way.</p>
+</figure>
+
 <div class="two">
 <ul>
 <li>Output of each mapper goes to all reducers; each reducer aggregates for its own keys. Great for embarrassingly parallel work.</li>
@@ -2110,6 +2203,7 @@ function apply(){
   if(anchor&&!anchor.hidden){ const d=anchor.getBoundingClientRect().top-off; if(Math.abs(d)>1) scrollBy(0,d) }
 }
 function applyFilter(){
+  q.dataset.applied=q.value;
   const terms=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   let shown=0;
   topics.forEach(t=>{const ok=(part==='all'||t.dataset.part===part)&&terms.every(w=>txt.get(t).includes(w));t.hidden=!ok;if(ok)shown++;
@@ -2122,18 +2216,33 @@ function applyFilter(){
   qc.textContent=terms.length||part!=='all'?shown+' topic'+(shown===1?'':'s'):'';
   highlight(terms);
 }
+let hits=[], cur=-1;   // every match in document order; cur = the one Enter last jumped to
 function highlight(terms){
+  hits=[]; cur=-1;
   if(!window.CSS||!CSS.highlights) return;
-  CSS.highlights.delete('q'); if(!terms.length) return;
+  CSS.highlights.delete('q'); CSS.highlights.delete('qcur'); if(!terms.length) return;
   const ranges=[];
   for(const t of topics){ if(t.hidden) continue;
     const w=document.createTreeWalker(t,NodeFilter.SHOW_TEXT); let nd;
     while((nd=w.nextNode())&&ranges.length<600){ const s=nd.data.toLowerCase();
       for(const term of terms){ let i=s.indexOf(term); while(i>-1&&ranges.length<600){const r=new Range();r.setStart(nd,i);r.setEnd(nd,i+term.length);ranges.push(r);i=s.indexOf(term,i+term.length)} } } }
-  CSS.highlights.set('q',new Highlight(...ranges));
+  ranges.sort((a,b)=>a.compareBoundaryPoints(Range.START_TO_START,b));
+  hits=ranges; CSS.highlights.set('q',new Highlight(...ranges));
+}
+// Enter / Shift+Enter: step through the matches one by one, wrapping around
+function step(dir){
+  const vis=hits.filter(r=>r.getClientRects().length);   // skip matches inside collapsed or hidden bits
+  if(!vis.length){ const f=topics.find(t=>!t.hidden); if(f) f.scrollIntoView({behavior:reduce?'auto':'smooth'}); return }
+  const at=cur<0?-1:vis.indexOf(hits[cur]);
+  const k=at<0?(dir>0?0:vis.length-1):(at+dir+vis.length)%vis.length;
+  const r=vis[k]; cur=hits.indexOf(r);
+  if(window.CSS&&CSS.highlights) CSS.highlights.set('qcur',new Highlight(r));
+  const box=r.getBoundingClientRect();
+  scrollTo({top:scrollY+box.top-innerHeight*0.35,behavior:reduce?'auto':'smooth'});
+  qc.textContent=(k+1)+' / '+vis.length;
 }
 let qt; q.addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(apply,120)});
-q.addEventListener('keydown',e=>{ if(e.key==='Enter'){const f=topics.find(t=>!t.hidden);if(f)f.scrollIntoView({behavior:reduce?'auto':'smooth'})} if(e.key==='Escape'){q.value='';apply()} });
+q.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault(); clearTimeout(qt); if(q.value!==q.dataset.applied) apply(); step(e.shiftKey?-1:1)} if(e.key==='Escape'){q.value='';apply()} });
 addEventListener('keydown',e=>{ if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();q.focus()} });
 $$('#parts button').forEach(b=>b.onclick=()=>{part=b.dataset.p;$$('#parts button').forEach(x=>x.setAttribute('aria-pressed',x===b));apply()});
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.closest('section.topic[hidden],.mod[hidden],section.part[hidden]')){q.value='';part='all';$$('#parts button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.p==='all'));apply()}});
