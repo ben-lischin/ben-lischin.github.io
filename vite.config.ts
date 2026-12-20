@@ -30,6 +30,18 @@ export default defineConfig({
         }
       },
     },
+    {
+      // dev only: serve /notes and /notes/<slug> without a trailing slash, like GitHub Pages
+      name: "notes-dir-index",
+      configureServer(server) {
+        server.middlewares.use((req, _res, next) => {
+          if (req.url && /^\/notes(\/[\w-]+)*\/?$/.test(req.url)) {
+            req.url = req.url.replace(/\/?$/, "/index.html");
+          }
+          next();
+        });
+      },
+    },
   ],
   base: "",
   build: {

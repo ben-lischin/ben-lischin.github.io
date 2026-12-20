@@ -988,6 +988,33 @@ p {
   }
 }
 
+/* Education: small spaced-out label under the header underline, links to /notes */
+.notes-label {
+  text-align: center;
+  margin-top: 18px;
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #9a9a9a;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  svg {
+    width: 12px;
+    height: 12px;
+    stroke: var(--main-color);
+    transition: transform 0.3s ease;
+  }
+}
+.notes-label + .educationContainer {
+  margin-top: 36px;
+}
+
 /* 
 ----------------------
 |       FOOTER       |
@@ -1102,6 +1129,13 @@ footer {
     background-color: rgb(59, 59, 59);
     transform: translateX(-50%) translateY(50%);
     box-shadow: 0 1px 1px #b4b4b4;
+  }
+
+  .notes-label a:hover {
+    color: #d1d1d1;
+  }
+  .notes-label a:hover svg {
+    transform: translate(2px, -2px);
   }
 
   a.note-link:hover .name {

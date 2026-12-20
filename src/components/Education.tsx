@@ -6,6 +6,12 @@ const Education = () => {
       <div className="section-header">
         <h2 className="section">Education</h2>
       </div>
+      <div className="notes-label">
+        <a href="/notes">
+          Course notes
+          <svg viewBox="0 0 16 16" fill="none" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg>
+        </a>
+      </div>
       <div className="educationContainer">
         <div className="education">
           <div
