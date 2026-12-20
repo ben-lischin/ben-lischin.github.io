@@ -113,6 +113,7 @@ mark{background:var(--tealbg);color:var(--ink);border-radius:3px;padding:0 .1em}
 .tlc{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px 15px}
 .tlc h4{font-size:16px;font-weight:600;margin-bottom:4px;color:var(--teal)}
 .tlc p{margin:0 0 8px;font-size:14.5px;color:var(--txt)}
+.tstrip{display:flex;gap:4px;margin-top:12px}.tstrip i{height:4px;flex:1;border-radius:2px;background:var(--line)}.tstrip i.on{background:var(--c)}
 .tlc .chips a{font-size:12.5px;padding:2px 8px}
 </style>
 <div class="wrap">
@@ -2182,6 +2183,11 @@ $$('.chip',map).forEach(ch=>{
   const off=()=>{$$('g',esvg).forEach(g=>g.classList.remove('on'));esvg.classList.remove('dimall');$$('.chip.on',map).forEach(c=>c.classList.remove('on'));hideTip()};
   ch.addEventListener('mouseenter',on);ch.addEventListener('focus',on);ch.addEventListener('mouseleave',off);ch.addEventListener('blur',off);ch.addEventListener('click',hideTip);
 });
+
+/* ---------- recurring ideas: chips take their part's color, plus a strip of the parts each idea touches ---------- */
+$$('#threads .tlc').forEach(c=>{const ps=new Set();
+  $$('.chip',c).forEach(a=>{const p=partOf(a.getAttribute('href').slice(1));a.style.setProperty('--c',`var(--p${p})`);ps.add(p)});
+  c.insertAdjacentHTML('beforeend',`<div class="tstrip" aria-hidden="true">${COLS.map(x=>`<i class="${ps.has(x.p)?'on':''}" style="--c:var(--p${x.p})" title="${x.h}"></i>`).join('')}</div>`)});
 
 /* ---------- TOC ---------- */
 const topics=$$('section.topic'), toc=$('#toc');
