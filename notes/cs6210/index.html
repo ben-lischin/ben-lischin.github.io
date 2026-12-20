@@ -86,8 +86,13 @@ mark{background:var(--tealbg);color:var(--ink);border-radius:3px;padding:0 .1em}
 .mcol .hd{margin-bottom:2px}
 .map.cols .mcol{display:flex;flex-direction:column}
 .map.cols .mg{flex:1;display:flex;flex-direction:column;justify-content:space-between}
-.maphint{font-size:14px;color:var(--mut);min-height:1.6em;margin:6px 0 0}
-.maphint b{color:var(--teal)}
+.ctip{position:fixed;z-index:60;left:0;top:0;width:max-content;max-width:330px;padding:10px 12px;border-radius:10px;background:var(--glass);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);box-shadow:0 10px 26px rgba(0,0,0,.35);font:13px/1.45 Inter,sans-serif;color:var(--txt);pointer-events:none;opacity:0;transform:translateY(4px);transition:opacity .14s,transform .14s}
+.ctip.show{opacity:1;transform:none}
+.ctip .ln+.ln{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.ctip .pair{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.ctip .pair i{width:7px;height:7px;border-radius:50%;flex:none}
+.ctip .pair .ar{color:var(--mut);font-weight:400}
+.ctip .why{color:var(--mut)}
 @media (max-width:860px){.map{grid-template-columns:minmax(0,1fr)}.map svg.edges{display:none}}
 </style>
 <div id="ov">
@@ -96,7 +101,6 @@ mark{background:var(--tealbg);color:var(--ink);border-radius:3px;padding:0 .1em}
   <div class="ht"><h1 id="h1">CS 6210: Advanced Operating Systems</h1></div>
   <div class="tabbar"><div class="tabs2" role="tablist" aria-label="Main page"><span class="thumb" aria-hidden="true"></span><button role="tab" id="tb-map" aria-selected="true" aria-controls="map">Overview</button><button role="tab" id="tb-ideas" aria-selected="false" aria-controls="threads">Recurring ideas</button></div><a class="go" href="#notes">Open notes <span aria-hidden="true">→</span></a></div>
   <div class="map cols" id="map"></div>
-  <p class="maphint" id="maphint"></p>
 </section>
 </div>
 
@@ -147,8 +151,8 @@ mark{background:var(--tealbg);color:var(--ink);border-radius:3px;padding:0 .1em}
 .toc a.tp:hover{text-decoration:underline}
 .toc .tm{font:500 13px Inter,sans-serif;color:var(--mut);margin:8px 0 2px 2px}
 .toc a{display:block;color:var(--txt);text-decoration:none;padding:3px 8px;border-left:2px solid var(--line);line-height:1.35}
-.toc a:not(.tp):hover{border-left-color:var(--teal);color:var(--ink)}
-.toc a.cur{border-left-color:var(--teal);color:var(--teal);background:var(--tealbg)}
+.toc a:not(.tp):hover{border-left-color:var(--c,var(--teal));color:var(--ink)}
+.toc a.cur{border-left-color:var(--c,var(--teal));color:var(--c,var(--teal));background:color-mix(in srgb,var(--c,var(--teal)) 16%,transparent)}
 .toc a[hidden],.toc div[hidden]{display:none}
 @media (max-width:980px){.lay{grid-template-columns:minmax(0,1fr);padding-top:10px}.side{top:0;max-height:none;background:var(--bg);margin:0 -16px;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 10px;border-bottom:1px solid var(--line)}.toc{display:none}.sidehd{display:flex;align-items:center;gap:12px;border:0;padding:0;margin:0}.sname{margin:0;font-size:15px;white-space:nowrap}.back{margin:0;font-size:0}.back span{font-size:20px}.sbox{flex:1}html{scroll-padding-top:80px}.topic{scroll-margin-top:80px!important}}
 .part{margin:10px 0 0}
@@ -2019,7 +2023,7 @@ const LBL={intro:'AOS intro','os-structure':'Kernel structures',spin:'SPIN',exok
 const EDGES=[['exokernel','virt-basics','library OSes on an authorizing kernel look like guests on a hypervisor'],['l3','spring','Spring’s nucleus follows Liedtke’s minimal-kernel principle'],['spin','spring','strong interfaces with swappable implementations'],['lrpc','rpc-latency','the same copies and context switches, now across a LAN'],['shared-mem','dsm','the memory consistency question again, across a cluster'],['locks','lamport-mutex','mutual exclusion without any shared memory'],['mem-virt','gms','borrowing idle memory, now from peer nodes'],['mp-os','dfs','distribute hot metadata instead of centralizing it'],['dfs','lrvm','logs turn random writes into sequential ones'],['active-networks','cdn','overlay networks on top of IP'],['scheduling','ts-linux','scheduling for latency, not just throughput'],['lamport-clock','pts','time as a first-class entity'],['dfs','afs','a campus-wide distributed file system'],['spring','rmi','subcontract ≈ remote reference layer'],['device-virt','lrpc','shared buffers instead of copies'],['lrvm','quicksilver','lightweight transactions'],['lrvm','riovista','same API, persistent memory underneath'],['giant-scale','mapreduce','embarrassingly parallel clusters']];
 const map=$('#map');
 map.innerHTML='<svg class="edges" aria-hidden="true"></svg>'+COLS.map(c=>`<div class="mcol" style="--c:var(--p${c.p})"><div class="hd"><h3><a href="#part-${c.p}">${c.h}</a></h3></div><div class="mg">${c.g.map(([m,ids])=>`<div class="mgrp"><b>${m}</b><div class="chips">${ids.map(id=>`<a class="chip" href="#${id}" data-id="${id}">${LBL[id]}</a>`).join('')}</div></div>`).join('')}</div></div>`).join('');
-const esvg=$('svg.edges',map), hint=$('#maphint'), defHint=hint.innerHTML;
+const esvg=$('svg.edges',map);
 const LINKS=EDGES.filter(([a,b])=>{const ca=COLS.findIndex(c=>c.g.some(g=>g[1].includes(a))),cb=COLS.findIndex(c=>c.g.some(g=>g[1].includes(b)));return cb===ca+1});
 function rpath(P,r){let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<P.length-1;i++){const [a,b,c]=[P[i-1],P[i],P[i+1]];const l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]);const k=Math.min(r,l1/2,l2/2);if(k<.5){d+=` L${b[0]} ${b[1]}`;continue}
   const p=[b[0]-(b[0]-a[0])/l1*k,b[1]-(b[1]-a[1])/l1*k],q=[b[0]+(c[0]-b[0])/l2*k,b[1]+(c[1]-b[1])/l2*k];d+=` L${p[0]} ${p[1]} Q${b[0]} ${b[1]} ${q[0]} ${q[1]}`}
@@ -2055,19 +2059,37 @@ function drawEdges(){
 }
 const mro=new ResizeObserver(drawEdges); mro.observe(map);
 document.fonts&&document.fonts.ready.then(drawEdges);
+/* hover card: one line per connection, anchored under the topic (above it near the bottom of the screen).
+   It floats outside the page flow, so showing it never changes the page height. */
+const tip=document.createElement('div'); tip.className='ctip'; tip.id='maptip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
+const partOf=id=>{const c=COLS.find(c=>c.g.some(g=>g[1].includes(id)));return c?c.p:1};
+let tipFor=null;
+function placeTip(){
+  if(!tipFor) return;
+  const c=tipFor.getBoundingClientRect(), w=tip.offsetWidth, h=tip.offsetHeight;
+  let x=Math.min(c.left, innerWidth-10-w), y=c.bottom+8; if(y+h>innerHeight-10) y=c.top-8-h;
+  tip.style.left=Math.max(8,x)+'px'; tip.style.top=Math.max(8,y)+'px';
+}
+function showTip(ch,rel){
+  if(!rel.length){hideTip();return}
+  tip.innerHTML=rel.map(([e])=>`<div class="ln"><div class="pair"><i style="background:var(--p${partOf(e[0])})"></i>${LBL[e[0]]}<span class="ar">→</span><i style="background:var(--p${partOf(e[1])})"></i>${LBL[e[1]]}</div><div class="why">${e[2]}</div></div>`).join('');
+  tipFor=ch; ch.setAttribute('aria-describedby','maptip'); tip.classList.add('show'); placeTip();
+}
+function hideTip(){ if(tipFor) tipFor.removeAttribute('aria-describedby'); tipFor=null; tip.classList.remove('show') }
+addEventListener('scroll',placeTip,{passive:true}); addEventListener('resize',placeTip);
 $$('.chip',map).forEach(ch=>{
   const on=()=>{const id=ch.dataset.id;const rel=LINKS.map((e,k)=>[e,k]).filter(([e])=>e[0]===id||e[1]===id);
     $$('g',esvg).forEach(g=>g.classList.toggle('on',rel.some(([,k])=>k==g.dataset.k)));esvg.classList.toggle('dimall',rel.length>0);
     rel.forEach(([e])=>$(`.chip[data-id="${e[0]===id?e[1]:e[0]}"]`,map).classList.add('on'));
-    hint.innerHTML=rel.length?rel.map(([e])=>`<b>${LBL[e[0]]} → ${LBL[e[1]]}</b>: ${e[2]}`).join(' · '):`<b>${LBL[id]}</b>`;};
-  const off=()=>{$$('g',esvg).forEach(g=>g.classList.remove('on'));esvg.classList.remove('dimall');$$('.chip.on',map).forEach(c=>c.classList.remove('on'));hint.innerHTML=defHint};
+    showTip(ch,rel);};
+  const off=()=>{$$('g',esvg).forEach(g=>g.classList.remove('on'));esvg.classList.remove('dimall');$$('.chip.on',map).forEach(c=>c.classList.remove('on'));hideTip()};
   ch.addEventListener('mouseenter',on);ch.addEventListener('focus',on);ch.addEventListener('mouseleave',off);ch.addEventListener('blur',off);
 });
 
 /* ---------- TOC ---------- */
 const topics=$$('section.topic'), toc=$('#toc');
 let html='';
-COLS.forEach(c=>{html+=`<a class="tp" href="#part-${c.p}" data-tp="${c.p}" style="--c:var(--p${c.p})">${c.h}</a>`;c.g.forEach(([m,ids])=>{html+=`<div class="tm" data-tm="${m}">${m}</div>`+ids.map(id=>`<a href="#${id}" data-t="${id}">${LBL[id]}</a>`).join('')})});
+COLS.forEach(c=>{html+=`<a class="tp" href="#part-${c.p}" data-tp="${c.p}" style="--c:var(--p${c.p})">${c.h}</a>`;c.g.forEach(([m,ids])=>{html+=`<div class="tm" data-tm="${m}">${m}</div>`+ids.map(id=>`<a href="#${id}" data-t="${id}" style="--c:var(--p${c.p})">${LBL[id]}</a>`).join('')})});
 toc.innerHTML=html;
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){$$('a.cur',toc).forEach(a=>a.classList.remove('cur'));const a=$(`a[data-t="${e.target.id}"]`,toc);if(a){a.classList.add('cur');const y=a.offsetTop-toc.clientHeight/3;if(Math.abs(toc.scrollTop-y)>toc.clientHeight/3)toc.scrollTo({top:y,behavior:reduce?'auto':'smooth'})}}})},{rootMargin:'-20% 0px -70% 0px'});
 topics.forEach(t=>io.observe(t));
@@ -2308,9 +2330,9 @@ setup('mono');
 
 /* ---------- main page tabs ---------- */
 {
-const t=$('.tabs2'), th=$('.thumb',t), tabs=$$('button',t), mp=$('#map'), hn=$('#maphint'), tl=$('#threads');
+const t=$('.tabs2'), th=$('.thumb',t), tabs=$$('button',t), mp=$('#map'), tl=$('#threads');
 const mv=()=>{const a=$('[aria-selected=true]',t);if(!a.offsetWidth)return;th.style.left=a.offsetLeft+'px';th.style.width=a.offsetWidth+'px'};
-function sel(b){tabs.forEach(x=>x.setAttribute('aria-selected',x===b));const ideas=b.id==='tb-ideas';mp.classList.toggle('ov-hide',ideas);hn.classList.toggle('ov-hide',ideas);tl.classList.toggle('ov-hide',!ideas);requestAnimationFrame(mv)}
+function sel(b){tabs.forEach(x=>x.setAttribute('aria-selected',x===b));const ideas=b.id==='tb-ideas';mp.classList.toggle('ov-hide',ideas);tl.classList.toggle('ov-hide',!ideas);requestAnimationFrame(mv)}
 tabs.forEach(b=>b.addEventListener('click',()=>sel(b)));
 t.addEventListener('keydown',e=>{const i=tabs.indexOf(document.activeElement);if(i<0)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=tabs[(i+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];n.focus();sel(n)}});
 new ResizeObserver(mv).observe(t); document.fonts&&document.fonts.ready.then(mv); mv();
