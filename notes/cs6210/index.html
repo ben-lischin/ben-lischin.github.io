@@ -2077,13 +2077,17 @@ function showTip(ch,rel){
 }
 function hideTip(){ if(tipFor) tipFor.removeAttribute('aria-describedby'); tipFor=null; tip.classList.remove('show') }
 addEventListener('scroll',placeTip,{passive:true}); addEventListener('resize',placeTip);
+// Only on devices that really hover (a tap on a phone also fires mouseenter/focus, then the
+// link jumps into the notes with the card left on screen), or when focus came from the keyboard.
+const canHover=matchMedia('(hover: hover) and (pointer: fine)');
+const tipAllowed=(ev,ch)=>ev&&ev.type==='mouseenter'?canHover.matches:ch.matches(':focus-visible');
 $$('.chip',map).forEach(ch=>{
-  const on=()=>{const id=ch.dataset.id;const rel=LINKS.map((e,k)=>[e,k]).filter(([e])=>e[0]===id||e[1]===id);
+  const on=(ev)=>{const id=ch.dataset.id;const rel=LINKS.map((e,k)=>[e,k]).filter(([e])=>e[0]===id||e[1]===id);
     $$('g',esvg).forEach(g=>g.classList.toggle('on',rel.some(([,k])=>k==g.dataset.k)));esvg.classList.toggle('dimall',rel.length>0);
     rel.forEach(([e])=>$(`.chip[data-id="${e[0]===id?e[1]:e[0]}"]`,map).classList.add('on'));
-    showTip(ch,rel);};
+    if(tipAllowed(ev,ch)) showTip(ch,rel);};
   const off=()=>{$$('g',esvg).forEach(g=>g.classList.remove('on'));esvg.classList.remove('dimall');$$('.chip.on',map).forEach(c=>c.classList.remove('on'));hideTip()};
-  ch.addEventListener('mouseenter',on);ch.addEventListener('focus',on);ch.addEventListener('mouseleave',off);ch.addEventListener('blur',off);
+  ch.addEventListener('mouseenter',on);ch.addEventListener('focus',on);ch.addEventListener('mouseleave',off);ch.addEventListener('blur',off);ch.addEventListener('click',hideTip);
 });
 
 /* ---------- TOC ---------- */
@@ -2352,6 +2356,7 @@ function hist(push,v){
   try{ history[f]({v},'',clean()) }catch(e){ try{ history[f]({v},'') }catch(e2){} }
 }
 function show(h,jump){
+  const mt=document.getElementById('maptip'); if(mt) mt.classList.remove('show');
   const t=h&&h!=='overview'&&h!=='notes'?document.getElementById(h):null;
   const notes=h==='notes'||(t&&nv.contains(t));
   if(notes&&!ov.hidden) ovY=scrollY;
