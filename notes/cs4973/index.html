@@ -405,7 +405,7 @@ svg.d .dotm{fill:var(--mut)}
 <h2>02 · Integer structures</h2>
 
 <section class="topic" id="veb" data-part="2" data-mod="" style="--c:var(--p2)">
-<h3>van Emde Boas, v1–v5 <small>Successor in O(log log u) for integer keys</small></h3>
+<h3>van Emde Boas tree<small>Successor in O(log log u) for integer keys</small></h3>
 <p class="gist">If keys are integers from a fixed universe {0, …, u − 1}, recursing on √u-sized clusters makes insert, delete and successor all O(log log u).</p>
 <figure class="fig" id="f-bsttri"><div class="fs"><svg class="d" viewBox="0 0 480 160" role="img" aria-label="Balanced binary search tree height log u versus vEB depth log log u" style="max-width:480px;min-width:0;margin:0 auto"><path d="M130 12 L60.0 116 L200.0 116 Z" class="ln"/><path d="M122.0 32.8 L138.0 32.8" class="ln"/><path d="M108.0 53.6 L152.0 53.6" class="ln"/><path d="M94.0 74.4 L166.0 74.4" class="ln"/><path d="M80.0 95.2 L180.0 95.2" class="ln"/><path d="M44 12 L44 116" class="ln"/><path d="M39 12 L49 12" class="ln"/><path d="M39 116 L49 116" class="ln"/><text x="36" y="68" class="tb" text-anchor="end">log u</text><path d="M60 130 L200 130" class="ln"/><path d="M60 125 L60 135" class="ln"/><path d="M200 125 L200 135" class="ln"/><text x="130" y="150" class="tb" text-anchor="middle">u</text><text x="230" y="52" class="tb" text-anchor="start">balanced BST: log u levels</text><text x="230" y="70" class="ts" text-anchor="start">(32 for 32-bit keys)</text><text x="230" y="100" class="tt" text-anchor="start">vEB: lg lg u levels of recursion</text><text x="230" y="118" class="ts" text-anchor="start">2^64 → 2^32 → 2^16 → 2^8 → 2^4</text></svg></div></figure>
 
@@ -1680,7 +1680,7 @@ const UNITS=[
 ];
 const SEC={
  intro:[['io-model','The I/O model'],['mem-hier','Memory hierarchy'],['btree','B-trees'],['exact-approx','Exact vs approximate']],
- int:[['veb','van Emde Boas, v1–v5'],['veb-ops','vEB insert & delete'],['xfast','X-fast trie'],['yfast','Y-fast trie']],
+ int:[['veb','van Emde Boas tree'],['veb-ops','vEB insert & delete'],['xfast','X-fast trie'],['yfast','Y-fast trie']],
  succ:[['succinct','Small-space senses'],['levelorder','Level-order bits'],['rank-select','Rank & select']],
  str:[['tries','Tries'],['suffix-tree','Suffix trees'],['suffix-array','Suffix arrays'],['bwt','Burrows–Wheeler'],['fm-index','FM index']],
  hash:[['balls-bins','Balls & bins'],['collisions','Chaining & probing'],['hash-families','Hash families'],['perfect','Perfect hashing'],['cuckoo','Cuckoo hashing'],['two-choice','2-choice & iceberg']],
