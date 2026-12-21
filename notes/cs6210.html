@@ -319,7 +319,7 @@ svg.d .dotm{fill:var(--mut)}
 <rect data-k="fs" x="55" y="150" width="140" height="40" rx="6" class="bt"/><text x="125" y="175" text-anchor="middle">File system</text>
 <rect data-k="drv" x="210" y="150" width="140" height="40" rx="6" class="bt"/><text x="280" y="175" text-anchor="middle">Disk driver</text>
 <rect x="370" y="150" width="140" height="40" rx="6" class="bt"/><text x="440" y="175" text-anchor="middle">Memory mgr</text>
-<path d="M330 100 C330 128 436 124 440 148" class="lw ar dash"/><text x="515" y="76" text-anchor="middle" class="tw">an errant app can</text><text x="515" y="94" text-anchor="middle" class="tw">corrupt the OS</text>
+<path d="M330 100 C330 128 434 112.2 438 136.2 L440 148" class="lw ar dash"/><text x="515" y="76" text-anchor="middle" class="tw">an errant app can</text><text x="515" y="94" text-anchor="middle" class="tw">corrupt the OS</text>
 </g>
 <g data-only="micro" data-view="micro">
 <line x1="20" y1="126" x2="620" y2="126" class="ln dash"/><text x="422" y="120" text-anchor="middle" class="ts">protection boundary</text>
@@ -410,14 +410,14 @@ svg.d .dotm{fill:var(--mut)}
 </ul>
 </div>
 <figure class="fig st" id="f-spin">
-<div class="fs"><svg class="d" viewBox="0 0 520 230" style="min-width:440px" role="img" aria-label="Create, resolve and combine protection domains">
-<rect x="20" y="40" width="150" height="80" rx="10" class="bx" data-h="0"/><text x="95" y="66" text-anchor="middle" class="tb">Domain A</text><text x="95" y="86" text-anchor="middle" class="ts">exports: fs.read</text>
-<rect x="350" y="40" width="150" height="80" rx="10" class="bx" data-s="0" data-h="0"/><text x="425" y="66" text-anchor="middle" class="tb">Domain B</text><text x="425" y="86" text-anchor="middle" class="ts">imports: fs.read</text>
-<path d="M350 80 L172 80" class="ln ar" data-s="1" data-h="1"/><text x="260" y="72" text-anchor="middle" class="ts" data-s="1">name linked</text>
-<text x="260" y="100" text-anchor="middle" class="tt" data-s="1">calls at memory speed</text>
-<rect x="10" y="28" width="500" height="104" rx="14" class="bt dash" style="stroke-dasharray:6 5;fill:none" data-s="2" data-h="2"/>
-<text x="260" y="160" text-anchor="middle" class="tb" data-s="2">Aggregate domain A ∪ B</text>
-<text x="260" y="190" text-anchor="middle" class="ts">all inside SPIN's one hardware address space</text>
+<div class="fs"><svg class="d" viewBox="0 0 400 150" style="min-width:0;max-width:360px;margin:0 auto" role="img" aria-label="Create, resolve and combine protection domains">
+<rect x="14" y="30" width="106" height="56" rx="10" class="bx" data-h="0"/><text x="67" y="53" text-anchor="middle" class="tb">Domain A</text><text x="67" y="71" text-anchor="middle" class="ts">exports: fs.read</text>
+<rect x="280" y="30" width="106" height="56" rx="10" class="bx" data-s="0" data-h="0"/><text x="333" y="53" text-anchor="middle" class="tb">Domain B</text><text x="333" y="71" text-anchor="middle" class="ts">imports: fs.read</text>
+<path d="M280 58 L122 58" class="ln ar" data-s="1" data-h="1"/><text x="200" y="50" text-anchor="middle" class="ts" data-s="1">name linked</text>
+<text x="200" y="76" text-anchor="middle" class="tt" data-s="1">calls at memory speed</text>
+<rect x="6" y="20" width="388" height="76" rx="14" class="bt dash" style="stroke-dasharray:6 5;fill:none" data-s="2" data-h="2"/>
+<text x="200" y="116" text-anchor="middle" class="tb" data-s="2">Aggregate domain A ∪ B</text>
+<text x="200" y="138" text-anchor="middle" class="ts">all inside SPIN's one hardware address space</text>
 </svg></div>
 <div class="cap"></div>
 <ol class="caps"><li><b>Create</b>: initialize a domain's object with its contents and export its names.</li><li><b>Resolve</b>: link names between a source and target domain. After that, sharing happens at memory speed, like dynamic linking.</li><li><b>Combine</b>: merge resolved domains into a larger aggregate domain. New OS services become part of the same address space, with no crossings between them.</li></ol>
@@ -489,7 +489,7 @@ svg.d .dotm{fill:var(--mut)}
 <rect x="40" y="45" width="120" height="40" rx="6" class="bt"/><text x="100" y="70" text-anchor="middle">Domain 1</text>
 <rect x="180" y="45" width="120" height="40" rx="6" class="bp2"/><text x="240" y="70" text-anchor="middle">Domain 2</text>
 <rect x="320" y="45" width="120" height="40" rx="6" class="bp3"/><text x="380" y="70" text-anchor="middle">Domain 3</text>
-<path d="M160 120 L180 120 M300 120 L320 120" class="ln"/><text x="320" y="140" text-anchor="middle" class="tt">segment registers bound each domain: switch = reload a register, no TLB flush</text>
+<text x="320" y="140" text-anchor="middle" class="tt">segment registers bound each domain: switch = reload a register, no TLB flush</text>
 <text x="320" y="162" text-anchor="middle" class="ts">caches stay warm, so explicit and implicit costs are both small</text>
 </g>
 <g data-only="large">
@@ -531,19 +531,19 @@ svg.d .dotm{fill:var(--mut)}
 <li><b>Native (bare-metal)</b>: hypervisor runs on the hardware, all guests on top of it. <b>Hosted</b>: hypervisor runs on a host OS.</li>
 </ul>
 <figure class="fig">
-<div class="fs"><svg class="d" viewBox="0 0 520 170" style="min-width:420px" role="img" aria-label="Native versus hosted hypervisor stacks">
+<div class="fs"><svg class="d" viewBox="0 0 470 170" style="min-width:0" role="img" aria-label="Native versus hosted hypervisor stacks">
 <text x="125" y="18" text-anchor="middle" class="tb">Native (bare metal)</text>
 <rect x="20" y="30" width="95" height="40" rx="6" class="bx"/><text x="67" y="55" text-anchor="middle">Guest 1</text>
 <rect x="135" y="30" width="95" height="40" rx="6" class="bx"/><text x="182" y="55" text-anchor="middle">Guest 2</text>
 <rect x="20" y="80" width="210" height="34" rx="6" class="bt"/><text x="125" y="102" text-anchor="middle">Hypervisor</text>
 <rect x="20" y="124" width="210" height="30" rx="6" class="bx"/><text x="125" y="144" text-anchor="middle">Hardware</text>
-<text x="395" y="18" text-anchor="middle" class="tb">Hosted</text>
+<g transform="translate(-44,0)"><text x="395" y="18" text-anchor="middle" class="tb">Hosted</text>
 <rect x="290" y="30" width="95" height="34" rx="6" class="bx"/><text x="337" y="52" text-anchor="middle">Guest 1</text>
 <rect x="405" y="30" width="95" height="34" rx="6" class="bx"/><text x="452" y="52" text-anchor="middle">Guest 2</text>
 <rect x="290" y="70" width="210" height="26" rx="6" class="bt"/><text x="395" y="88" text-anchor="middle">Hypervisor</text>
 <rect x="290" y="100" width="210" height="22" rx="6" class="bp2"/><text x="395" y="116" text-anchor="middle" class="ts">Host OS</text>
 <rect x="290" y="128" width="210" height="26" rx="6" class="bx"/><text x="395" y="146" text-anchor="middle">Hardware</text>
-</svg></div>
+</g></svg></div>
 </figure>
 </div>
 <div>
@@ -579,8 +579,8 @@ svg.d .dotm{fill:var(--mut)}
 <rect x="140" y="214" width="250" height="46" rx="6" class="bp2" data-s="5"/><text x="265" y="234" text-anchor="middle" class="tb" data-s="5">Guest PT</text><text x="265" y="250" text-anchor="middle" class="ts" data-s="5">guest maps toward machine pages itself</text>
 <rect x="600" y="214" width="70" height="46" rx="6" class="bx" data-s="5"/><text x="635" y="242" text-anchor="middle" class="tb" data-s="5">MPN</text>
 <path d="M100 237 L138 237" class="ln ar" data-s="5"/><path d="M390 237 L598 237" class="ln ar" data-s="5"/>
-<rect x="430" y="262" width="150" height="32" rx="6" class="bt" data-s="6" data-h="6"/><text x="505" y="283" text-anchor="middle" data-s="6">Xen validates</text>
-<path d="M265 260 L265 278 L428 278" class="lt ar" data-s="6"/><text x="275" y="292" class="ts" data-s="6">hypercall: create / switch / update PT</text>
+<rect x="500" y="262" width="150" height="32" rx="6" class="bt" data-s="6" data-h="6"/><text x="575" y="283" text-anchor="middle" data-s="6">Xen validates</text>
+<path d="M265 260 L265 278 L498 278" class="lt ar" data-s="6"/><text x="275" y="292" class="ts" data-s="6">hypercall: create / switch / update PT</text>
 </svg></div>
 <div class="cap"></div>
 <ol class="caps">
@@ -607,7 +607,7 @@ svg.d .dotm{fill:var(--mut)}
 <ellipse cx="240" cy="150" rx="26" ry="14" class="bw" data-e="1"/>
 <ellipse cx="240" cy="148" rx="64" ry="28" class="bw" data-s="1" data-h="1,2"/><text x="240" y="152" text-anchor="middle" class="tb" data-s="1">balloon (pinned)</text>
 <rect x="30" y="130" width="96" height="40" rx="6" class="bx" data-s="2"/><text x="78" y="155" text-anchor="middle" class="ts" data-s="2">swap disk</text>
-<path d="M200 92 Q 160 120 128 140" class="lw ar" data-s="2" data-h="2"/><text x="132" y="118" class="ts" data-s="2">guest pages out</text>
+<path d="M200 92 C173.3 110.7 159.5 120.3 138.2 133.6 L128 140" class="lw ar" data-s="2" data-h="2"/><text x="30" y="120" class="ts" data-s="2">guest pages out</text>
 <g><rect x="366" y="66" width="30" height="26" rx="4" class="bt"/><rect x="402" y="66" width="30" height="26" rx="4" class="bt"/><rect x="438" y="66" width="30" height="26" rx="4" class="bt"/><rect x="474" y="66" width="30" height="26" rx="4" class="bt"/><rect x="510" y="66" width="30" height="26" rx="4" class="bt"/><rect x="546" y="66" width="30" height="26" rx="4" class="bt"/></g>
 <g data-s="4"><rect x="582" y="66" width="30" height="26" rx="4" class="bt" data-h="4"/><rect x="618" y="66" width="30" height="26" rx="4" class="bt" data-h="4"/></g>
 <ellipse cx="610" cy="150" rx="44" ry="20" class="bw" data-e="4"/><text x="610" y="154" text-anchor="middle" class="ts" data-e="4">balloon</text>
@@ -686,7 +686,7 @@ svg.d .dotm{fill:var(--mut)}
 </tbody></table></div>
 <figure class="fig" id="f-ring">
 <div class="two" style="align-items:center">
-<div class="fs"><svg class="d" id="ringSvg" viewBox="0 0 320 300" style="min-width:280px;max-width:360px;margin:auto" role="img" aria-label="Xen I/O ring with four pointers"></svg></div>
+<div><div class="fs"><svg class="d" id="ringSvg" viewBox="-64 -18 448 318" style="min-width:0;max-width:470px;margin:auto" role="img" aria-label="Xen I/O ring with four pointers"></svg></div><div style="text-align:center;margin-top:2px"><button id="rg0" class="rgreset" title="Back to an empty ring">↺ reset</button></div></div>
 <div>
 <div class="ctl" style="margin-top:0">
 <button class="btn" id="rg1">Guest: queue request</button>
@@ -736,7 +736,7 @@ svg.d .dotm{fill:var(--mut)}
 <rect x="20" y="76" width="120" height="34" rx="6" class="bt"/><text x="80" y="98" text-anchor="middle" class="mono">x = 7 (wrote)</text>
 <g data-only="inv"><rect x="175" y="76" width="120" height="34" rx="6" class="bw"/><text x="235" y="98" text-anchor="middle" class="mono">x invalid</text><rect x="330" y="76" width="120" height="34" rx="6" class="bw"/><text x="390" y="98" text-anchor="middle" class="mono">x invalid</text></g>
 <g data-only="upd"><rect x="175" y="76" width="120" height="34" rx="6" class="bt"/><text x="235" y="98" text-anchor="middle" class="mono">x = 7</text><rect x="330" y="76" width="120" height="34" rx="6" class="bt"/><text x="390" y="98" text-anchor="middle" class="mono">x = 7</text></g>
-<line x1="20" y1="150" x2="450" y2="150" class="ln" style="stroke-width:3"/><text x="450" y="142" text-anchor="end" class="ts">system bus</text>
+<line x1="20" y1="150" x2="450" y2="150" class="ln" style="stroke-width:3"/><text x="450" y="166" text-anchor="end" class="ts">system bus</text>
 <path d="M80 110 L80 148" class="lt ar"/><path d="M235 150 L235 112" class="lt ar"/><path d="M390 150 L390 112" class="lt ar"/>
 <text x="235" y="172" text-anchor="middle" class="tt" data-only="inv">broadcast invalidate(x)</text>
 <text x="235" y="172" text-anchor="middle" class="tt" data-only="upd">broadcast update(x, 7)</text>
@@ -807,9 +807,9 @@ svg.d .dotm{fill:var(--mut)}
 <rect x="20" y="80" width="50" height="40" rx="6" class="bt"/><text x="45" y="105" text-anchor="middle" class="tb">L</text>
 <text x="80" y="105" class="ts" data-e="1">→ nil (free)</text>
 <path d="M70 100 L118 100" class="ln ar" data-s="1" data-e="2"/>
-<path d="M45 80 C45 40 360 40 360 70" class="ln ar" data-s="2" data-e="3"/>
-<path d="M45 80 C45 30 530 30 530 70" class="ln ar" data-s="3" data-e="6"/>
-<path d="M45 120 C45 200 300 200 468 200" class="lw ar" data-s="6"/>
+<path d="M45 80 C45 40 360 28 360 58 L360 70" class="ln ar" data-s="2" data-e="3"/>
+<path d="M45 80 C45 30 530 18 530 58 L530 70" class="ln ar" data-s="3" data-e="6"/>
+<path d="M45 120 C45 200 288 200 456 200 L468 200" class="lw ar" data-s="6"/>
 <g data-s="1"><rect x="120" y="72" width="140" height="56" rx="8" class="bx" data-h="1,4"/><text x="134" y="94" class="tb">T1</text>
 <text x="134" y="114" class="ts" data-e="4">holding the lock</text><text x="134" y="114" class="ts" data-s="4">released</text></g>
 <g data-s="2"><rect x="290" y="72" width="140" height="56" rx="8" class="bx" data-h="2,4,5"/><text x="304" y="94" class="tb">T2</text>
@@ -818,7 +818,7 @@ svg.d .dotm{fill:var(--mut)}
 <g data-s="3"><rect x="460" y="72" width="140" height="56" rx="8" class="bx" data-h="3,5,6"/><text x="474" y="94" class="tb">T3</text>
 <text x="474" y="114" class="ts" data-e="5">spins on own got_it</text><text x="474" y="114" class="tt" data-s="5" data-e="6">holding</text><text x="474" y="114" class="tw" data-s="6">CAS(L,T3,nil) fails</text>
 <path d="M430 100 L458 100" class="ln ar"/></g>
-<g data-s="6"><rect x="470" y="176" width="150" height="50" rx="8" class="bw" data-h="7"/><text x="484" y="196" class="tb">T4</text>
+<g data-s="6"><rect x="470" y="176" width="180" height="50" rx="8" class="bw" data-h="7"/><text x="484" y="196" class="tb">T4</text>
 <text x="484" y="214" class="ts" data-e="7">swapped in, not linked yet</text><text x="484" y="214" class="tt" data-s="7">linked → got_it = true</text></g>
 <path d="M545 128 L545 174" class="lt ar dash" data-s="7"/>
 </svg></div>
@@ -873,17 +873,17 @@ else: while sense != local_sense: spin</pre>
 </div>
 </div>
 <figure class="fig st" id="f-tour">
-<div class="fs"><svg class="d" viewBox="0 0 680 330" role="img" aria-label="Tournament barrier with eight processors: arrival rounds and wakeup">
-<text x="16" y="24" class="ts">arrival: losers signal predetermined winners</text><text x="16" y="322" class="ts">wakeup: winners wake the ones they beat</text>
-<g class="r1" data-s="1" data-h="1"><path d="M140 190 C140 150 60 150 60 190" class="ln ar"/><path d="M300 190 C300 150 220 150 220 190" class="ln ar"/><path d="M460 190 C460 150 380 150 380 190" class="ln ar"/><path d="M620 190 C620 150 540 150 540 190" class="ln ar"/></g>
-<g data-s="2" data-h="2"><path d="M220 190 C220 110 60 110 60 190" class="ln ar"/><path d="M540 190 C540 110 380 110 380 190" class="ln ar"/></g>
-<g data-s="3" data-h="3"><path d="M380 190 C380 50 60 50 60 190" class="ln ar"/></g>
-<text x="60" y="44" text-anchor="middle" class="tt" data-s="3">champion: all arrived</text>
-<g data-s="4"><path d="M60 218 C60 300 380 300 380 218" class="lt ar"/></g>
-<g data-s="5"><path d="M60 218 C60 270 220 270 220 218" class="lt ar"/><path d="M380 218 C380 270 540 270 540 218" class="lt ar"/></g>
-<g data-s="6"><path d="M60 218 C60 248 140 248 140 218" class="lt ar"/><path d="M220 218 C220 248 300 248 300 218" class="lt ar"/><path d="M380 218 C380 248 460 248 460 218" class="lt ar"/><path d="M540 218 C540 248 620 248 620 218" class="lt ar"/></g>
-<g><circle cx="60" cy="204" r="14" class="bt"/><circle cx="140" cy="204" r="14" class="bx"/><circle cx="220" cy="204" r="14" class="bt"/><circle cx="300" cy="204" r="14" class="bx"/><circle cx="380" cy="204" r="14" class="bt"/><circle cx="460" cy="204" r="14" class="bx"/><circle cx="540" cy="204" r="14" class="bt"/><circle cx="620" cy="204" r="14" class="bx"/>
-<text x="60" y="208" text-anchor="middle" class="tb">0</text><text x="140" y="208" text-anchor="middle" class="tb">1</text><text x="220" y="208" text-anchor="middle" class="tb">2</text><text x="300" y="208" text-anchor="middle" class="tb">3</text><text x="380" y="208" text-anchor="middle" class="tb">4</text><text x="460" y="208" text-anchor="middle" class="tb">5</text><text x="540" y="208" text-anchor="middle" class="tb">6</text><text x="620" y="208" text-anchor="middle" class="tb">7</text></g>
+<div class="fs"><svg class="d" viewBox="0 0 680 252" role="img" aria-label="Tournament barrier with eight processors: arrival rounds and wakeup">
+<text x="16" y="24" class="ts">arrival: losers signal predetermined winners</text><text x="16" y="244" class="ts">wakeup: winners wake the ones they beat</text>
+<g class="r1" data-s="1" data-h="1"><path d="M140 134 C140 106 60 94 60 122 L60 134" class="ln ar"/><path d="M300 134 C300 106 220 94 220 122 L220 134" class="ln ar"/><path d="M460 134 C460 106 380 94 380 122 L380 134" class="ln ar"/><path d="M620 134 C620 106 540 94 540 122 L540 134" class="ln ar"/></g>
+<g data-s="2" data-h="2"><path d="M220 134 C220 78 60 66 60 122 L60 134" class="ln ar"/><path d="M540 134 C540 78 380 66 380 122 L380 134" class="ln ar"/></g>
+<g data-s="3" data-h="3"><path d="M380 134 C380 36 60 24 60 122 L60 134" class="ln ar"/></g>
+<text x="44" y="48" class="tt" data-s="3">champion: all arrived</text>
+<g data-s="4"><path d="M60 162 C60 221 380 233 380 174 L380 162" class="lt ar"/></g>
+<g data-s="5"><path d="M60 162 C60 199 220 211 220 174 L220 162" class="lt ar"/><path d="M380 162 C380 199 540 211 540 174 L540 162" class="lt ar"/></g>
+<g data-s="6"><path d="M60 162 C60 184 140 196 140 174 L140 162" class="lt ar"/><path d="M220 162 C220 184 300 196 300 174 L300 162" class="lt ar"/><path d="M380 162 C380 184 460 196 460 174 L460 162" class="lt ar"/><path d="M540 162 C540 184 620 196 620 174 L620 162" class="lt ar"/></g>
+<g><circle cx="60" cy="148" r="14" class="bt"/><circle cx="140" cy="148" r="14" class="bx"/><circle cx="220" cy="148" r="14" class="bt"/><circle cx="300" cy="148" r="14" class="bx"/><circle cx="380" cy="148" r="14" class="bt"/><circle cx="460" cy="148" r="14" class="bx"/><circle cx="540" cy="148" r="14" class="bt"/><circle cx="620" cy="148" r="14" class="bx"/>
+<text x="60" y="152" text-anchor="middle" class="tb">0</text><text x="140" y="152" text-anchor="middle" class="tb">1</text><text x="220" y="152" text-anchor="middle" class="tb">2</text><text x="300" y="152" text-anchor="middle" class="tb">3</text><text x="380" y="152" text-anchor="middle" class="tb">4</text><text x="460" y="152" text-anchor="middle" class="tb">5</text><text x="540" y="152" text-anchor="middle" class="tb">6</text><text x="620" y="152" text-anchor="middle" class="tb">7</text></g>
 </svg></div>
 <div class="cap"></div>
 <ol class="caps"><li>Eight processors arrive. Winners of every match are fixed ahead of time (teal), so each loser knows exactly whose flag to set.</li><li>Round 1: 1 → 0, 3 → 2, 5 → 4, 7 → 6. Each winner spins on its own, statically known flag.</li><li>Round 2: 2 → 0 and 6 → 4.</li><li>Round 3: 4 → 0. Only the champion, P0, knows everyone has arrived.</li><li>Wakeup: P0 wakes P4, the processor it beat last.</li><li>P0 wakes P2; P4 wakes P6.</li><li>Every round-1 winner wakes its loser. log₂n rounds each way, O(log n) communication.</li></ol>
@@ -931,7 +931,7 @@ else: while sense != local_sense: spin</pre>
 <rect x="250" y="56" width="180" height="48" rx="8" class="bt"/><text x="340" y="78" text-anchor="middle" class="tb">A-stack</text><text x="340" y="95" text-anchor="middle" class="ts">mapped into client and server</text>
 <path d="M124 80 L248 80" class="lt ar"/><text x="186" y="72" text-anchor="middle" class="tt">1</text>
 <path d="M430 80 L554 80" class="lt ar"/><text x="492" y="72" text-anchor="middle" class="tt">2</text>
-<rect x="250" y="124" width="180" height="36" rx="6" class="bx"/><text x="340" y="147" text-anchor="middle" class="ts">kernel: validate BO, switch domain</text>
+<rect x="222" y="124" width="236" height="36" rx="6" class="bx"/><text x="340" y="147" text-anchor="middle" class="ts">kernel: validate BO, switch domain</text>
 <text x="340" y="192" text-anchor="middle" class="tt">2 copies each way (marshal, unmarshal), none through the kernel</text>
 </g>
 </svg></div>
@@ -1011,15 +1011,15 @@ else: while sense != local_sense: spin</pre>
 <figure class="fig">
 <div class="fs"><svg class="d" viewBox="0 0 440 250" style="min-width:380px" role="img" aria-label="Tornado clustered object: one reference, per-processor representations">
 <rect x="130" y="14" width="180" height="40" rx="8" class="bt"/><text x="220" y="39" text-anchor="middle" class="tb">one object reference</text>
-<rect x="20" y="96" width="120" height="36" rx="6" class="bx"/><text x="80" y="119" text-anchor="middle" class="ts">CPU 0 translation table</text>
-<rect x="160" y="96" width="120" height="36" rx="6" class="bx"/><text x="220" y="119" text-anchor="middle" class="ts">CPU 1 translation table</text>
-<rect x="300" y="96" width="120" height="36" rx="6" class="bx"/><text x="360" y="119" text-anchor="middle" class="ts">CPU 2 translation table</text>
+<rect x="20" y="96" width="120" height="36" rx="6" class="bx"/><text x="80" y="111" text-anchor="middle" class="ts">CPU 0</text><text x="80" y="125" text-anchor="middle" class="ts">translation table</text>
+<rect x="160" y="96" width="120" height="36" rx="6" class="bx"/><text x="220" y="111" text-anchor="middle" class="ts">CPU 1</text><text x="220" y="125" text-anchor="middle" class="ts">translation table</text>
+<rect x="300" y="96" width="120" height="36" rx="6" class="bx"/><text x="360" y="111" text-anchor="middle" class="ts">CPU 2</text><text x="360" y="125" text-anchor="middle" class="ts">translation table</text>
 <path d="M180 54 L90 94" class="ln ar"/><path d="M220 54 L220 94" class="ln ar"/><path d="M260 54 L350 94" class="ln ar"/>
 <rect x="30" y="160" width="100" height="34" rx="6" class="bp2"/><text x="80" y="182" text-anchor="middle">rep 0</text>
 <rect x="170" y="160" width="100" height="34" rx="6" class="bp2"/><text x="220" y="182" text-anchor="middle">rep 1</text>
 <rect x="310" y="160" width="100" height="34" rx="6" class="bw"/><text x="360" y="182" text-anchor="middle">miss</text>
 <path d="M80 132 L80 158" class="ln ar"/><path d="M220 132 L220 158" class="ln ar"/><path d="M360 132 L360 158" class="lw ar"/>
-<text x="360" y="214" text-anchor="middle" class="ts">miss handling table → object miss</text><text x="360" y="230" text-anchor="middle" class="ts">handler → global miss handler</text>
+<text x="432" y="214" text-anchor="end" class="ts">miss handling table → object miss</text><text x="432" y="230" text-anchor="end" class="ts">handler → global miss handler</text>
 <text x="20" y="214" class="ts">replicas kept consistent in</text><text x="20" y="230" class="ts">software via PPC</text>
 </svg></div>
 </figure>
@@ -1086,21 +1086,21 @@ else: while sense != local_sense: spin</pre>
 <h3>Lamport's mutual exclusion <small>A lock from logical clocks alone</small></h3>
 <p class="gist">Every node keeps a local queue of lock requests ordered by (timestamp, pid). You hold the lock when your request heads your own queue and you've heard something later than it from everyone else.</p>
 <figure class="fig st" id="f-mutex">
-<div class="fs"><svg class="d" viewBox="0 0 680 250" role="img" aria-label="Request queues at three nodes during Lamport's mutual exclusion">
-<g><rect x="20" y="20" width="200" height="150" rx="12" class="bx"/><text x="34" y="44" class="tb">P1's queue</text></g>
-<g><rect x="240" y="20" width="200" height="150" rx="12" class="bx" data-h="3"/><text x="254" y="44" class="tb">P2's queue</text></g>
-<g><rect x="460" y="20" width="200" height="150" rx="12" class="bx"/><text x="474" y="44" class="tb">P3's queue</text></g>
-<g data-s="1" data-e="4"><rect x="34" y="58" width="80" height="30" rx="6" class="bp2"/><text x="74" y="78" text-anchor="middle" class="mono">(3, P2)</text><rect x="254" y="58" width="80" height="30" rx="6" class="bp2"/><text x="294" y="78" text-anchor="middle" class="mono">(3, P2)</text><rect x="474" y="58" width="80" height="30" rx="6" class="bp2"/><text x="514" y="78" text-anchor="middle" class="mono">(3, P2)</text></g>
-<g data-s="1" data-e="4"><rect x="124" y="58" width="80" height="30" rx="6" class="bp3"/><text x="164" y="78" text-anchor="middle" class="mono">(4, P1)</text><rect x="344" y="58" width="80" height="30" rx="6" class="bp3"/><text x="384" y="78" text-anchor="middle" class="mono">(4, P1)</text><rect x="564" y="58" width="80" height="30" rx="6" class="bp3"/><text x="604" y="78" text-anchor="middle" class="mono">(4, P1)</text></g>
-<g data-s="4"><rect x="34" y="58" width="80" height="30" rx="6" class="bp3" data-h="5"/><text x="74" y="78" text-anchor="middle" class="mono">(4, P1)</text><rect x="254" y="58" width="80" height="30" rx="6" class="bp3"/><text x="294" y="78" text-anchor="middle" class="mono">(4, P1)</text><rect x="474" y="58" width="80" height="30" rx="6" class="bp3"/><text x="514" y="78" text-anchor="middle" class="mono">(4, P1)</text></g>
-<text x="34" y="112" class="ts" data-s="2" data-e="4">acks from P2, P3 ✓ but not head</text>
-<text x="254" y="112" class="ts" data-s="2" data-e="3">heard (4,P1) from P1 ✓</text><text x="254" y="128" class="ts" data-s="2" data-e="3">waiting on P3…</text>
-<text x="254" y="112" class="tt" data-s="3" data-e="4">head ✓ + later msg from all ✓</text><text x="254" y="128" class="tt" data-s="3" data-e="4">P2 holds the lock</text>
-<text x="254" y="112" class="ts" data-s="4">sent unlock to all</text>
-<text x="34" y="112" class="tt" data-s="5">head ✓ + later msg from all ✓</text><text x="34" y="128" class="tt" data-s="5">P1 holds the lock</text>
-<text x="474" y="112" class="ts" data-s="2">no request of its own;</text><text x="474" y="128" class="ts" data-s="2">acks both</text>
-<text x="20" y="200" class="ts">messages per lock: request (N−1) + ack (N−1) + release (N−1) = 3(N−1)</text>
-<text x="20" y="222" class="ts">assumes in-order delivery and no message loss</text>
+<div class="fs"><svg class="d" viewBox="0 0 680 176" role="img" aria-label="Request queues at three nodes during Lamport's mutual exclusion">
+<g><rect x="20" y="14" width="206" height="104" rx="12" class="bx"/><text x="34" y="36" class="tb">P1's queue</text></g>
+<g><rect x="237" y="14" width="206" height="104" rx="12" class="bx" data-h="3"/><text x="254" y="36" class="tb">P2's queue</text></g>
+<g><rect x="454" y="14" width="206" height="104" rx="12" class="bx"/><text x="474" y="36" class="tb">P3's queue</text></g>
+<g data-s="1" data-e="4"><rect x="34" y="48" width="80" height="26" rx="6" class="bp2"/><text x="74" y="66" text-anchor="middle" class="mono">(3, P2)</text><rect x="254" y="48" width="80" height="26" rx="6" class="bp2"/><text x="294" y="66" text-anchor="middle" class="mono">(3, P2)</text><rect x="474" y="48" width="80" height="26" rx="6" class="bp2"/><text x="514" y="66" text-anchor="middle" class="mono">(3, P2)</text></g>
+<g data-s="1" data-e="4"><rect x="124" y="48" width="80" height="26" rx="6" class="bp3"/><text x="164" y="66" text-anchor="middle" class="mono">(4, P1)</text><rect x="344" y="48" width="80" height="26" rx="6" class="bp3"/><text x="384" y="66" text-anchor="middle" class="mono">(4, P1)</text><rect x="564" y="48" width="80" height="26" rx="6" class="bp3"/><text x="604" y="66" text-anchor="middle" class="mono">(4, P1)</text></g>
+<g data-s="4"><rect x="34" y="48" width="80" height="26" rx="6" class="bp3" data-h="5"/><text x="74" y="66" text-anchor="middle" class="mono">(4, P1)</text><rect x="254" y="48" width="80" height="26" rx="6" class="bp3"/><text x="294" y="66" text-anchor="middle" class="mono">(4, P1)</text><rect x="474" y="48" width="80" height="26" rx="6" class="bp3"/><text x="514" y="66" text-anchor="middle" class="mono">(4, P1)</text></g>
+<text x="34" y="90" class="ts" data-s="2" data-e="4">acks from P2, P3 ✓ but not head</text>
+<text x="254" y="90" class="ts" data-s="2" data-e="3">heard (4,P1) from P1 ✓</text><text x="254" y="106" class="ts" data-s="2" data-e="3">waiting on P3…</text>
+<text x="254" y="90" class="tt" data-s="3" data-e="4">head ✓ + later msg from all ✓</text><text x="254" y="106" class="tt" data-s="3" data-e="4">P2 holds the lock</text>
+<text x="254" y="90" class="ts" data-s="4">sent unlock to all</text>
+<text x="34" y="90" class="tt" data-s="5">head ✓ + later msg from all ✓</text><text x="34" y="106" class="tt" data-s="5">P1 holds the lock</text>
+<text x="474" y="90" class="ts" data-s="2">no request of its own;</text><text x="474" y="106" class="ts" data-s="2">acks both</text>
+<text x="20" y="144" class="ts">messages per lock: request (N−1) + ack (N−1) + release (N−1) = 3(N−1)</text>
+<text x="20" y="164" class="ts">assumes in-order delivery and no message loss</text>
 </svg></div>
 <div class="cap"></div>
 <ol class="caps">
@@ -1220,11 +1220,11 @@ else: while sense != local_sense: spin</pre>
 <rect x="240" y="88" width="200" height="40" rx="8" class="bt" data-s="2" data-h="2"/><text x="340" y="113" text-anchor="middle" data-s="2">run it, set prev = me, forward</text>
 <path d="M340 56 L340 86" class="ln ar" data-s="2"/><text x="348" y="76" class="ts" data-s="2">yes</text>
 <rect x="20" y="88" width="190" height="40" rx="8" class="bx" data-s="3" data-h="3"/><text x="115" y="113" text-anchor="middle" data-s="3">ask prev node for the code</text>
-<path d="M240 46 C200 60 150 64 120 86" class="ln ar" data-s="3"/><text x="160" y="70" class="ts" data-s="3">no</text>
+<path d="M240 46 C200 60 159.7 56.9 129.7 78.9 L120 86" class="ln ar" data-s="3"/><text x="200" y="78" class="ts" data-s="3">no</text>
 <rect x="20" y="160" width="190" height="40" rx="8" class="bt" data-s="4" data-h="4"/><text x="115" y="185" text-anchor="middle" data-s="4">store in soft-store, run</text>
 <path d="M115 128 L115 158" class="ln ar" data-s="4"/><text x="123" y="148" class="ts" data-s="4">prev has it</text>
 <rect x="240" y="160" width="200" height="40" rx="8" class="bw" data-s="5" data-h="5"/><text x="340" y="185" text-anchor="middle" data-s="5">drop the capsule</text>
-<path d="M210 112 C260 120 320 130 336 158" class="lw ar" data-s="5"/><text x="290" y="146" class="ts" data-s="5">prev doesn't</text>
+<path d="M210 112 C260 120 314 119.6 330 147.6 L336 158" class="lw ar" data-s="5"/><text x="226" y="150" class="ts" data-s="5">prev doesn't</text>
 <text x="230" y="236" text-anchor="middle" class="ts" data-s="5">higher-level end-to-end acks make the source resend</text>
 <text x="230" y="262" text-anchor="middle" class="tt" data-s="4">soft-store exploits locality: the next capsule of this type hits</text>
 </svg></div>
@@ -1278,7 +1278,7 @@ else: while sense != local_sense: spin</pre>
 </ul>
 </div>
 <figure class="fig st" id="f-spring">
-<div class="fs"><svg class="d" viewBox="0 0 470 330" style="min-width:420px" role="img" aria-label="Cross-machine object invocation through doors and network proxies">
+<div class="fs"><svg class="d" viewBox="0 0 470 330" style="min-width:0" role="img" aria-label="Cross-machine object invocation through doors and network proxies">
 <rect x="10" y="10" width="210" height="310" rx="12" class="bx dash" style="fill:none;stroke-dasharray:6 5"/><text x="22" y="30" class="ts">Node A</text>
 <rect x="250" y="10" width="210" height="310" rx="12" class="bx dash" style="fill:none;stroke-dasharray:6 5"/><text x="262" y="30" class="ts">Node B</text>
 <rect x="24" y="44" width="180" height="46" rx="8" class="bx" data-h="0"/><text x="114" y="64" text-anchor="middle" class="tb">Client domain</text><text x="114" y="81" text-anchor="middle" class="ts">invoice.submit()</text>
@@ -1288,11 +1288,11 @@ else: while sense != local_sense: spin</pre>
 <rect x="264" y="262" width="180" height="40" rx="8" class="bx" data-h="3"/><text x="354" y="287" text-anchor="middle">Nucleus B</text>
 <rect x="264" y="96" width="180" height="38" rx="8" class="bp2" data-h="4"/><text x="354" y="120" text-anchor="middle">Front object (policy)</text>
 <rect x="264" y="44" width="180" height="40" rx="8" class="bx" data-h="4"/><text x="354" y="69" text-anchor="middle" class="tb">Invoice object</text>
-<path d="M60 90 L60 260" class="lt ar" data-s="1"/>
+<path d="M24 67 L16 67 L16 282 L22 282" class="lt ar" data-s="1"/>
 <path d="M150 262 L150 198" class="lt ar" data-s="1"/>
 <path d="M204 173 L262 173" class="lt ar" data-s="2"/><text x="233" y="166" text-anchor="middle" class="ts" data-s="2">LAN</text>
 <path d="M330 196 L330 260" class="lt ar" data-s="3"/>
-<path d="M400 262 L400 136" class="lt ar" data-s="3"/>
+<path d="M444 282 L452 282 L452 115 L446 115" class="lt ar" data-s="3"/>
 <path d="M354 96 L354 86" class="lt ar" data-s="4"/>
 </svg></div>
 <div class="cap"></div>
@@ -1410,17 +1410,17 @@ else: while sense != local_sense: spin</pre>
 <rect x="20" y="30" width="180" height="90" rx="8" class="bx"/><text x="30" y="47" class="ts">local</text>
 <rect x="250" y="30" width="180" height="90" rx="8" class="bx"/><text x="260" y="47" class="ts">local</text>
 <g data-only="g1 g3 g4"><rect x="20" y="128" width="180" height="70" rx="8" class="bp3"/><text x="30" y="145" class="ts">global</text></g>
-<g data-only="g2"><rect x="20" y="128" width="180" height="70" rx="8" class="bx dash" style="stroke-dasharray:5 4;fill:none"/><text x="30" y="145" class="ts">no global part: all local</text></g>
+<g data-only="g2"><rect x="20" y="128" width="180" height="70" rx="8" class="bx dash" style="stroke-dasharray:5 4;fill:none"/><text x="30" y="190" class="ts">no global part: all local</text></g>
 <rect x="250" y="128" width="180" height="70" rx="8" class="bp3"/><text x="260" y="145" class="ts">global</text>
 <g data-only="g3 g4"><rect x="480" y="30" width="180" height="90" rx="8" class="bx"/><text x="490" y="47" class="ts">local</text><rect x="480" y="128" width="180" height="70" rx="8" class="bp3"/><text x="490" y="145" class="ts">global</text><rect x="520" y="155" width="40" height="26" rx="4" class="bw"/><text x="540" y="173" text-anchor="middle" class="mono">o</text><rect x="480" y="214" width="180" height="30" rx="6" class="bx"/><text x="570" y="234" text-anchor="middle" class="ts">disk</text><path d="M560 181 L585 212" class="lw ar dash"/></g>
-<g data-only="g1"><rect x="300" y="155" width="40" height="26" rx="4" class="bt"/><text x="320" y="173" text-anchor="middle" class="mono">x</text><path d="M300 168 C220 140 160 100 120 80" class="lt ar"/><rect x="90" y="60" width="40" height="26" rx="4" class="bt"/><text x="110" y="78" text-anchor="middle" class="mono">x</text>
-<rect x="60" y="155" width="40" height="26" rx="4" class="bw"/><text x="80" y="173" text-anchor="middle" class="mono">y</text><path d="M100 172 C180 200 280 200 360 182" class="lw ar"/></g>
-<g data-only="g2"><rect x="300" y="155" width="40" height="26" rx="4" class="bt"/><text x="320" y="173" text-anchor="middle" class="mono">x</text><path d="M300 168 C220 140 160 100 120 80" class="lt ar"/><rect x="90" y="60" width="40" height="26" rx="4" class="bt"/><text x="110" y="78" text-anchor="middle" class="mono">x</text>
-<rect x="40" y="86" width="40" height="26" rx="4" class="bw"/><text x="60" y="104" text-anchor="middle" class="mono">y</text><path d="M80 104 C180 130 260 150 360 170" class="lw ar"/><text x="40" y="225" class="ts">LRU local page y is the victim</text></g>
+<g data-only="g1"><rect x="300" y="155" width="40" height="26" rx="4" class="bt"/><text x="320" y="173" text-anchor="middle" class="mono">x</text><path d="M300 168 C220 140 170.7 105.4 130.7 85.4 L120 80" class="lt ar"/><rect x="90" y="60" width="40" height="26" rx="4" class="bt"/><text x="110" y="78" text-anchor="middle" class="mono">x</text>
+<rect x="60" y="155" width="40" height="26" rx="4" class="bw"/><text x="80" y="173" text-anchor="middle" class="mono">y</text><path d="M100 172 C180 200 268.3 202.6 348.3 184.6 L360 182" class="lw ar"/></g>
+<g data-only="g2"><rect x="300" y="155" width="40" height="26" rx="4" class="bt"/><text x="320" y="173" text-anchor="middle" class="mono">x</text><path d="M300 168 C220 140 170.7 105.4 130.7 85.4 L120 80" class="lt ar"/><rect x="90" y="60" width="40" height="26" rx="4" class="bt"/><text x="110" y="78" text-anchor="middle" class="mono">x</text>
+<rect x="40" y="86" width="40" height="26" rx="4" class="bw"/><text x="60" y="104" text-anchor="middle" class="mono">y</text><path d="M80 104 C170 190 288.5 209.5 360.5 187.5 L372 184" class="lw ar"/><text x="40" y="225" class="ts">LRU local page y is the victim</text></g>
 <g data-only="g3"><rect x="20" y="214" width="180" height="30" rx="6" class="bx"/><text x="110" y="234" text-anchor="middle" class="ts">P's disk</text><path d="M110 214 L110 90" class="lt ar"/><rect x="130" y="60" width="40" height="26" rx="4" class="bt"/><text x="150" y="78" text-anchor="middle" class="mono">x</text>
-<rect x="60" y="155" width="40" height="26" rx="4" class="bw"/><text x="80" y="173" text-anchor="middle" class="mono">y</text><path d="M100 168 C250 120 400 120 520 160" class="lw ar"/></g>
+<rect x="60" y="155" width="40" height="26" rx="4" class="bw"/><text x="80" y="173" text-anchor="middle" class="mono">y</text><path d="M100 168 C250 120 388.6 116.2 508.6 156.2 L520 160" class="lw ar"/></g>
 <g data-only="g4"><rect x="300" y="60" width="40" height="26" rx="4" class="bt"/><text x="320" y="78" text-anchor="middle" class="mono">x</text><path d="M300 73 L172 73" class="lt ar dash"/><rect x="130" y="60" width="40" height="26" rx="4" class="bt"/><text x="150" y="78" text-anchor="middle" class="mono">x</text>
-<rect x="60" y="155" width="40" height="26" rx="4" class="bw"/><text x="80" y="173" text-anchor="middle" class="mono">y</text><path d="M100 168 C250 120 400 120 520 160" class="lw ar"/></g>
+<rect x="60" y="155" width="40" height="26" rx="4" class="bw"/><text x="80" y="173" text-anchor="middle" class="mono">y</text><path d="M100 168 C250 120 388.6 116.2 508.6 156.2 L520 160" class="lw ar"/></g>
 </svg></div>
 <div class="cap"><span data-only="g1"><b>Common case.</b> Fault for x on P hits in Q's global memory. x moves into P's local part; P sends its oldest global page y to Q to make room. Effectively a trade: P's local +1, global −1.</span><span data-only="g2"><b>Memory pressure at P.</b> All of P's memory is its working set, no community service. Same swap, but the victim y is P's LRU local page.</span><span data-only="g3"><b>Faulting page on disk only.</b> Read x from disk into P's local part. P's victim y goes to the node holding the globally oldest page o (local or global there). If o is global it's clean, so drop it; if local it may be dirty, so write it to disk.</span><span data-only="g4"><b>Page actively shared.</b> x is in Q's local working set, so don't take it: copy it to P. P evicts a global page to the node with the globally oldest page, which writes that page back to disk as in case 3. Cases 1–3 were for private pages.</span></div>
 </figure>
@@ -1449,14 +1449,14 @@ else: while sense != local_sense: spin</pre>
 <rect x="20" y="30" width="180" height="70" rx="10" class="bx" data-h="1,4,5"/><text x="110" y="58" text-anchor="middle" class="tb">P (busy)</text><text x="110" y="80" text-anchor="middle" class="ts">few old pages</text>
 <rect x="250" y="30" width="180" height="70" rx="10" class="bx" data-h="1,6"/><text x="340" y="58" text-anchor="middle" class="tb">Q (idle)</text><text x="340" y="80" text-anchor="middle" class="ts">many old pages</text>
 <rect x="480" y="30" width="180" height="70" rx="10" class="bw" data-h="0,2"/><text x="570" y="58" text-anchor="middle" class="tb">R · initiator</text><text x="570" y="80" text-anchor="middle" class="ts" data-s="2">finds the M oldest</text>
-<g data-s="1" data-e="2"><path d="M110 100 C 200 150, 470 150, 545 102" class="lt ar"/><path d="M340 100 C 400 135, 480 135, 560 102" class="lt ar"/><text x="340" y="160" text-anchor="middle" class="tt">ages of every local + global page</text></g>
-<g data-s="3" data-e="4"><path d="M580 102 C 520 150, 220 160, 120 102" class="lt ar"/><path d="M590 102 C 540 132, 420 132, 350 102" class="lt ar"/><text x="340" y="168" text-anchor="middle" class="tt">{ minAge, weight per node }</text></g>
+<g data-s="1" data-e="2"><path d="M110 100 C200 150 459.9 156.5 534.9 108.5 L545 102" class="lt ar"/><path d="M340 100 C400 135 468.9 139.6 548.9 106.6 L560 102" class="lt ar"/><text x="340" y="160" text-anchor="middle" class="tt">ages of every local + global page</text></g>
+<g data-s="3" data-e="4"><path d="M580 102 C520 150 230.4 166 130.4 108 L120 102" class="lt ar"/><path d="M590 102 C540 132 431 136.7 361 106.7 L350 102" class="lt ar"/><text x="340" y="168" text-anchor="middle" class="tt">{ minAge, weight per node }</text></g>
 <g data-s="3"><text x="20" y="198" class="ts">weight = share of the M oldest pages each node holds</text>
 <rect x="20" y="208" width="60" height="16" rx="4" class="bp2"/><text x="88" y="221" class="ts">P 0.1</text>
 <rect x="140" y="208" width="300" height="16" rx="4" class="bp2"/><text x="448" y="221" class="ts">Q 0.6</text>
 <rect x="500" y="208" width="120" height="16" rx="4" class="bp2"/><text x="628" y="221" class="ts">R 0.3</text></g>
 <g data-s="4" data-e="5"><rect x="44" y="114" width="44" height="26" rx="5" class="bx"/><text x="66" y="132" text-anchor="middle" class="mono">y</text><text x="100" y="132" class="ts">age(y) &gt; minAge → discard</text></g>
-<g data-s="5" data-e="6"><rect x="44" y="114" width="44" height="26" rx="5" class="bt"/><text x="66" y="132" text-anchor="middle" class="mono">y</text><path d="M88 127 C 180 150, 260 150, 300 102" class="lt ar"/><text x="150" y="168" class="tt">age(y) &lt; minAge → to Q (weight 0.6)</text></g>
+<g data-s="5" data-e="6"><rect x="44" y="114" width="44" height="26" rx="5" class="bt"/><text x="66" y="132" text-anchor="middle" class="mono">y</text><path d="M88 127 C180 150 252.3 159.2 292.3 111.2 L300 102" class="lt ar"/><text x="150" y="168" class="tt">age(y) &lt; minAge → to Q (weight 0.6)</text></g>
 <text x="340" y="252" text-anchor="middle" class="tt" data-s="6">Q has the highest weight → next epoch's initiator</text>
 </svg></div>
 <div class="cap"></div>
@@ -1521,7 +1521,7 @@ else: while sense != local_sense: spin</pre>
 <path d="M225 64 L225 88" class="ln ar" data-s="2" data-e="3"/>
 <rect x="320" y="20" width="110" height="114" rx="8" class="bx" style="fill:none"/><text x="375" y="42" text-anchor="middle" class="ts">next acquirer of L</text>
 <text x="375" y="72" text-anchor="middle" class="tw" data-s="3">X invalidated</text>
-<text x="375" y="98" text-anchor="middle" class="tt" data-s="4">fault on access:</text><text x="375" y="116" text-anchor="middle" class="tt" data-s="4">owner copy + diffs</text>
+<text x="375" y="94" text-anchor="middle" class="tt" data-s="4">fault on access:</text><text x="375" y="111" text-anchor="middle" class="tt" data-s="4">owner copy</text><text x="375" y="127" text-anchor="middle" class="tt" data-s="4">+ diffs</text>
 <path d="M280 112 L318 112" class="lt ar" data-s="4"/>
 <text x="20" y="170" class="ts" data-s="5">many diffs for a page? a daemon applies them at the owner and frees them</text>
 <text x="20" y="196" class="ts">diffs belong to locks, not pages: different threads can write different</text><text x="20" y="212" class="ts">parts of one page under different locks at once (multiple writers)</text>
@@ -1558,15 +1558,15 @@ else: while sense != local_sense: spin</pre>
 </div>
 <figure class="fig vf" id="f-xfs">
 <div class="ctl" style="margin-top:0"><button class="btn" data-pick="x1" aria-pressed="true">Fastest: local cache</button><button class="btn" data-pick="x2" aria-pressed="false">Peer client's cache</button><button class="btn" data-pick="x3" aria-pressed="false">Worst: storage servers</button></div>
-<div class="fs"><svg class="d" viewBox="0 0 680 230" role="img" aria-label="xFS read paths for a file and offset">
+<div class="fs"><svg class="d" viewBox="0 0 680 250" role="img" aria-label="xFS read paths for a file and offset">
 <rect x="20" y="80" width="170" height="70" rx="8" class="bt"/><text x="105" y="108" text-anchor="middle" class="tb">Client</text><text x="105" y="128" text-anchor="middle" class="ts">directory + block cache</text>
 <rect x="260" y="14" width="170" height="60" rx="8" class="bx"/><text x="345" y="40" text-anchor="middle" class="tb">Manager</text><text x="345" y="58" text-anchor="middle" class="ts">metadata, who caches what</text>
 <rect x="260" y="150" width="170" height="60" rx="8" class="bx"/><text x="345" y="176" text-anchor="middle" class="tb">Peer client</text><text x="345" y="194" text-anchor="middle" class="ts">has the block cached</text>
 <rect x="500" y="80" width="160" height="70" rx="8" class="bx"/><text x="580" y="108" text-anchor="middle" class="tb">Storage servers</text><text x="580" y="128" text-anchor="middle" class="ts">the stripe group</text>
-<g data-only="x1"><path d="M105 150 C105 200 40 200 40 152" class="lt ar"/><text x="20" y="214" class="tt">directory → inode # → local cache hit</text></g>
-<g data-only="x2 x3"><path d="M190 96 L258 54" class="lt ar"/><text x="200" y="60" class="ts">mmap → manager</text></g>
-<g data-only="x2"><path d="M345 74 L345 148" class="lt ar"/><text x="352" y="116" class="ts">forward</text><path d="M260 180 L192 136" class="lt ar"/><text x="190" y="176" class="ts">send block</text></g>
-<g data-only="x3"><path d="M430 50 L498 92" class="lt ar"/><text x="440" y="54" class="ts">imap → inode → stripe map</text><path d="M580 150 C580 228 105 228 105 152" class="lt ar"/><text x="400" y="222" class="ts">block to client</text></g>
+<g data-only="x1"><path d="M105 150 C105 200 40 212 40 164 L40 152" class="lt ar"/><text x="20" y="214" class="tt">directory → inode # → local cache hit</text></g>
+<g data-only="x2 x3"><path d="M190 96 L258 54" class="lt ar"/><text x="214" y="66" text-anchor="end" class="ts">mmap → manager</text></g>
+<g data-only="x2"><path d="M345 74 L345 148" class="lt ar"/><text x="352" y="116" class="ts">forward</text><path d="M260 180 L192 136" class="lt ar"/><text x="212" y="174" text-anchor="end" class="ts">send block</text></g>
+<g data-only="x3"><path d="M430 50 L498 92" class="lt ar"/><text x="440" y="54" class="ts">imap → inode → stripe map</text><path d="M580 150 C580 252 105 264 105 164 L105 152" class="lt ar"/><text x="400" y="244" class="ts">block to client</text></g>
 </svg></div>
 <div class="cap"><span data-only="x1"><b>Common case.</b> Check the directory for the inode number, then find the data block in our own memory.</span><span data-only="x2"><b>Second fastest.</b> Not in the local cache: use the manager map (mmap) to find the file's manager. Its metadata says another client cached the block, so that client sends it over. Peer memory still beats disk.</span><span data-only="x3"><b>Long path.</b> Not cached anywhere: the manager goes file directory → imap (inode address) → stripe group map (twice: once for the inode's log segment, once for the data block's) → storage servers.</span></div>
 </figure>
@@ -1659,7 +1659,7 @@ else: while sense != local_sense: spin</pre>
 <figure class="fig st" id="f-mr">
 <div class="fs"><svg class="d" viewBox="0 0 680 300" role="img" aria-label="MapReduce data flow from input splits to output files">
 <rect x="260" y="10" width="160" height="38" rx="8" class="bw" data-h="0,3,6"/><text x="340" y="34" text-anchor="middle" class="tb">Master</text>
-<text x="40" y="76" class="ts">input splits (M)</text><text x="200" y="76" class="ts">map workers</text><text x="360" y="76" class="ts">local disk: R files each</text><text x="560" y="76" class="ts">reducers (R)</text>
+<text x="40" y="76" class="ts">input splits (M)</text><text x="210" y="76" class="ts">map workers</text><text x="360" y="76" class="ts">local disk: R files each</text><text x="540" y="76" class="ts">reducers (R)</text>
 <g data-s="0"><rect x="30" y="90" width="90" height="34" rx="6" class="bx"/><text x="75" y="112" text-anchor="middle" class="ts">split 1</text><rect x="30" y="140" width="90" height="34" rx="6" class="bx"/><text x="75" y="162" text-anchor="middle" class="ts">split 2</text><rect x="30" y="190" width="90" height="34" rx="6" class="bx"/><text x="75" y="212" text-anchor="middle" class="ts">split 3</text></g>
 <g data-s="1"><rect x="190" y="90" width="100" height="34" rx="6" class="bt" data-h="1,2"/><text x="240" y="112" text-anchor="middle">map()</text><rect x="190" y="140" width="100" height="34" rx="6" class="bt" data-h="1,2"/><text x="240" y="162" text-anchor="middle">map()</text><rect x="190" y="190" width="100" height="34" rx="6" class="bt" data-h="1,2"/><text x="240" y="212" text-anchor="middle">map()</text>
 <path d="M120 107 L188 107 M120 157 L188 157 M120 207 L188 207" class="ln ar"/></g>
@@ -1670,7 +1670,7 @@ else: while sense != local_sense: spin</pre>
 <text x="491" y="250" text-anchor="middle" class="ts" data-s="4">remote read (RPC) of each reducer's partition</text>
 <text x="595" y="230" text-anchor="middle" class="tt" data-s="5">sort → reduce → file</text>
 <text x="340" y="282" text-anchor="middle" class="tt" data-s="6">master renames outputs; user program wakes up</text>
-<path d="M340 48 L240 88" class="ln dash" data-s="1"/><path d="M340 48 L595 108" class="ln dash" data-s="4"/>
+<path d="M260 29 L196 29 L196 88" class="ln dash" data-s="1"/><path d="M420 29 L632 29 L632 108" class="ln dash" data-s="4"/>
 </svg></div>
 <div class="cap"></div>
 <ol class="caps"><li>The runtime splits the input key-value space into M splits and spawns a master plus workers. The app developer chooses R (e.g. number of unique names).</li><li>The master assigns M map workers, one per split. Each reads its split from local disk, parses it and calls the user's map().</li><li>Intermediate results go to files on the mapper's local disk: R files per mapper, one per reducer, partitioned with a hash function.</li><li>Barrier: the master waits for all mappers to report done before reducers start, since a reducer needs every value for its keys.</li><li>Each reducer pulls its piece from every mapper's local disk with remote reads.</li><li>It sorts so equal keys are together, calls reduce(), and writes a local output file for its partition.</li><li>The master renames each file as the final output and wakes the user program once all reducers report.</li></ol>
@@ -1748,7 +1748,7 @@ else: while sense != local_sense: spin</pre>
 <text x="615" y="92" text-anchor="middle" class="mono" data-s="1">&lt;200, 10&gt;</text><text x="615" y="110" text-anchor="middle" class="tw" data-s="2">full</text>
 <text x="480" y="92" text-anchor="middle" class="mono" data-s="2">&lt;200, 1&gt;</text><text x="480" y="110" text-anchor="middle" class="tw" data-s="3">full</text>
 <text x="345" y="92" text-anchor="middle" class="mono" data-s="3">&lt;200, 2&gt;</text>
-<path d="M75 120 C75 170 345 170 345 122" class="lt ar" data-s="4"/><text x="210" y="190" text-anchor="middle" class="tt" data-s="4">get stops at 80 → returns node 2</text>
+<path d="M75 120 C75 170 345 182 345 134 L345 122" class="lt ar" data-s="4"/><text x="210" y="190" text-anchor="middle" class="tt" data-s="4">get stops at 80 → returns node 2</text>
 </svg></div>
 <div class="cap"></div>
 <ol class="caps"><li>Five nodes on the route toward key 200 (the content hash of a video).</li><li>Bob puts &lt;200, 10&gt;: "node 10 has the video". Nothing on the way is full, so it lands at node 200, an exact match.</li><li>Alice puts &lt;200, 1&gt;. Node 200 is now full (L = 1), so she backs off to the previous good node: 160.</li><li>Charlie puts &lt;200, 2&gt;. 160 is full too, so it lands at 80. The metadata is spreading away from the key.</li><li>Diana gets key 200 starting from node 10's side: the route 20 → 40 → 80 hits the key at 80, so she downloads from node 2 without ever reaching 200.</li></ol>
@@ -1803,12 +1803,12 @@ else: while sense != local_sense: spin</pre>
 </ul>
 <figure class="fig vf" id="f-pi">
 <div class="ctl" style="margin-top:0"><button class="btn" data-pick="inv" aria-pressed="true">Inversion</button><button class="btn" data-pick="inh" aria-pressed="false">Inheritance</button></div>
-<div class="fs"><svg class="d" viewBox="0 0 420 130" style="min-width:340px" role="img" aria-label="CPU lanes for high, medium and server tasks">
-<text x="10" y="32" class="ts">High</text><text x="10" y="67" class="ts">Medium</text><text x="10" y="102" class="ts">Low server</text>
-<rect x="70" y="20" width="40" height="20" rx="3" class="bt"/>
-<g data-only="inv"><rect x="110" y="90" width="40" height="20" rx="3" class="bp3"/><rect x="150" y="55" width="120" height="20" rx="3" class="bw"/><rect x="270" y="90" width="50" height="20" rx="3" class="bp3"/><rect x="320" y="20" width="60" height="20" rx="3" class="bt"/><text x="210" y="69" text-anchor="middle" class="ts" style="fill:#2b2b2b">preempts server</text></g>
-<g data-only="inh"><rect x="110" y="90" width="90" height="20" rx="3" class="bt"/><text x="155" y="104" text-anchor="middle" class="ts">at High's priority</text><rect x="200" y="20" width="60" height="20" rx="3" class="bt"/><rect x="260" y="55" width="120" height="20" rx="3" class="bw"/></g>
-<line x1="70" y1="120" x2="400" y2="120" class="rule"/>
+<div class="fs"><svg class="d" viewBox="0 0 420 104" style="min-width:340px" role="img" aria-label="CPU lanes for high, medium and server tasks">
+<text x="10" y="27" class="ts">High</text><text x="10" y="54" class="ts">Medium</text><text x="10" y="81" class="ts">Low server</text>
+<rect x="70" y="12" width="40" height="22" rx="3" class="bt"/>
+<g data-only="inv"><rect x="110" y="66" width="40" height="22" rx="3" class="bp3"/><rect x="150" y="39" width="120" height="22" rx="3" class="bw"/><rect x="270" y="66" width="50" height="22" rx="3" class="bp3"/><rect x="320" y="12" width="60" height="22" rx="3" class="bt"/><text x="210" y="54" text-anchor="middle" class="ts" style="fill:var(--txt);font-weight:600">preempts server</text></g>
+<g data-only="inh"><rect x="110" y="66" width="116" height="22" rx="3" class="bt"/><text x="168" y="81" text-anchor="middle" class="ts" style="fill:var(--txt);font-weight:600">at High's priority</text><rect x="226" y="12" width="60" height="22" rx="3" class="bt"/><rect x="286" y="39" width="120" height="22" rx="3" class="bw"/></g>
+<line x1="70" y1="96" x2="410" y2="96" class="rule"/>
 </svg></div>
 </figure>
 </div>
@@ -1911,7 +1911,7 @@ else: while sense != local_sense: spin</pre>
 <rect x="250" y="20" width="160" height="56" rx="8" class="bp3"/><text x="330" y="44" text-anchor="middle" class="tb">undo record</text><text x="330" y="62" text-anchor="middle" class="ts">memory copy ①</text>
 <rect x="250" y="120" width="160" height="56" rx="8" class="bp2"/><text x="330" y="144" text-anchor="middle" class="tb">redo log</text><text x="330" y="162" text-anchor="middle" class="ts">disk copy ②</text>
 <rect x="480" y="120" width="180" height="56" rx="8" class="bx"/><text x="570" y="144" text-anchor="middle" class="tb">data segment</text><text x="570" y="162" text-anchor="middle" class="ts">disk copy ③ (truncation)</text>
-<path d="M180 48 L248 48" class="ln ar"/><path d="M100 76 C100 140 200 148 248 148" class="ln ar"/><path d="M410 148 L478 148" class="ln ar"/>
+<path d="M180 48 L248 48" class="ln ar"/><path d="M100 76 C100 140 188 148 236 148 L248 148" class="ln ar"/><path d="M410 148 L478 148" class="ln ar"/>
 <text x="560" y="56" text-anchor="middle" class="tw">power fails before ②?</text><text x="560" y="74" text-anchor="middle" class="tw">transaction lost</text>
 </g>
 <g data-only="vista">
@@ -2050,8 +2050,9 @@ else: while sense != local_sense: spin</pre>
 .topic[hidden],.mod[hidden],.part[hidden]{display:none}
 .empty{display:none;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:24px;margin:20px 0;color:var(--mut)}
 .chip.dim{opacity:.3}
-.rpbar{display:flex;height:34px;border-radius:8px;overflow:hidden;background:var(--panel);margin:6px 0}
-.rpbar span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#262626;border-right:1px solid rgba(0,0,0,.15);white-space:nowrap;overflow:hidden;transition:flex-basis .4s}
+.rgreset{font:500 12px Inter,sans-serif;color:var(--mut);background:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px;cursor:pointer}.rgreset:hover:not(:disabled){color:var(--txt)}.rgreset:disabled{opacity:.35;cursor:default}
+.rpbar{display:flex;height:40px;border-radius:8px;overflow:hidden;background:var(--panel);margin:6px 0}
+.rpbar span{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1;padding:0 2px;font-size:11.5px;font-weight:600;color:#262626;border-right:1px solid rgba(0,0,0,.15);white-space:normal;overflow:hidden;transition:flex-basis .4s}
 .tile{background:var(--panel);border-radius:10px;padding:10px 12px}
 .tile b{display:block;font:500 26px "Space Grotesk",sans-serif;color:var(--ink)}
 .tile small{color:var(--mut);font-size:13px}
@@ -2281,19 +2282,30 @@ function draw(){
   for(let k=sc;k<rp;k++) st[k%N]= k<sp?'rsp':k<rc?'work':'req';
   const cls={free:'bx',req:'bp2',work:'bp3',rsp:'bt'};
   let h=st.map((s,j)=>`<path d="${wedge(j)}" class="${cls[s]}"/>`).join('');
-  h+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" class="tb">I/O ring</text><text x="${cx}" y="${cy+14}" text-anchor="middle" class="ts">clockwise ↻</text>`;
+  h+=`<text x="${cx}" y="${cy-4}" text-anchor="middle" class="tb">I/O ring</text><text x="${cx}" y="${cy+18}" text-anchor="middle" class="ts" style="font-size:15px" aria-label="clockwise">↻</text>`;
   const P=[['req prod',rp,'var(--p2)',112],['req cons',rc,'var(--p3)',124],['rsp prod',sp,'var(--teal)',136],['rsp cons',sc,'var(--mut)',148]];
-  const seen={};
-  P.forEach(([nm,k,col,r])=>{const a=ang(k);const [x,y]=pt(a,r);const [x0,y0]=pt(a,R2);const key=k%N;seen[key]=(seen[key]||0)+1;
-    const [lx,ly]=pt(a,r);h+=`<line x1="${x0}" y1="${y0}" x2="${x}" y2="${y}" style="stroke:${col};stroke-width:2"/><circle cx="${x}" cy="${y}" r="4" style="fill:${col}"/>`;
-    const right=Math.cos(a)>=-0.01;h+=`<text x="${lx+(right?8:-8)}" y="${ly+4}" text-anchor="${right?'start':'end'}" class="ts" style="fill:${col}">${nm}</text>`});
+  // Lines first, outermost pointer first, so on a shared spoke each stretch shows the colour of the lowest dot it reaches;
+  // then every dot on top, so no line ever covers a dot.
+  let lines='',dots='',labels='';
+  [...P].reverse().forEach(([nm,k,col,r])=>{const a=ang(k);const [x,y]=pt(a,r);const [x0,y0]=pt(a,R2);
+    lines+=`<line x1="${x0}" y1="${y0}" x2="${x}" y2="${y}" style="stroke:${col};stroke-width:2"/>`});
+  const grp={};
+  P.forEach(([nm,k,col,r])=>{const a=ang(k);const [x,y]=pt(a,r);
+    dots+=`<circle cx="${x}" cy="${y}" r="4" style="fill:${col}"/>`;(grp[k%N]=grp[k%N]||[]).push([nm,col,x,y,a])});
+  // Labels that share a spoke stack one line apart in a column beside the outermost dot, so they never overlap.
+  Object.values(grp).forEach(g=>{const a=g[0][4],sn=Math.sin(a),right=Math.cos(a)>=-0.01,n=g.length;
+    const lx=right?Math.max(...g.map(q=>q[2]))+8:Math.min(...g.map(q=>q[2]))-8;
+    const dir=sn>0.3?1:-1, y0=Math.abs(sn)<=0.3?g[0][3]+(n-1)*13/2:g[0][3];
+    g.forEach(([nm,col],i)=>{labels+=`<text x="${lx}" y="${y0+dir*i*13+4}" text-anchor="${right?'start':'end'}" class="ts" style="fill:${col}">${nm}</text>`})});
+  h+=lines+dots+labels;
   svg.innerHTML=h;
-  $('#rg1').disabled=rp-sc>=N; $('#rg2').disabled=rc>=rp; $('#rg3').disabled=sp>=rc; $('#rg4').disabled=sc>=sp;
+  $('#rg0').disabled=!(rp||rc||sp||sc); $('#rg1').disabled=rp-sc>=N; $('#rg2').disabled=rc>=rp; $('#rg3').disabled=sp>=rc; $('#rg4').disabled=sc>=sp;
 }
 const say=t=>cap.textContent=t;
 $('#rg1').onclick=()=>{rp++;draw();say('The guest writes a request descriptor (pointing at its own machine page) and advances the shared request producer. Xen sees request producer ahead of its private request consumer: work is pending.')};
 $('#rg2').onclick=()=>{rc++;draw();say('Xen picks up the request and advances its private request consumer. It can read the guest\'s page directly, with no copy.')};
 $('#rg3').onclick=()=>{sp++;draw();say('Xen finishes and writes the response into the same slot, advancing the shared response producer. The guest sees a response waiting.')};
+$('#rg0').onclick=()=>{rp=rc=sp=sc=0;draw();say('The ring is empty. All four pointers sit together.')};
 $('#rg4').onclick=()=>{sc++;draw();say('The guest consumes the response (matched by the request ID) and advances its private response consumer. The slot is free again.')};
 draw();
 }
@@ -2398,7 +2410,7 @@ function draw(){
   const t=+r.value; v.textContent=t; const X=x=>30+x*1.16;
   let best=items.reduce((b,x)=>Math.abs(x-t)<Math.abs(b-t)?x:b,items[0]);
   let h=`<line x1="30" y1="60" x2="610" y2="60" class="ln"/><text x="30" y="98" class="ts">oldest</text><text x="610" y="98" text-anchor="end" class="ts">now</text>`;
-  let dup=0; items.forEach((x,i)=>{const d=i>0&&items[i-1]===x;dup=d?dup+1:0;h+=`<circle cx="${X(x)}" cy="${60-dup*16}" r="7" class="${x===best?'dotw':'dot'}"/><text x="${X(x)}" y="${84}" text-anchor="middle" class="mono">${d?'':x}</text>`});
+  let dup=0,lx=-99,row=0; items.forEach((x,i)=>{const d=i>0&&items[i-1]===x;dup=d?dup+1:0;if(!d){row=X(x)-lx<28?1-row:0;lx=X(x)}h+=`<circle cx="${X(x)}" cy="${60-dup*16}" r="7" class="${x===best?'dotw':'dot'}"/><text x="${X(x)}" y="${84+row*16}" text-anchor="middle" class="mono">${d?'':x}</text>`});
   h+=`<line x1="${X(t)}" y1="18" x2="${X(t)}" y2="70" class="lt"/><text x="${X(t)}" y="14" text-anchor="middle" class="tt">${t}</text>`;
   svg.innerHTML=h;
   const lo=[...items].reverse().find(x=>x<=t), hi=items.find(x=>x>=t);
