@@ -1012,7 +1012,7 @@ p {
   }
 }
 .notes-label + .educationContainer {
-  margin-top: 36px;
+  margin-top: 28px;
 }
 
 /* 
@@ -1161,6 +1161,19 @@ footer {
 -------------
  */
 
+.notes-intro {
+  width: 60%;
+  margin: 50px auto 0;
+  padding: 0;
+  color: #b4b4b4;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.notes-intro + .notes-rows {
+  margin-top: 24px;
+}
+
 a.back-link {
   position: fixed;
   top: 22px;
@@ -1212,11 +1225,15 @@ a.notes-row + a.notes-row {
 }
 
 @media (max-width: 768px) {
-  .notes-rows {
+  .notes-rows, .notes-intro {
     width: 85%;
   }
 }
 @media (max-width: 500px) {
+  .notes-intro {
+    font-size: 13px;
+  }
+  
   a.notes-row {
     grid-template-columns: 62px minmax(0, 1fr) auto;
     gap: 10px;
