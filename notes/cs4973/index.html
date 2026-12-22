@@ -1815,16 +1815,68 @@ function hideTip(){ if(tipFor) tipFor.removeAttribute('aria-describedby'); tipFo
 addEventListener('scroll',placeTip,{passive:true}); addEventListener('resize',placeTip);
 const canHover=matchMedia('(hover: hover) and (pointer: fine)');
 const tipAllowed=(ev,ch)=>ev&&ev.type==='mouseenter'?canHover.matches:ch.matches(':focus-visible');
+/* connector routing: lines leaving one topic fan out along its edge, and each line picks the curve
+   that stays clear of the other highlighted topics and of the lines already drawn. The fan order
+   starts from the direction each line heads; only if that order still has a crossing or a near
+   miss are the other orders tried. A topic with a single connector keeps the plain curve.
+   Routes are remembered per topic until the layout changes size. */
+const ROUTES=new Map();
 function laneOn(ev){ const ch=ev.currentTarget, u=ch.dataset.u, c=ch.dataset.c, ls=linksOf(u,c); if(!ls.length) return;
-  const b=map.getBoundingClientRect(), ends=new Set([ch]); let svg='', gi=0;
-  ls.forEach(l=>{ const o2=l[0]===u&&l[1]===c?[l[2],l[3]]:[l[0],l[1]]; const o=$(`.chip[data-u="${o2[0]}"][data-c="${o2[1]}"]`,map); if(!o) return; ends.add(o);
-    const a=ch.getBoundingClientRect(), d=o.getBoundingClientRect(), down=d.top>a.top;
-    const x1=a.left+a.width/2-b.left, y1=(down?a.bottom:a.top)-b.top, x2=d.left+d.width/2-b.left, y2=(down?d.top:d.bottom)-b.top, k=down?40:-40;
-    const gid='lg'+(gi++);
-    svg+=`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"><stop offset="0" stop-color="${PV(u)}"/><stop offset="1" stop-color="${PV(o2[0])}"/></linearGradient></defs><path d="M${x1} ${y1} C${x1} ${y1+k}, ${x2} ${y2-k}, ${x2} ${y2}" fill="none" stroke="url(#${gid})" stroke-width="2"/><circle cx="${x1}" cy="${y1}" r="3" fill="${PV(u)}"/><circle cx="${x2}" cy="${y2}" r="3.5" fill="${PV(o2[0])}"/>` });
+  const b=map.getBoundingClientRect(), a=ch.getBoundingClientRect(), ends=new Set([ch]);
+  const L=[]; ls.forEach(l=>{ const o2=l[0]===u&&l[1]===c?[l[2],l[3]]:[l[0],l[1]]; const o=$(`.chip[data-u="${o2[0]}"][data-c="${o2[1]}"]`,map); if(!o) return; ends.add(o);
+    const d=o.getBoundingClientRect(); L.push({o2,o,d,down:d.top>a.top,tx:d.left+d.width/2-b.left,ang:Math.atan2((d.left+d.width/2)-(a.left+a.width/2),Math.abs((d.top+d.bottom)/2-(a.top+a.bottom)/2))}) });
+  const key=u+'|'+c+'|'+Math.round(b.width)+'x'+Math.round(b.height);
+  let drawn=ROUTES.get(key);
+  if(!drawn){ drawn=routeLines(ch,a,b,L,ends); ROUTES.set(key,drawn) }
+  let svg='', gi=0;
+  drawn.forEach(({p:q,o2})=>{ const p=q.map(v=>+v.toFixed(1)), gid='lg'+(gi++);
+    svg+=`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${p[0]}" y1="${p[1]}" x2="${p[6]}" y2="${p[7]}"><stop offset="0" stop-color="${PV(u)}"/><stop offset="1" stop-color="${PV(o2[0])}"/></linearGradient></defs><path d="M${p[0]} ${p[1]} C${p[2]} ${p[3]}, ${p[4]} ${p[5]}, ${p[6]} ${p[7]}" fill="none" stroke="url(#${gid})" stroke-width="2"/><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${PV(u)}"/><circle cx="${p[6]}" cy="${p[7]}" r="3.5" fill="${PV(o2[0])}"/>` });
   lov.innerHTML=svg; map.classList.add('hov'); $$('.chip',map).forEach(x=>x.classList.toggle('on',ends.has(x)));
   if(tipAllowed(ev,ch)){ tip.innerHTML=ls.map(l=>`<div class="ln"><div class="pair"><i style="background:${PV(l[0])}"></i>${l[1]}<span class="ar">→</span><i style="background:${PV(l[2])}"></i>${l[3]}</div><div class="why">${l[4]}</div></div>`).join('');
     tipFor=ch; ch.setAttribute('aria-describedby','maptip'); tip.classList.add('show'); placeTip() } }
+function routeLines(ch,a,b,L,ends){
+  const obst=[...ends].map(e=>{const r=e.getBoundingClientRect();return [e,{l:r.left-b.left,r:r.right-b.left,t:r.top-b.top,b:r.bottom-b.top}]});
+  const bez=(p,t)=>{const m=1-t;return [m*m*m*p[0]+3*m*m*t*p[2]+3*m*t*t*p[4]+t*t*t*p[6], m*m*m*p[1]+3*m*m*t*p[3]+3*m*t*t*p[5]+t*t*t*p[7]]};
+  const side=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]));
+  const box=pts=>{let l=1e9,r=-1e9,t=1e9,bt=-1e9;for(const [x,y] of pts){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>bt)bt=y}return [l-8,r+8,t-8,bt+8]};
+  const apart=(A,B)=>A[1]<B[0]||B[1]<A[0]||A[3]<B[2]||B[3]<A[2];
+  /* how badly a candidate clashes with one placed line: near misses + 15 per crossing */
+  const clash=(C,Q)=>{ if(apart(C.bx,Q.bx)) return 0; let n=0; const A=C.pts,B=Q.pts;
+    for(let i=0;i<A.length;i++){ const [px,py]=A[i]; if(Math.hypot(px-A[0][0],py-A[0][1])<12) continue; for(const [qx,qy] of B) if(Math.abs(px-qx)<7&&Math.abs(py-qy)<7&&Math.hypot(px-qx,py-qy)<7){ n++; break } }
+    for(let i=2;i<A.length-1;i++) for(let j=2;j<B.length-1;j++) if(side(A[i],A[i+1],B[j])*side(A[i],A[i+1],B[j+1])<0&&side(B[j],B[j+1],A[i])*side(B[j],B[j+1],A[i+1])<0) n+=15;
+    return n };
+  const perms=g=>g.length<2?[g]:g.flatMap((x,i)=>perms(g.filter((_,j)=>j!==i)).map(r=>[x,...r]));
+  /* candidate curves for line x leaving from fan slot i of n, with their fixed costs */
+  const cache=new Map();
+  const candsFor=(x,i,n,dn)=>{ const k=L.indexOf(x)+':'+i+':'+n+':'+dn; if(cache.has(k)) return cache.get(k);
+    const sp=n>1?Math.min(14,(a.width-18)/(n-1)):0, x1=a.left+a.width/2-b.left+(i-(n-1)/2)*sp, y1=(dn?a.bottom:a.top)-b.top,
+      x2=x.tx, y2=(dn?x.d.top:x.d.bottom)-b.top, dy=y2-y1, s=dn?1:-1, ad=Math.abs(dy), mx=(x1+x2)/2, ps=[];
+    /* S-curves: leave late or swing early */
+    [40,ad*.45].forEach(k1=>[40,ad*.45,ad*.8].forEach(k2=>ps.push([x1,y1,x1,y1+s*k1,x2,y2-s*k2,x2,y2])));
+    /* bow around a topic in the way */
+    [60,95,130].forEach(w=>[-1,1].forEach(sd=>ps.push([x1,y1,mx+sd*w,y1+dy*.3,mx+sd*w,y2-dy*.3,x2,y2])));
+    const out=ps.map((p,ci)=>{ const pts=[]; for(let j=0;j<=32;j++) pts.push(bez(p,j/32));
+      /* the plain curve wins unless it runs into something */
+      let sc=ci>0?0.6+ci*0.02:0, hit=0, len=0;
+      for(const [px,py] of pts) for(const [e,r] of obst){ if(e===ch||e===x.o) continue; if(px>r.l-4&&px<r.r+4&&py>r.t-4&&py<r.b+4){ sc+=40; hit++ } }
+      for(let j=1;j<pts.length;j++) len+=Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]);
+      return {p,pts,bx:box(pts),base:sc+len/400,hit,o2:x.o2} });
+    cache.set(k,out); return out };
+  /* route one direction's lines in a fan order; stop early once it can't beat the best so far */
+  const route=(g,dn,placed,bound)=>{ const out=[]; let total=0, conflict=0;
+    for(let i=0;i<g.length;i++){ let best=null,bs=Infinity;
+      for(const C of candsFor(g[i],i,g.length,dn)){ let sc=C.base; if(sc>=bs) continue;
+        for(const Q of placed) { sc+=clash(C,Q); if(sc>=bs) break }
+        if(sc<bs) for(const Q of out){ sc+=clash(C,Q); if(sc>=bs) break }
+        if(sc<bs){ bs=sc; best=C } }
+      total+=bs; conflict+=bs-best.base+best.hit; out.push(best); if(total>=bound) return null }
+    return {out,total,conflict} };
+  const placed=[];
+  [true,false].forEach(dn=>{ const g=L.filter(x=>x.down===dn).sort((p,q)=>p.ang-q.ang); if(!g.length) return;
+    let best=route(g,dn,placed,Infinity);
+    if(best.conflict>0.01) for(const o of perms(g).slice(1)){ const r=route(o,dn,placed,best.total-.3); if(r){ r.total+=.3; if(r.total<best.total) best=r } }
+    placed.push(...best.out) });
+  return placed }
 function laneOff(){ lov.innerHTML=''; map.classList.remove('hov'); $$('.chip.on',map).forEach(x=>x.classList.remove('on')); hideTip() }
 $$('.chip',map).forEach(ch=>{ ch.addEventListener('mouseenter',laneOn); ch.addEventListener('focus',laneOn); ch.addEventListener('mouseleave',laneOff); ch.addEventListener('blur',laneOff); ch.addEventListener('click',laneOff) });
 
