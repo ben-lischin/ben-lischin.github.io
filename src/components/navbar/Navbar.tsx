@@ -105,9 +105,18 @@ const Navbar = () => {
     indicator.current = ind;
     ind.setActive(defaultSection, true);
     document.fonts?.ready.then(ind.relayout);
-    window.addEventListener("resize", ind.relayout);
+    // Phones fire "resize" when the address bar hides or shows while scrolling (mostly near
+    // the top of the page, i.e. between Home and Experience). Only the height changes then,
+    // and the nav doesn't depend on height, so don't let it cut a running animation short.
+    let lastWidth = window.innerWidth;
+    const onResize = () => {
+      if (window.innerWidth === lastWidth) return;
+      lastWidth = window.innerWidth;
+      ind.relayout();
+    };
+    window.addEventListener("resize", onResize);
     return () => {
-      window.removeEventListener("resize", ind.relayout);
+      window.removeEventListener("resize", onResize);
       ind.destroy();
       indicator.current = null;
     };
