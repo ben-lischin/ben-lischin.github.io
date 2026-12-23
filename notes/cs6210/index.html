@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#3b3b3b;--bg2:#343434;--panel:rgba(69,69,69,.8);--panel2:#454545;--ink:#e6e6e6;--txt:#d1d1d1;--mut:#a9a9a9;--line:rgba(255,255,255,.12);--teal:#6bb5aa;--teal2:#8fd0c5;--tealbg:rgba(107,181,170,.16);--warm:#e8906f;--warmbg:rgba(232,144,111,.16);--p1:#6bb5aa;--p2:#d8b46f;--p3:#93aaea;--hex:rgba(255,255,255,.045);--glass:rgba(50,50,50,.82)}
-:root[data-theme=light]{color-scheme:light;--bg:#f3f3f1;--bg2:#ebebe8;--panel:rgba(255,255,255,.88);--panel2:#ffffff;--ink:#1f1f1f;--txt:#2c2c2c;--mut:#5d5d5d;--line:rgba(0,0,0,.12);--teal:#2f8578;--teal2:#246b61;--tealbg:rgba(47,133,120,.12);--warm:#b8532f;--warmbg:rgba(184,83,47,.1);--p1:#2f8578;--p2:#9a6a12;--p3:#3e5cc0;--hex:rgba(0,0,0,.05);--glass:rgba(255,255,255,.85)}
+:root{color-scheme:dark;--bg:#3b3b3b;--bg2:#343434;--panel:rgba(69,69,69,.8);--panel2:#454545;--ink:#e6e6e6;--txt:#d1d1d1;--mut:#a9a9a9;--line:rgba(255,255,255,.12);--teal:#6bb5aa;--teal2:#8fd0c5;--tealbg:rgba(107,181,170,.16);--warm:#e8906f;--warmbg:rgba(232,144,111,.16);--hex:rgba(255,255,255,.045);--glass:rgba(50,50,50,.82);--p1:#6bb5aa;--p2:#a6dcc0;--p3:#66c0d2;--p4:#b8d8ea;--p5:#7fb3d5;--p6:#93aaea;--p7:#c5bbee;--p8:#c99ad6;--p9:#e07fa0;--p10:#efe3c2;--p11:#e7d17a;--p12:#d8b46f;--p13:#e8906f;--p14:#e47e78;--p15:#9aa4b2;}
+:root[data-theme=light]{color-scheme:light;--bg:#f3f3f1;--bg2:#ebebe8;--panel:rgba(255,255,255,.88);--panel2:#ffffff;--ink:#1f1f1f;--txt:#2c2c2c;--mut:#5d5d5d;--line:rgba(0,0,0,.12);--teal:#2f8578;--teal2:#246b61;--tealbg:rgba(47,133,120,.12);--warm:#b8532f;--warmbg:rgba(184,83,47,.1);--hex:rgba(0,0,0,.05);--glass:rgba(255,255,255,.85);--p1:#6bb5aa;--p2:#a6dcc0;--p3:#66c0d2;--p4:#b8d8ea;--p5:#7fb3d5;--p6:#93aaea;--p7:#c5bbee;--p8:#c99ad6;--p9:#e07fa0;--p10:#efe3c2;--p11:#e7d17a;--p12:#d8b46f;--p13:#e8906f;--p14:#e47e78;--p15:#9aa4b2;}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -26,7 +26,7 @@ mark{background:var(--tealbg);color:var(--ink);border-radius:3px;padding:0 .1em}
 :focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:6px}
 .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px)) 0 max(16px,env(safe-area-inset-right,0px))}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
+.lanes{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:0;margin:22px 0 8px}.lanes svg.lov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:4}.lane{position:relative;display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:center;padding:11px 20px 11px 23px}.lanes>.lane:first-of-type{padding-top:17px}.lanes>.lane:last-of-type{padding-bottom:17px}.lane::before{content:"";position:absolute;left:9px;top:12px;bottom:12px;width:3px;border-radius:3px;background:var(--c);pointer-events:none}.lanes>.lane:first-of-type::before{top:18px}.lanes>.lane:last-of-type::before{bottom:18px}.lane+.lane{border-top:1px solid rgba(255,255,255,.06)}.lane .lt{display:flex;gap:10px;align-items:baseline;text-decoration:none}.lane .lt b{font:600 12px Inter,sans-serif;color:var(--c);min-width:20px}.lane .lt span{font:600 15px "Space Grotesk",system-ui,sans-serif;color:var(--ink);transition:color .2s}.lane .lt:hover span{color:var(--c)}.lane .ch{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.lanes .chip{font-size:13px;padding:3px 9px;transition:border-color .2s,background .2s,opacity .2s}.lanes .chip:hover,.lanes .chip.on{transform:none;border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--panel2))}.lanes .chip.has::after{content:"";position:absolute;top:-2px;right:-2px;width:6px;height:6px;border-radius:50%;background:var(--c)}.lanes.hov .chip:not(.on){opacity:.32}@media (max-width:800px){.lane{grid-template-columns:minmax(0,1fr);gap:8px}}.part>p.ml{color:var(--mut);margin:10px 0 0;max-width:72ch}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -48,7 +48,7 @@ mark{background:var(--tealbg);color:var(--ink);border-radius:3px;padding:0 .1em}
 .tabs2{display:flex;position:relative;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
 .tabs2 .thumb{position:absolute;top:3px;bottom:3px;left:3px;border-radius:999px;background:var(--teal);transition:left .45s cubic-bezier(.35,1.5,.65,1),width .45s cubic-bezier(.35,1.5,.65,1)}
 .tabs2 button{position:relative;z-index:1;font:500 14.5px Inter,sans-serif;padding:6px 16px;min-height:36px;border:0;background:none;border-radius:999px;color:var(--txt);cursor:pointer;transition:color .3s}
-.tabs2 button[aria-selected=true]{color:#262626;font-weight:600}
+.tabs2 button[aria-selected=true]{color:#262626;font-weight:600}.tabs2 button{white-space:nowrap}
 .tabs2 button:not([aria-selected=true]):hover{color:var(--ink)}
 .tabbar .go{margin:0;font-size:14.5px;padding:8px 18px;line-height:24px;background:transparent;border-color:var(--teal);color:var(--teal)}
 .tabbar .go:hover{background:var(--teal);color:#262626}
@@ -100,8 +100,8 @@ mark{background:var(--tealbg);color:var(--ink);border-radius:3px;padding:0 .1em}
 <div class="wrap">
 <section class="hero" aria-labelledby="h1">
   <div class="ht"><h1 id="h1">CS 6210: Advanced Operating Systems</h1></div>
-  <div class="tabbar"><div class="tabs2" role="tablist" aria-label="Main page"><span class="thumb" aria-hidden="true"></span><button role="tab" id="tb-map" aria-selected="true" aria-controls="map">Outline</button><button role="tab" id="tb-ideas" aria-selected="false" aria-controls="threads">Recurring ideas</button></div><a class="go" href="#notes">Open notes <span aria-hidden="true">→</span></a></div>
-  <div class="map cols" id="map"></div>
+  <div class="tabbar"><div class="tabs2" role="tablist" aria-label="Main page"><span class="thumb" aria-hidden="true"></span><button role="tab" id="tb-map" aria-selected="true" aria-controls="map">Outline</button><button role="tab" id="tb-ideas" aria-selected="false" aria-controls="threads">Themes</button></div><a class="go" href="#notes">Open notes <span aria-hidden="true">→</span></a></div>
+  <div class="lanes ovp" id="map" role="tabpanel" aria-labelledby="tb-map"><svg class="lov" aria-hidden="true"></svg></div>
 </section>
 </div>
 
@@ -118,7 +118,7 @@ mark{background:var(--tealbg);color:var(--ink);border-radius:3px;padding:0 .1em}
 .tlc .chips a{font-size:12.5px;padding:2px 8px}
 </style>
 <div class="wrap">
-<section class="tl ov-hide" id="threads" aria-label="Recurring ideas">
+<section class="tl ov-hide" id="threads" aria-label="Themes">
   <div class="tlg">
     <div class="tlc"><h4>Border crossings cost</h4><p>Switching protection domains or address spaces is the recurring tax. Monolithic kernels minimize it, microkernels pay it, SPIN and exokernel dodge it, L3 shrinks it, LRPC and RPC trim it.</p><div class="chips"><a class="chip" href="#os-structure">OS structure</a><a class="chip" href="#l3">L3</a><a class="chip" href="#lrpc">LRPC</a><a class="chip" href="#rpc-latency">RPC latency</a></div></div>
     <div class="tlc"><h4>Implicit costs beat explicit ones</h4><p>The switch instruction is cheap; cold caches and TLBs afterward are what hurt. Hence cache affinity, warm server domains and processor-specific kernels.</p><div class="chips"><a class="chip" href="#l3">L3</a><a class="chip" href="#scheduling">Scheduling</a><a class="chip" href="#lrpc">LRPC on SMP</a></div></div>
@@ -254,10 +254,9 @@ svg.d .dotm{fill:var(--mut)}
 </aside>
 <main id="main">
 
-<section class="part" id="part-1" data-part="1" style="--c:var(--p1)">
-<h2>Part I · Structure, virtualization, parallelism</h2>
+<section class="grp">
 
-<div class="mod" data-mod="OS structure"><h2>OS structure</h2><p class="ml">How the OS is organized with respect to the apps it serves and the hardware it manages. Goals: protection, performance, flexibility, scalability, agility, responsiveness.</p></div>
+<section class="part" id="part-1" data-part="1" style="--c:var(--p1)"><h2>01 · OS structure</h2><p class="ml">How the OS is organized with respect to the apps it serves and the hardware it manages. Goals: protection, performance, flexibility, scalability, agility, responsiveness.</p></section>
 
 <section class="topic" id="intro" data-part="1" data-mod="OS structure" style="--c:var(--p1)">
 <h3>AOS intro <small>Hardware, OS jobs, abstractions</small></h3>
@@ -518,9 +517,9 @@ svg.d .dotm{fill:var(--mut)}
 <p class="link">Each OS service sits in its own protection domain, not necessarily its own address space. Spring's nucleus later follows Liedtke's principle. <a href="#spring">Spring OS →</a></p>
 </section>
 
-<div class="mod" data-mod="Virtualization"><h2>Virtualization</h2><p class="ml">The drive for extensibility, applied to an entire OS: several whole operating systems coexisting on the same hardware.</p></div>
+<section class="part" id="part-2" data-part="2" style="--c:var(--p2)"><h2>02 · Virtualization</h2><p class="ml">The drive for extensibility, applied to an entire OS: several whole operating systems coexisting on the same hardware.</p></section>
 
-<section class="topic" id="virt-basics" data-part="1" data-mod="Virtualization" style="--c:var(--p1)">
+<section class="topic" id="virt-basics" data-part="2" data-mod="Virtualization" style="--c:var(--p2)">
 <h3>Virtualization basics <small>Hypervisors, full vs para</small></h3>
 <p class="gist">A hypervisor is "an OS of OSes": it multiplexes real hardware among guest operating systems while keeping them isolated. The focus is protection and flexibility.</p>
 <div class="two">
@@ -558,7 +557,7 @@ svg.d .dotm{fill:var(--mut)}
 </div>
 </section>
 
-<section class="topic" id="mem-virt" data-part="1" data-mod="Virtualization" style="--c:var(--p1)">
+<section class="topic" id="mem-virt" data-part="2" data-mod="Virtualization" style="--c:var(--p2)">
 <h3>Memory virtualization <small>Shadow page tables, ballooning, page sharing</small></h3>
 <p class="gist">One more level of translation: VPN → PPN (guest) → MPN (hypervisor). The guest's notion of contiguous physical memory is an illusion, and the TLB caches VPN → MPN directly so the common case still runs at hardware speed.</p>
 <figure class="fig st" id="f-memv">
@@ -658,7 +657,7 @@ svg.d .dotm{fill:var(--mut)}
 <p class="link">Borrowing idle memory from neighbors comes back across a LAN in <a href="#gms">Global Memory Systems</a>.</p>
 </section>
 
-<section class="topic" id="cpu-virt" data-part="1" data-mod="Virtualization" style="--c:var(--p1)">
+<section class="topic" id="cpu-virt" data-part="2" data-mod="Virtualization" style="--c:var(--p2)">
 <h3>CPU virtualization <small>Owning the CPU, delivering events</small></h3>
 <p class="gist">Give each guest the illusion that it owns the CPU, while the hypervisor quietly schedules guests and routes every program discontinuity to the guest it belongs to.</p>
 <div class="two">
@@ -676,7 +675,7 @@ svg.d .dotm{fill:var(--mut)}
 </div>
 </section>
 
-<section class="topic" id="device-virt" data-part="1" data-mod="Virtualization" style="--c:var(--p1)">
+<section class="topic" id="device-virt" data-part="2" data-mod="Virtualization" style="--c:var(--p2)">
 <h3>Device virtualization <small>Trap and emulate, or the Xen I/O ring</small></h3>
 <p class="gist">Full virtualization traps and emulates device access. Paravirtualization opens room to innovate: explicit hypercalls and shared buffers so data moves without extra copies.</p>
 <div class="tbl"><table class="stack"><thead><tr><th></th><th>Full virtualization</th><th>Paravirtualization</th></tr></thead><tbody>
@@ -712,9 +711,9 @@ svg.d .dotm{fill:var(--mut)}
 <p class="link">The same shared-buffer trick as <a href="#lrpc">LRPC's A-stack</a>.</p>
 </section>
 
-<div class="mod" data-mod="Parallel systems"><h2>Parallel systems</h2><p class="ml">With many processors sharing memory, the costs move to cache-coherence traffic, lock contention and lost locality. Nearly every algorithm here is about avoiding shared hot spots.</p></div>
+<section class="part" id="part-3" data-part="3" style="--c:var(--p3)"><h2>03 · Parallel systems</h2><p class="ml">With many processors sharing memory, the costs move to cache-coherence traffic, lock contention and lost locality. Nearly every algorithm here is about avoiding shared hot spots.</p></section>
 
-<section class="topic" id="shared-mem" data-part="1" data-mod="Parallel systems" style="--c:var(--p1)">
+<section class="topic" id="shared-mem" data-part="3" data-mod="Parallel systems" style="--c:var(--p3)">
 <h3>Shared memory machines <small>Models, consistency, coherence</small></h3>
 <p class="gist">The memory consistency model is the contract with the programmer; cache coherence is how the hardware keeps private caches honoring it.</p>
 <div class="two">
@@ -773,7 +772,7 @@ svg.d .dotm{fill:var(--mut)}
 </figure>
 </section>
 
-<section class="topic" id="locks" data-part="1" data-mod="Parallel systems" style="--c:var(--p1)">
+<section class="topic" id="locks" data-part="3" data-mod="Parallel systems" style="--c:var(--p3)">
 <h3>Synchronization: locks <small>From test-and-set to MCS</small></h3>
 <p class="gist">Each lock in the progression fixes the previous one's main problem. The end state: every waiter spins on its own location, and a release touches exactly one waiter.</p>
 <div class="two">
@@ -845,7 +844,7 @@ unlock(L, me):  if me->next == nil:
                 me->next->got_it = true</pre>
 </section>
 
-<section class="topic" id="barriers" data-part="1" data-mod="Parallel systems" style="--c:var(--p1)">
+<section class="topic" id="barriers" data-part="3" data-mod="Parallel systems" style="--c:var(--p3)">
 <h3>Synchronization: barriers <small>Centralized → tree → MCS → tournament → dissemination</small></h3>
 <p class="gist">The goal is for every processor to spin on a location that is its own and in its own memory. That only works if the location is fixed in advance (static); otherwise a processor may spin on remote memory across the network.</p>
 <div class="two">
@@ -907,7 +906,7 @@ else: while sense != local_sense: spin</pre>
 <div class="callout"><b>What "static spin location" buys.</b> If you know before the run which processor spins on which variable, you can allocate it in that processor's local memory. With dynamic locations, different runs send different processors up the tree, so the variable may be local to one and remote to another; on a non-cache-coherent NUMA machine that spinning floods the network. Which algorithm wins depends on the architecture (see the lecture's performance evaluation).</div>
 </section>
 
-<section class="topic" id="lrpc" data-part="1" data-mod="Parallel systems" style="--c:var(--p1)">
+<section class="topic" id="lrpc" data-part="3" data-mod="Parallel systems" style="--c:var(--p3)">
 <h3>Lightweight RPC <small>Fast calls across protection domains on one machine</small></h3>
 <p class="gist">Keep processes in separate protection domains for safety, but make calls between them nearly as cheap as a local procedure call: do the heavy setup once at bind time and share an argument stack.</p>
 <figure class="fig vf" id="f-lrpc">
@@ -962,7 +961,7 @@ else: while sense != local_sense: spin</pre>
 <p class="link">Same copies and context switches, now across a network: <a href="#rpc-latency">RPC latency limits</a>.</p>
 </section>
 
-<section class="topic" id="scheduling" data-part="1" data-mod="Parallel systems" style="--c:var(--p1)">
+<section class="topic" id="scheduling" data-part="3" data-mod="Parallel systems" style="--c:var(--p3)">
 <h3>Scheduling <small>Cache affinity and cache awareness</small></h3>
 <p class="gist">Reschedule a thread where its working set is likely still warm in the cache, but watch out for intervening threads that polluted it in between.</p>
 <div class="tbl"><table class="stack"><thead><tr><th>Policy</th><th>Rule</th><th>Focus</th></tr></thead><tbody>
@@ -995,7 +994,7 @@ else: while sense != local_sense: spin</pre>
 </div>
 </section>
 
-<section class="topic" id="mp-os" data-part="1" data-mod="Parallel systems" style="--c:var(--p1)">
+<section class="topic" id="mp-os" data-part="3" data-mod="Parallel systems" style="--c:var(--p3)">
 <h3>Shared memory multiprocessor OS <small>Tornado, Corey, Cellular Disco</small></h3>
 <p class="gist">A scalable parallel OS minimizes shared data structures. Where possible, replicate or partition them: less locking, more concurrency.</p>
 <div class="two">
@@ -1052,12 +1051,11 @@ else: while sense != local_sense: spin</pre>
 </section>
 </section>
 
-<section class="part" id="part-2" data-part="2" style="--c:var(--p2)">
-<h2>Part II · Distributed systems</h2>
+<section class="grp">
 
-<div class="mod" data-mod="Distributed systems"><h2>Distributed systems</h2><p class="ml">Message communication time ≫ event computation time on a node. Processes are sequential; a send happens before its receive; "happened before" (→) is transitive; concurrent events (∥) may run in different orders on different runs. A node knows only its own events and its communication events.</p></div>
+<section class="part" id="part-4" data-part="4" style="--c:var(--p4)"><h2>04 · Distributed systems</h2><p class="ml">Message communication time ≫ event computation time on a node. Processes are sequential; a send happens before its receive; "happened before" (→) is transitive; concurrent events (∥) may run in different orders on different runs. A node knows only its own events and its communication events.</p></section>
 
-<section class="topic" id="lamport-clock" data-part="2" data-mod="Distributed systems" style="--c:var(--p2)">
+<section class="topic" id="lamport-clock" data-part="4" data-mod="Distributed systems" style="--c:var(--p4)">
 <h3>Lamport's logical clock <small>Partial order, then total order</small></h3>
 <p class="gist">Logical counters give events timestamps that respect causality. You don't need real time to reason about order, only "happened before".</p>
 <div class="two">
@@ -1082,7 +1080,7 @@ else: while sense != local_sense: spin</pre>
 </div>
 </section>
 
-<section class="topic" id="lamport-mutex" data-part="2" data-mod="Distributed systems" style="--c:var(--p2)">
+<section class="topic" id="lamport-mutex" data-part="4" data-mod="Distributed systems" style="--c:var(--p4)">
 <h3>Lamport's mutual exclusion <small>A lock from logical clocks alone</small></h3>
 <p class="gist">Every node keeps a local queue of lock requests ordered by (timestamp, pid). You hold the lock when your request heads your own queue and you've heard something later than it from everyone else.</p>
 <figure class="fig st" id="f-mutex">
@@ -1141,10 +1139,10 @@ else: while sense != local_sense: spin</pre>
 <li>3(N−1) messages per acquire + release. Deferring an ack and merging it with the release (if my request precedes yours) brings it to 2(N−1).</li>
 </ul>
 </div>
-<p class="link">Mutual exclusion with no shared memory at all, compared with the <a href="#locks">shared-memory locks</a> of Part I.</p>
+<p class="link">Mutual exclusion with no shared memory at all, compared with the <a href="#locks">shared-memory locks</a> in Parallel systems.</p>
 </section>
 
-<section class="topic" id="physical-clock" data-part="2" data-mod="Distributed systems" style="--c:var(--p2)">
+<section class="topic" id="physical-clock" data-part="4" data-mod="Distributed systems" style="--c:var(--p4)">
 <h3>Lamport's physical clock <small>When real time matters</small></h3>
 <p class="gist">Logical time can't capture real-world order (a |→ b: a happened before b in absolute time). Real clocks drift, so bound the drift.</p>
 <div class="two">
@@ -1157,7 +1155,7 @@ else: while sense != local_sense: spin</pre>
 </div>
 </section>
 
-<section class="topic" id="rpc-latency" data-part="2" data-mod="Distributed systems" style="--c:var(--p2)">
+<section class="topic" id="rpc-latency" data-part="4" data-mod="Distributed systems" style="--c:var(--p4)">
 <h3>Latency limits <small>Making RPC fast on a LAN</small></h3>
 <p class="gist">Optimize where the app meets the kernel and inside the kernel. The RPC critical path has three sources of overhead: marshaling and copies, control transfer, and protocol processing.</p>
 <p><b>Latency</b> is the elapsed time for one event; <b>throughput</b> is events per unit time. More bandwidth raises throughput but doesn't shorten one call. RPC critical path: client call → client controller latency → time on wire → server interrupt handling → server setup → server execution + reply → server controller → wire → client interrupt handling → client setup to receive results.</p>
@@ -1199,7 +1197,7 @@ else: while sense != local_sense: spin</pre>
 </div>
 </section>
 
-<section class="topic" id="active-networks" data-part="2" data-mod="Distributed systems" style="--c:var(--p2)">
+<section class="topic" id="active-networks" data-part="4" data-mod="Distributed systems" style="--c:var(--p4)">
 <h3>Active networks <small>Routers that run code: ANTS</small></h3>
 <p class="gist">Quality of service by making the network active: instead of a passive table lookup, a router executes customized code to forward packets.</p>
 <div class="two">
@@ -1243,7 +1241,7 @@ else: while sense != local_sense: spin</pre>
 <p><b>Pros</b>: flexibility from the app's view; ignore the physical layout and overlay your own virtual network. <b>Cons</b>: protection and resource threats, software routing may be too slow for the internet core, and router vendors must open up. Active networks → SDN.</p>
 </section>
 
-<section class="topic" id="components" data-part="2" data-mod="Distributed systems" style="--c:var(--p2)">
+<section class="topic" id="components" data-part="4" data-mod="Distributed systems" style="--c:var(--p4)">
 <h3>Systems from components <small>Synthesizing a protocol stack</small></h3>
 <p class="gist">Build a network protocol stack from components without paying the usual layering penalty.</p>
 <figure class="fig">
@@ -1261,9 +1259,9 @@ else: while sense != local_sense: spin</pre>
 </ul>
 </section>
 
-<div class="mod" data-mod="Distributed objects and middleware"><h2>Distributed objects and middleware</h2><p class="ml">Object orientation with strong interfaces, so implementations can change under the covers while the external interface stays the same.</p></div>
+<section class="part" id="part-5" data-part="5" style="--c:var(--p5)"><h2>05 · Distributed objects and middleware</h2><p class="ml">Object orientation with strong interfaces, so implementations can change under the covers while the external interface stays the same.</p></section>
 
-<section class="topic" id="spring" data-part="2" data-mod="Distributed objects and middleware" style="--c:var(--p2)">
+<section class="topic" id="spring" data-part="5" data-mod="Distributed objects and middleware" style="--c:var(--p5)">
 <h3>Spring OS <small>A network OS built from objects</small></h3>
 <p class="gist">How do you design for continuous, incremental evolution of complex distributed systems? Strong interfaces in IDL, a Liedtke-style microkernel, doors for cross-domain calls and subcontracts that let client–server relationships change without touching stubs.</p>
 <div class="two">
@@ -1321,7 +1319,7 @@ else: while sense != local_sense: spin</pre>
 <p class="link">Summary: object-oriented kernel; nucleus for threads + IPC; door + door table for cross-domain calls; network proxies for cross-machine calls; address space, memory, pager and cached objects for VM; and a dynamic client–server relationship through subcontracts. <a href="#rmi">Java RMI</a> follows the same ideas.</p>
 </section>
 
-<section class="topic" id="rmi" data-part="2" data-mod="Distributed objects and middleware" style="--c:var(--p2)">
+<section class="topic" id="rmi" data-part="5" data-mod="Distributed objects and middleware" style="--c:var(--p5)">
 <h3>Java RMI <small>Java's distributed object model</small></h3>
 <p class="gist">Remote objects you call like local ones, built on stubs and skeletons, a remote reference layer that plays the subcontract's role, and a transport layer.</p>
 <div class="two">
@@ -1350,7 +1348,7 @@ else: while sense != local_sense: spin</pre>
 </ul>
 </section>
 
-<section class="topic" id="ejb" data-part="2" data-mod="Distributed objects and middleware" style="--c:var(--p2)">
+<section class="topic" id="ejb" data-part="5" data-mod="Distributed objects and middleware" style="--c:var(--p5)">
 <h3>Enterprise Java Beans <small>Structuring N-tier applications</small></h3>
 <p class="gist">A bean is a reusable bundle of Java objects. The question is how to slice an enterprise app across containers so it's both secure and concurrent.</p>
 <div class="two">
@@ -1386,9 +1384,9 @@ else: while sense != local_sense: spin</pre>
 </figure>
 </section>
 
-<div class="mod" data-mod="Distributed subsystems"><h2>Distributed subsystems</h2><p class="ml">Memory and disks on peer nodes as a cluster-wide resource, if you can keep it coherent.</p></div>
+<section class="part" id="part-6" data-part="6" style="--c:var(--p6)"><h2>06 · Distributed subsystems</h2><p class="ml">Memory and disks on peer nodes as a cluster-wide resource, if you can keep it coherent.</p></section>
 
-<section class="topic" id="gms" data-part="2" data-mod="Distributed subsystems" style="--c:var(--p2)">
+<section class="topic" id="gms" data-part="6" data-mod="Distributed subsystems" style="--c:var(--p6)">
 <h3>Global Memory Systems <small>Paging to peers' memory over a LAN</small></h3>
 <p class="gist">Paging in and out of idle peers' memory is faster than local disk. The memory manager checks local memory, then cluster memory, then disk. GMS trades disk I/O for network I/O on reads only: the local disk always has a copy of every page.</p>
 <div class="two">
@@ -1473,7 +1471,7 @@ else: while sense != local_sense: spin</pre>
 </figure>
 </section>
 
-<section class="topic" id="dsm" data-part="2" data-mod="Distributed subsystems" style="--c:var(--p2)">
+<section class="topic" id="dsm" data-part="6" data-mod="Distributed subsystems" style="--c:var(--p6)">
 <h3>Distributed shared memory <small>Making a cluster look like one shared-memory machine</small></h3>
 <p class="gist">A DSM library gives every thread the illusion that all memory in the cluster is shared, so programmers keep using locks and barriers. Release consistency makes it affordable; lazy RC and a multi-writer protocol make it fast.</p>
 <div class="two">
@@ -1534,7 +1532,7 @@ else: while sense != local_sense: spin</pre>
 <div class="callout"><b>Scalability.</b> More processors: more parallelism, more overhead. Shared memory scales well when you don't share memory; too fine-grained is bad, so you need a high computation-to-communication ratio. Pointer-heavy code is the bane of DSM: you think you're dereferencing a pointer, but it points to memory on a remote node. Non-page-based DSM annotates shared structures so the library traps and handles them explicitly.</div>
 </section>
 
-<section class="topic" id="dfs" data-part="2" data-mod="Distributed subsystems" style="--c:var(--p2)">
+<section class="topic" id="dfs" data-part="6" data-mod="Distributed subsystems" style="--c:var(--p6)">
 <h3>Distributed file systems <small>RAID → LFS → Zebra → xFS</small></h3>
 <p class="gist">Use cluster memory and disks cooperatively: stripe log segments across servers, cache files in clients and fetch from a peer's memory instead of disk, and distribute metadata so there are no hot spots.</p>
 <div class="two">
@@ -1578,12 +1576,11 @@ else: while sense != local_sense: spin</pre>
 </section>
 </section>
 
-<section class="part" id="part-3" data-part="3" style="--c:var(--p3)">
-<h2>Part III · Internet scale, real time, recovery, security</h2>
+<section class="grp">
 
-<div class="mod" data-mod="Internet computing"><h2>Internet computing</h2></div>
+<section class="part" id="part-7" data-part="7" style="--c:var(--p7)"><h2>07 · Internet computing</h2></section>
 
-<section class="topic" id="giant-scale" data-part="3" data-mod="Internet computing" style="--c:var(--p3)">
+<section class="topic" id="giant-scale" data-part="7" data-mod="Internet computing" style="--c:var(--p7)">
 <h3>Giant-scale services <small>Load management, DQ, graceful degradation</small></h3>
 <p class="gist">Failures are a question of when, not if. Measure availability with yield and harvest, trade between them with the DQ principle, and treat upgrades as controlled failures.</p>
 <div class="two">
@@ -1653,7 +1650,7 @@ else: while sense != local_sense: spin</pre>
 </div>
 </section>
 
-<section class="topic" id="mapreduce" data-part="3" data-mod="Internet computing" style="--c:var(--p3)">
+<section class="topic" id="mapreduce" data-part="7" data-mod="Internet computing" style="--c:var(--p7)">
 <h3>MapReduce <small>Programming model for big data on clusters</small></h3>
 <p class="gist">The domain expert writes map() and reduce() over user-defined key-value pairs; the runtime does the heavy lifting: splitting input, scheduling workers, plumbing mapper output to reducers and handling failures.</p>
 <figure class="fig st" id="f-mr">
@@ -1712,7 +1709,7 @@ else: while sense != local_sense: spin</pre>
 </div>
 </section>
 
-<section class="topic" id="cdn" data-part="3" data-mod="Internet computing" style="--c:var(--p3)">
+<section class="topic" id="cdn" data-part="7" data-mod="Internet computing" style="--c:var(--p7)">
 <h3>Content delivery networks <small>DHTs, overlays, Coral's sloppy DHT</small></h3>
 <p class="gist">A DHT stores &lt;content hash, node id holding the content&gt; on the node whose id is closest to the key. Greedy placement creates hot spots; Coral spreads them out on purpose.</p>
 <div class="two">
@@ -1757,9 +1754,9 @@ else: while sense != local_sense: spin</pre>
 <div class="callout"><b>Metadata vs content.</b> Metadata pairs just say where content is. The origin server is the first to put; anyone who fetches the content can become another content server. Metadata ends up distributed and the origin isn't stressed: maybe more hops and latency, but better for the common good at scale.</div>
 </section>
 
-<div class="mod" data-mod="Real-time and multimedia"><h2>Real-time and multimedia</h2><p class="ml">From throughput-oriented systems to latency-sensitive ones that need soft real-time guarantees.</p></div>
+<section class="part" id="part-8" data-part="8" style="--c:var(--p8)"><h2>08 · Real-time and multimedia</h2><p class="ml">From throughput-oriented systems to latency-sensitive ones that need soft real-time guarantees.</p></section>
 
-<section class="topic" id="ts-linux" data-part="3" data-mod="Real-time and multimedia" style="--c:var(--p3)">
+<section class="topic" id="ts-linux" data-part="8" data-mod="Real-time and multimedia" style="--c:var(--p8)">
 <h3>TS-Linux <small>Time-sensitive Linux</small></h3>
 <p class="gist">Respond quickly to events for time-sensitive apps while bounding the loss for throughput apps (like databases). Attack the three sources of latency: timer, preemption and scheduling.</p>
 <div class="tbl"><table class="stack"><thead><tr><th>Latency</th><th>Cause</th><th>TS-Linux fix</th></tr></thead><tbody>
@@ -1815,7 +1812,7 @@ else: while sense != local_sense: spin</pre>
 </div>
 </section>
 
-<section class="topic" id="pts" data-part="3" data-mod="Real-time and multimedia" style="--c:var(--p3)">
+<section class="topic" id="pts" data-part="8" data-mod="Real-time and multimedia" style="--c:var(--p8)">
 <h3>PTS <small>Persistent temporal streams</small></h3>
 <p class="gist">Middleware for distributed, real-time situation-awareness apps (live analysis of many sensors), where pthreads and sockets are too low level. Threads produce and consume time-stamped items on channels, and time is a first-class index.</p>
 <div class="two">
@@ -1846,9 +1843,9 @@ else: while sense != local_sense: spin</pre>
 </figure>
 </section>
 
-<div class="mod" data-mod="Failures and recovery"><h2>System failures and recovery</h2><p class="ml">Crashes come from software errors and power failures. These systems make memory and services survive them cheaply.</p></div>
+<section class="part" id="part-9" data-part="9" style="--c:var(--p9)"><h2>09 · System failures and recovery</h2><p class="ml">Crashes come from software errors and power failures. These systems make memory and services survive them cheaply.</p></section>
 
-<section class="topic" id="lrvm" data-part="3" data-mod="Failures and recovery" style="--c:var(--p3)">
+<section class="topic" id="lrvm" data-part="9" data-mod="Failures and recovery" style="--c:var(--p9)">
 <h3>LRVM <small>Lightweight recoverable virtual memory</small></h3>
 <p class="gist">A persistent memory layer for system services. Changes to mapped virtual memory are recorded in persistent logs, like a log-structured file system: sequential writes instead of random ones, aggregated instead of one I/O per change. Transactions without full ACID.</p>
 <figure class="fig st" id="f-lrvm">
@@ -1900,7 +1897,7 @@ else: while sense != local_sense: spin</pre>
 </div>
 </section>
 
-<section class="topic" id="riovista" data-part="3" data-mod="Failures and recovery" style="--c:var(--p3)">
+<section class="topic" id="riovista" data-part="9" data-mod="Failures and recovery" style="--c:var(--p9)">
 <h3>RioVista <small>Performance-conscious persistent memory</small></h3>
 <p class="gist">Eliminate crashes from power failure with battery-backed DRAM (Rio), so the only failures left are our own bad code. Then Vista, an RVM library on top of it, needs no redo log at all.</p>
 <figure class="fig vf" id="f-rio">
@@ -1935,7 +1932,7 @@ else: while sense != local_sense: spin</pre>
 </div>
 </section>
 
-<section class="topic" id="quicksilver" data-part="3" data-mod="Failures and recovery" style="--c:var(--p3)">
+<section class="topic" id="quicksilver" data-part="9" data-mod="Failures and recovery" style="--c:var(--p9)">
 <h3>Quicksilver <small>Recovery as a first-class OS concern</small></h3>
 <p class="gist">Clean up orphaned state when clients or servers die, by tying recovery to the IPC that a distributed system does anyway: calls carry a transaction id, and transaction managers form a tree that can tear everything down.</p>
 <div class="two">
@@ -1969,9 +1966,9 @@ else: while sense != local_sense: spin</pre>
 </ul>
 </section>
 
-<div class="mod" data-mod="Security"><h2>Security</h2></div>
+<section class="part" id="part-10" data-part="10" style="--c:var(--p10)"><h2>10 · Security</h2></section>
 
-<section class="topic" id="security" data-part="3" data-mod="Security" style="--c:var(--p3)">
+<section class="topic" id="security" data-part="10" data-mod="Security" style="--c:var(--p10)">
 <h3>Principles of information security <small>Saltzer and Schroeder</small></h3>
 <p class="gist">Privacy is whether and when individuals release or conceal information; security is making sure the system honors the guarantees users need.</p>
 <div class="two">
@@ -1998,7 +1995,7 @@ else: while sense != local_sense: spin</pre>
 <p>Takeaways: make the protection boundary difficult to crack, and favor detection over prevention.</p>
 </section>
 
-<section class="topic" id="afs" data-part="3" data-mod="Security" style="--c:var(--p3)">
+<section class="topic" id="afs" data-part="10" data-mod="Security" style="--c:var(--p10)">
 <h3>Andrew file system <small>Authentication with private keys</small></h3>
 <p class="gist">Any student can walk up to any campus workstation and securely reach their files. Workstations ("Virtue", running "Venus") talk to the trusted servers ("Vice") over insecure links, so everything on those links is encrypted, and keys are exposed as little as possible.</p>
 <div class="two">
@@ -2109,58 +2106,37 @@ $$('figure.vf').forEach(fig=>{
   pick((btns.find(b=>b.getAttribute('aria-pressed')==='true')||btns[0]).dataset.pick);
 });
 
-/* ---------- course map ---------- */
+/* ---------- course outline: one lane per module ---------- */
 const COLS=[
- {p:1,h:'Part I',sub:'Structure, virtualization, parallelism',g:[['OS structure',['intro','os-structure','spin','exokernel','l3']],['Virtualization',['virt-basics','mem-virt','cpu-virt','device-virt']],['Parallel systems',['shared-mem','locks','barriers','lrpc','scheduling','mp-os']]]},
- {p:2,h:'Part II',sub:'Distributed systems, middleware, subsystems',g:[['Distributed systems',['lamport-clock','lamport-mutex','physical-clock','rpc-latency','active-networks','components']],['Objects and middleware',['spring','rmi','ejb']],['Distributed subsystems',['gms','dsm','dfs']]]},
- {p:3,h:'Part III',sub:'Internet, real time, recovery, security',g:[['Internet computing',['giant-scale','mapreduce','cdn']],['Real-time and multimedia',['ts-linux','pts']],['Failures and recovery',['lrvm','riovista','quicksilver']],['Security',['security','afs']]]}
+ {p:1,h:"OS structure",g:[['',["intro", "os-structure", "spin", "exokernel", "l3"]]]},
+ {p:2,h:"Virtualization",g:[['',["virt-basics", "mem-virt", "cpu-virt", "device-virt"]]]},
+ {p:3,h:"Parallel systems",g:[['',["shared-mem", "locks", "barriers", "lrpc", "scheduling", "mp-os"]]]},
+ {p:4,h:"Distributed systems",g:[['',["lamport-clock", "lamport-mutex", "physical-clock", "rpc-latency", "active-networks", "components"]]]},
+ {p:5,h:"Objects and middleware",g:[['',["spring", "rmi", "ejb"]]]},
+ {p:6,h:"Distributed subsystems",g:[['',["gms", "dsm", "dfs"]]]},
+ {p:7,h:"Internet computing",g:[['',["giant-scale", "mapreduce", "cdn"]]]},
+ {p:8,h:"Real-time and multimedia",g:[['',["ts-linux", "pts"]]]},
+ {p:9,h:"Failures and recovery",g:[['',["lrvm", "riovista", "quicksilver"]]]},
+ {p:10,h:"Security",g:[['',["security", "afs"]]]}
 ];
 const LBL={intro:'AOS intro','os-structure':'Kernel structures',spin:'SPIN',exokernel:'Exokernel',l3:'L3','virt-basics':'Hypervisors','mem-virt':'Memory','cpu-virt':'CPU','device-virt':'Devices','shared-mem':'Cache coherence',locks:'Locks',barriers:'Barriers',lrpc:'LRPC',scheduling:'Scheduling','mp-os':'Tornado · Corey','lamport-clock':'Logical clocks','lamport-mutex':'Lamport mutex','physical-clock':'Physical clocks','rpc-latency':'RPC latency','active-networks':'Active networks',components:'Component systems',spring:'Spring',rmi:'Java RMI',ejb:'EJB',gms:'GMS',dsm:'DSM',dfs:'xFS','giant-scale':'Giant-scale services',mapreduce:'MapReduce',cdn:'CDN · Coral','ts-linux':'TS-Linux',pts:'PTS',lrvm:'LRVM',riovista:'RioVista',quicksilver:'Quicksilver',security:'Protection principles',afs:'AFS'};
 const EDGES=[['exokernel','virt-basics','library OSes on an authorizing kernel look like guests on a hypervisor'],['l3','spring','Spring’s nucleus follows Liedtke’s minimal-kernel principle'],['spin','spring','strong interfaces with swappable implementations'],['lrpc','rpc-latency','the same copies and context switches, now across a LAN'],['shared-mem','dsm','the memory consistency question again, across a cluster'],['locks','lamport-mutex','mutual exclusion without any shared memory'],['mem-virt','gms','borrowing idle memory, now from peer nodes'],['mp-os','dfs','distribute hot metadata instead of centralizing it'],['dfs','lrvm','logs turn random writes into sequential ones'],['active-networks','cdn','overlay networks on top of IP'],['scheduling','ts-linux','scheduling for latency, not just throughput'],['lamport-clock','pts','time as a first-class entity'],['dfs','afs','a campus-wide distributed file system'],['spring','rmi','subcontract ≈ remote reference layer'],['device-virt','lrpc','shared buffers instead of copies'],['lrvm','quicksilver','lightweight transactions'],['lrvm','riovista','same API, persistent memory underneath'],['giant-scale','mapreduce','embarrassingly parallel clusters']];
-const map=$('#map');
-map.innerHTML='<svg class="edges" aria-hidden="true"></svg>'+COLS.map(c=>`<div class="mcol" style="--c:var(--p${c.p})"><div class="hd"><h3><a href="#part-${c.p}">${c.h}</a></h3></div><div class="mg">${c.g.map(([m,ids])=>`<div class="mgrp"><b>${m}</b><div class="chips">${ids.map(id=>`<a class="chip" href="#${id}" data-id="${id}">${LBL[id]}</a>`).join('')}</div></div>`).join('')}</div></div>`).join('');
-const esvg=$('svg.edges',map);
-const LINKS=EDGES.filter(([a,b])=>{const ca=COLS.findIndex(c=>c.g.some(g=>g[1].includes(a))),cb=COLS.findIndex(c=>c.g.some(g=>g[1].includes(b)));return cb===ca+1});
-function rpath(P,r){let d=`M${P[0][0]} ${P[0][1]}`;for(let i=1;i<P.length-1;i++){const [a,b,c]=[P[i-1],P[i],P[i+1]];const l1=Math.hypot(b[0]-a[0],b[1]-a[1]),l2=Math.hypot(c[0]-b[0],c[1]-b[1]);const k=Math.min(r,l1/2,l2/2);if(k<.5){d+=` L${b[0]} ${b[1]}`;continue}
-  const p=[b[0]-(b[0]-a[0])/l1*k,b[1]-(b[1]-a[1])/l1*k],q=[b[0]+(c[0]-b[0])/l2*k,b[1]+(c[1]-b[1])/l2*k];d+=` L${p[0]} ${p[1]} Q${b[0]} ${b[1]} ${q[0]} ${q[1]}`}
-  const z=P[P.length-1];return d+` L${z[0]} ${z[1]}`}
-function drawEdges(){
-  const R=map.getBoundingClientRect(); esvg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);
-  const rows=map.classList.contains('rows');
-  const cols=$$('.mcol',map).map(c=>c.getBoundingClientRect());
-  if(innerWidth<=860){esvg.innerHTML='';return}
-  const X=v=>v-R.left, Yy=v=>v-R.top;
-  const E=LINKS.map(([a,b],k)=>{const ea=$(`.chip[data-id="${a}"]`,map),eb=$(`.chip[data-id="${b}"]`,map),A=ea.getBoundingClientRect(),B=eb.getBoundingClientRect();
-    return {k,A,B,ga:ea.closest('.mgrp').getBoundingClientRect(),gb:eb.closest('.mgrp').getBoundingClientRect(),bi:cols.findIndex(c=>A.top>=c.top-1&&A.bottom<=c.bottom+1&&A.left>=c.left-1&&A.right<=c.right+1)}});
-  const out=[];
-  if(!rows){
-    const lanes={}; E.forEach(e=>(lanes[e.bi]=lanes[e.bi]||[]).push(e));
-    Object.entries(lanes).forEach(([ci,list])=>{const gl=X(cols[ci].right), gr=X(cols[+ci+1].left), m=list.length;
-      list.sort((p,q)=>((p.B.top-p.A.top)-(q.B.top-q.A.top))).forEach((e,i)=>e.lx=gl+(gr-gl)*(i+1)/(m+1))});
-    E.forEach(e=>{const y1=Yy(e.A.top+e.A.height/2),y2=Yy(e.B.top+e.B.height/2);out.push([e.k,[[X(e.A.right),y1],[e.lx,y1],[e.lx,y2],[X(e.B.left),y2]],e.bi])});
-  }else{
-    E.forEach(e=>{const band=cols[e.bi], nb=cols[e.bi+1];
-      const lastA=Math.abs(e.ga.right-(band.right-17))<4;
-      e.xa=lastA?(e.ga.right+band.right)/2:e.ga.right+17;
-      e.xb=e.gb.left-17; e.yg=(band.bottom+nb.top)/2});
-    const spread=(list,key,step)=>{const m=list.length;list.forEach((e,i)=>e[key]+= (i-(m-1)/2)*step)};
-    const grp=(f)=>{const g={};E.forEach(e=>{const k=f(e);(g[k]=g[k]||[]).push(e)});return Object.values(g)};
-    grp(e=>e.bi+'|'+Math.round(e.xa)).forEach(l=>{l.sort((p,q)=>p.A.top-q.A.top);spread(l,'xa',6)});
-    grp(e=>e.bi+'|'+Math.round(e.xb)).forEach(l=>{l.sort((p,q)=>q.B.top-p.B.top);spread(l,'xb',6)});
-    grp(e=>e.bi).forEach(l=>{l.sort((p,q)=>(p.xb-p.xa)-(q.xb-q.xa));spread(l,'yg',7)});
-    E.forEach(e=>{const y1=Yy(e.A.top+e.A.height/2),y2=Yy(e.B.top+e.B.height/2),xa=X(e.xa),xb=X(e.xb),yg=Yy(e.yg);
-      out.push([e.k,[[X(e.A.right),y1],[xa,y1],[xa,yg],[xb,yg],[xb,y2],[X(e.B.left),y2]]])});
-  }
-  esvg.innerHTML='<defs>'+out.map(([k,P,bi])=>`<linearGradient id="lg${k}" gradientUnits="userSpaceOnUse" x1="${P[0][0]}" y1="0" x2="${P[P.length-1][0]}" y2="0"><stop offset="0" stop-color="var(--p${bi+1})"/><stop offset="1" stop-color="var(--p${bi+2})"/></linearGradient>`).join('')+'</defs>'+out.map(([k,P,bi])=>`<g data-k="${k}" style="--a:var(--p${bi+1});--b:var(--p${bi+2});--g:url(#lg${k})"><path d="${rpath(P,7)}"/><circle class="c1" cx="${P[0][0]}" cy="${P[0][1]}" r="2.6"/><circle class="c2" cx="${P[P.length-1][0]}" cy="${P[P.length-1][1]}" r="2.6"/></g>`).join('');
-}
-const mro=new ResizeObserver(drawEdges); mro.observe(map);
-document.fonts&&document.fonts.ready.then(drawEdges);
-/* hover card: one line per connection, anchored under the topic (above it near the bottom of the screen).
-   It floats outside the page flow, so showing it never changes the page height. */
-const tip=document.createElement('div'); tip.className='ctip'; tip.id='maptip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
+/* one unit per module, in course order; each unit gets its color from the standard order (--p1, --p2, ...).
+   Its topics are the lane's chips, and EDGES become hover connectors between any two topics. */
 const partOf=id=>{const c=COLS.find(c=>c.g.some(g=>g[1].includes(id)));return c?c.p:1};
+const UNITS=[], UOF={}, PN={};
+COLS.forEach(c=>c.g.forEach(([m,ids])=>{ const id='u'+c.p; UNITS.push({id,t:m||c.h,p:c.p,chain:ids.map(x=>[LBL[x],x])}); ids.forEach(x=>UOF[x]=id) }));
+UNITS.forEach((u,i)=>PN[u.id]=u.p);
+const LINKS=EDGES.filter(([a,b])=>UOF[a]&&UOF[b]).map(([a,b,why])=>[UOF[a],LBL[a],UOF[b],LBL[b],why]);
+const PV=u=>`var(--p${PN[u]})`;
+const linksOf=(u,c)=>LINKS.filter(l=>(l[0]===u&&l[1]===c)||(l[2]===u&&l[3]===c));
+
+/* ---------- outline lanes ---------- */
+const map=$('#map'), lov=$('svg.lov',map);
+map.insertAdjacentHTML('beforeend',UNITS.map((u,i)=>`<div class="lane" style="--c:${PV(u.id)}"><a class="lt" href="#part-${i+1}"><b>${String(i+1).padStart(2,'0')}</b><span>${u.t}</span></a><div class="ch">${u.chain.map(([c,id])=>`<a class="chip${linksOf(u.id,c).length?' has':''}" href="#${id}" data-id="${id}" data-u="${u.id}" data-c="${c}" style="--c:${PV(u.id)}">${c}</a>`).join('<span class="ar" aria-hidden="true">→</span>')}</div></div>`).join(''));
+const tip=document.createElement('div'); tip.className='ctip'; tip.id='maptip'; tip.setAttribute('role','tooltip'); document.body.appendChild(tip);
 let tipFor=null;
-const TIP_AVOID='#map svg.edges g.on path', TIP_CHIPS='#map .chip.on';
+const TIP_AVOID='#map svg.lov path', TIP_CHIPS='#map .chip.on';
 /* hover card placement: try spots around the topic and pick the one that covers the fewest
    points of the highlighted connector lines and none of the linked chips */
 function placeTip(){
@@ -2182,25 +2158,81 @@ function placeTip(){
     if(s<bs){bs=s;best=[x,y]} });
   tip.style.left=best[0]+'px'; tip.style.top=best[1]+'px';
 }
-function showTip(ch,rel){
-  if(!rel.length){hideTip();return}
-  tip.innerHTML=rel.map(([e])=>`<div class="ln"><div class="pair"><i style="background:var(--p${partOf(e[0])})"></i>${LBL[e[0]]}<span class="ar">→</span><i style="background:var(--p${partOf(e[1])})"></i>${LBL[e[1]]}</div><div class="why">${e[2]}</div></div>`).join('');
-  tipFor=ch; ch.setAttribute('aria-describedby','maptip'); tip.classList.add('show'); placeTip();
-}
 function hideTip(){ if(tipFor) tipFor.removeAttribute('aria-describedby'); tipFor=null; tip.classList.remove('show') }
 addEventListener('scroll',placeTip,{passive:true}); addEventListener('resize',placeTip);
-// Only on devices that really hover (a tap on a phone also fires mouseenter/focus, then the
-// link jumps into the notes with the card left on screen), or when focus came from the keyboard.
 const canHover=matchMedia('(hover: hover) and (pointer: fine)');
 const tipAllowed=(ev,ch)=>ev&&ev.type==='mouseenter'?canHover.matches:ch.matches(':focus-visible');
-$$('.chip',map).forEach(ch=>{
-  const on=(ev)=>{const id=ch.dataset.id;const rel=LINKS.map((e,k)=>[e,k]).filter(([e])=>e[0]===id||e[1]===id);
-    $$('g',esvg).forEach(g=>g.classList.toggle('on',rel.some(([,k])=>k==g.dataset.k)));esvg.classList.toggle('dimall',rel.length>0);
-    rel.forEach(([e])=>$(`.chip[data-id="${e[0]===id?e[1]:e[0]}"]`,map).classList.add('on'));
-    if(tipAllowed(ev,ch)) showTip(ch,rel);};
-  const off=()=>{$$('g',esvg).forEach(g=>g.classList.remove('on'));esvg.classList.remove('dimall');$$('.chip.on',map).forEach(c=>c.classList.remove('on'));hideTip()};
-  ch.addEventListener('mouseenter',on);ch.addEventListener('focus',on);ch.addEventListener('mouseleave',off);ch.addEventListener('blur',off);ch.addEventListener('click',hideTip);
-});
+/* connector routing: lines leaving one topic fan out along its edge, and each line picks the curve
+   that stays clear of the other highlighted topics and of the lines already drawn. The fan order
+   starts from the direction each line heads; only if that order still has a crossing or a near
+   miss are the other orders tried. A topic with a single connector keeps the plain curve.
+   Routes are remembered per topic until the layout changes size. */
+const ROUTES=new Map();
+function laneOn(ev){ const ch=ev.currentTarget, u=ch.dataset.u, c=ch.dataset.c, ls=linksOf(u,c); if(!ls.length) return;
+  const b=map.getBoundingClientRect(), a=ch.getBoundingClientRect(), ends=new Set([ch]);
+  const L=[]; ls.forEach(l=>{ const o2=l[0]===u&&l[1]===c?[l[2],l[3]]:[l[0],l[1]]; const o=$(`.chip[data-u="${o2[0]}"][data-c="${o2[1]}"]`,map); if(!o) return; ends.add(o);
+    const d=o.getBoundingClientRect(); L.push({o2,o,d,same:Math.abs(d.top-a.top)<4,down:d.top>a.top,tx:d.left+d.width/2-b.left,ang:Math.atan2((d.left+d.width/2)-(a.left+a.width/2),Math.abs((d.top+d.bottom)/2-(a.top+a.bottom)/2))}) });
+  const key=u+'|'+c+'|'+Math.round(b.width)+'x'+Math.round(b.height);
+  let drawn=ROUTES.get(key);
+  if(!drawn){ drawn=routeLines(ch,a,b,L,ends); ROUTES.set(key,drawn) }
+  let svg='', gi=0;
+  drawn.forEach(({p:q,o2})=>{ const p=q.map(v=>+v.toFixed(1)), gid='lg'+(gi++);
+    svg+=`<defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="${p[0]}" y1="${p[1]}" x2="${p[6]}" y2="${p[7]}"><stop offset="0" stop-color="${PV(u)}"/><stop offset="1" stop-color="${PV(o2[0])}"/></linearGradient></defs><path d="M${p[0]} ${p[1]} C${p[2]} ${p[3]}, ${p[4]} ${p[5]}, ${p[6]} ${p[7]}" fill="none" stroke="url(#${gid})" stroke-width="2"/><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${PV(u)}"/><circle cx="${p[6]}" cy="${p[7]}" r="3.5" fill="${PV(o2[0])}"/>` });
+  lov.innerHTML=svg; map.classList.add('hov'); $$('.chip',map).forEach(x=>x.classList.toggle('on',ends.has(x)));
+  if(tipAllowed(ev,ch)){ tip.innerHTML=ls.map(l=>`<div class="ln"><div class="pair"><i style="background:${PV(l[0])}"></i>${l[1]}<span class="ar">→</span><i style="background:${PV(l[2])}"></i>${l[3]}</div><div class="why">${l[4]}</div></div>`).join('');
+    tipFor=ch; ch.setAttribute('aria-describedby','maptip'); tip.classList.add('show'); placeTip() } }
+function routeLines(ch,a,b,L,ends){
+  const obst=[...ends].map(e=>{const r=e.getBoundingClientRect();return [e,{l:r.left-b.left,r:r.right-b.left,t:r.top-b.top,b:r.bottom-b.top}]});
+  const bez=(p,t)=>{const m=1-t;return [m*m*m*p[0]+3*m*m*t*p[2]+3*m*t*t*p[4]+t*t*t*p[6], m*m*m*p[1]+3*m*m*t*p[3]+3*m*t*t*p[5]+t*t*t*p[7]]};
+  const side=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]));
+  const box=pts=>{let l=1e9,r=-1e9,t=1e9,bt=-1e9;for(const [x,y] of pts){if(x<l)l=x;if(x>r)r=x;if(y<t)t=y;if(y>bt)bt=y}return [l-8,r+8,t-8,bt+8]};
+  const apart=(A,B)=>A[1]<B[0]||B[1]<A[0]||A[3]<B[2]||B[3]<A[2];
+  /* how badly a candidate clashes with one placed line: near misses + 15 per crossing */
+  const clash=(C,Q)=>{ if(apart(C.bx,Q.bx)) return 0; let n=0; const A=C.pts,B=Q.pts;
+    for(let i=0;i<A.length;i++){ const [px,py]=A[i]; if(Math.hypot(px-A[0][0],py-A[0][1])<12) continue; for(const [qx,qy] of B) if(Math.abs(px-qx)<7&&Math.abs(py-qy)<7&&Math.hypot(px-qx,py-qy)<7){ n++; break } }
+    for(let i=2;i<A.length-1;i++) for(let j=2;j<B.length-1;j++) if(side(A[i],A[i+1],B[j])*side(A[i],A[i+1],B[j+1])<0&&side(B[j],B[j+1],A[i])*side(B[j],B[j+1],A[i+1])<0) n+=15;
+    return n };
+  const perms=g=>g.length<2?[g]:g.flatMap((x,i)=>perms(g.filter((_,j)=>j!==i)).map(r=>[x,...r]));
+  /* candidate curves for line x leaving from fan slot i of n, with their fixed costs */
+  const cache=new Map();
+  const candsFor=(x,i,n,dn)=>{ const k=L.indexOf(x)+':'+i+':'+n+':'+dn; if(cache.has(k)) return cache.get(k);
+    const sp=n>1?Math.min(14,(a.width-18)/(n-1)):0, x1=a.left+a.width/2-b.left+(i-(n-1)/2)*sp, y1=(dn?a.bottom:a.top)-b.top,
+      x2=x.tx, y2=(dn?x.d.top:x.d.bottom)-b.top, dy=y2-y1, s=dn?1:-1, ad=Math.abs(dy), mx=(x1+x2)/2, ps=[];
+    /* S-curves: leave late or swing early */
+    [40,ad*.45].forEach(k1=>[40,ad*.45,ad*.8].forEach(k2=>ps.push([x1,y1,x1,y1+s*k1,x2,y2-s*k2,x2,y2])));
+    /* bow around a topic in the way */
+    [60,95,130].forEach(w=>[-1,1].forEach(sd=>ps.push([x1,y1,mx+sd*w,y1+dy*.3,mx+sd*w,y2-dy*.3,x2,y2])));
+    const out=ps.map((p,ci)=>{ const pts=[]; for(let j=0;j<=32;j++) pts.push(bez(p,j/32));
+      /* the plain curve wins unless it runs into something */
+      let sc=ci>0?0.6+ci*0.02:0, hit=0, len=0;
+      for(const [px,py] of pts) for(const [e,r] of obst){ if(e===ch||e===x.o) continue; if(px>r.l-4&&px<r.r+4&&py>r.t-4&&py<r.b+4){ sc+=40; hit++ } }
+      for(let j=1;j<pts.length;j++) len+=Math.hypot(pts[j][0]-pts[j-1][0],pts[j][1]-pts[j-1][1]);
+      return {p,pts,bx:box(pts),base:sc+len/400,hit,o2:x.o2} });
+    cache.set(k,out); return out };
+  /* route one direction's lines in a fan order; stop early once it can't beat the best so far */
+  const route=(g,dn,placed,bound)=>{ const out=[]; let total=0, conflict=0;
+    for(let i=0;i<g.length;i++){ let best=null,bs=Infinity;
+      for(const C of candsFor(g[i],i,g.length,dn)){ let sc=C.base; if(sc>=bs) continue;
+        for(const Q of placed) { sc+=clash(C,Q); if(sc>=bs) break }
+        if(sc<bs) for(const Q of out){ sc+=clash(C,Q); if(sc>=bs) break }
+        if(sc<bs){ bs=sc; best=C } }
+      total+=bs; conflict+=bs-best.base+best.hit; out.push(best); if(total>=bound) return null }
+    return {out,total,conflict} };
+  const placed=[];
+  [true,false].forEach(dn=>{ const g=L.filter(x=>!x.same&&x.down===dn).sort((p,q)=>p.ang-q.ang); if(!g.length) return;
+    let best=route(g,dn,placed,Infinity);
+    if(best.conflict>0.01) for(const o of perms(g).slice(1)){ const r=route(o,dn,placed,best.total-.3); if(r){ r.total+=.3; if(r.total<best.total) best=r } }
+    placed.push(...best.out) });
+  /* a link to a topic in the same row arches over the row, from the corner facing it */
+  L.filter(x=>x.same).sort((p,q)=>Math.abs(p.tx-(a.left+a.width/2-b.left))-Math.abs(q.tx-(a.left+a.width/2-b.left))).forEach((x,i)=>{
+    const r=x.tx>a.left+a.width/2-b.left, x1=(r?a.right-10-i*6:a.left+10+i*6)-b.left, y1=a.top-b.top, x2=r?x.d.left-b.left+10:x.d.right-b.left-10, y2=x.d.top-b.top, hh=13+i*5;
+    const p=[x1,y1,x1,y1-hh,x2,y2-hh,x2,y2], pts=[]; for(let j=0;j<=32;j++){const t=j/32,m=1-t;pts.push([m*m*m*p[0]+3*m*m*t*p[2]+3*m*t*t*p[4]+t*t*t*p[6],m*m*m*p[1]+3*m*m*t*p[3]+3*m*t*t*p[5]+t*t*t*p[7]])}
+    placed.push({p,pts,bx:[0,0,0,0],base:0,hit:0,o2:x.o2}) });
+  return placed }
+function laneOff(){ lov.innerHTML=''; map.classList.remove('hov'); $$('.chip.on',map).forEach(x=>x.classList.remove('on')); hideTip() }
+$$('.chip',map).forEach(ch=>{ ch.addEventListener('mouseenter',laneOn); ch.addEventListener('focus',laneOn); ch.addEventListener('mouseleave',laneOff); ch.addEventListener('blur',laneOff); ch.addEventListener('click',laneOff) });
+
+function drawEdges(){}
 
 /* ---------- recurring ideas: chips take their part's color, plus a strip of the parts each idea touches ---------- */
 $$('#threads .tlc').forEach(c=>{const ps=new Set();
