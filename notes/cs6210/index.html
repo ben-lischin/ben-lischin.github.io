@@ -179,7 +179,7 @@ mark{background:var(--tealbg);color:var(--ink);border-radius:3px;padding:0 .1em}
 .callout{background:var(--tealbg);border-radius:10px;padding:9px 13px;margin:10px 0;font-size:15px;max-width:80ch}
 .callout b:first-child{color:var(--teal)}
 .callout.w{background:var(--warmbg)}
-.callout.w b:first-child{color:var(--warm)}
+.callout.w b:first-child{color:var(--warm)}.two>.callout,.two>figure{align-self:start}
 .link{font-size:14px;color:var(--mut);margin:10px 0 0}
 .link a{color:var(--teal);text-decoration:none;border-bottom:1px solid currentColor}
 .tbl{overflow-x:auto;margin:10px 0}
@@ -408,19 +408,17 @@ svg.d .dotm{fill:var(--mut)}
 <li>Default core services (memory management, CPU scheduling) are provided as interfaces (header files) that extensions implement.</li>
 </ul>
 </div>
-<figure class="fig st" id="f-spin">
+<figure class="fig" id="f-spin">
 <div class="fs"><svg class="d" viewBox="0 0 400 150" style="min-width:0;max-width:360px;margin:0 auto" role="img" aria-label="Create, resolve and combine protection domains">
-<rect x="14" y="30" width="106" height="56" rx="10" class="bx" data-h="0"/><text x="67" y="53" text-anchor="middle" class="tb">Domain A</text><text x="67" y="71" text-anchor="middle" class="ts">exports: fs.read</text>
-<rect x="280" y="30" width="106" height="56" rx="10" class="bx" data-s="0" data-h="0"/><text x="333" y="53" text-anchor="middle" class="tb">Domain B</text><text x="333" y="71" text-anchor="middle" class="ts">imports: fs.read</text>
-<path d="M280 58 L122 58" class="ln ar" data-s="1" data-h="1"/><text x="200" y="50" text-anchor="middle" class="ts" data-s="1">name linked</text>
-<text x="200" y="76" text-anchor="middle" class="tt" data-s="1">calls at memory speed</text>
-<rect x="6" y="20" width="388" height="76" rx="14" class="bt dash" style="stroke-dasharray:6 5;fill:none" data-s="2" data-h="2"/>
-<text x="200" y="116" text-anchor="middle" class="tb" data-s="2">Aggregate domain A ∪ B</text>
+<rect x="14" y="30" width="106" height="56" rx="10" class="bx"/><text x="67" y="53" text-anchor="middle" class="tb">Domain A</text><text x="67" y="71" text-anchor="middle" class="ts">exports: fs.read</text>
+<rect x="280" y="30" width="106" height="56" rx="10" class="bx"/><text x="333" y="53" text-anchor="middle" class="tb">Domain B</text><text x="333" y="71" text-anchor="middle" class="ts">imports: fs.read</text>
+<path d="M280 58 L122 58" class="lt ar"/><text x="200" y="50" text-anchor="middle" class="ts">resolve: name linked</text>
+<text x="200" y="76" text-anchor="middle" class="tt">calls at memory speed</text>
+<rect x="6" y="20" width="388" height="76" rx="14" class="bt dash" style="stroke-dasharray:6 5;fill:none"/>
+<text x="200" y="116" text-anchor="middle" class="tb">combine: aggregate domain A ∪ B</text>
 <text x="200" y="138" text-anchor="middle" class="ts">all inside SPIN's one hardware address space</text>
 </svg></div>
-<div class="cap"></div>
-<ol class="caps"><li><b>Create</b>: initialize a domain's object with its contents and export its names.</li><li><b>Resolve</b>: link names between a source and target domain. After that, sharing happens at memory speed, like dynamic linking.</li><li><b>Combine</b>: merge resolved domains into a larger aggregate domain. New OS services become part of the same address space, with no crossings between them.</li></ol>
-<div class="ctl"><button class="btn" data-a="prev">Back</button><button class="btn pr" data-a="next">Next</button><button class="btn" data-a="play">Play</button><span class="ct"></span></div>
+<figcaption><b>Create</b>: initialize a domain's object with its contents and export its names. <b>Resolve</b>: link names between a source and target domain, so sharing happens at memory speed, like dynamic linking. <b>Combine</b>: merge resolved domains into a larger aggregate; new OS services join the same address space, with no crossings between them.</figcaption>
 </figure>
 </div>
 <p class="link">Same idea later: strong interfaces with swappable implementations in <a href="#spring">Spring</a> and <a href="#mp-os">Tornado's clustered objects</a>.</p>
@@ -529,20 +527,38 @@ svg.d .dotm{fill:var(--mut)}
 <li><b>Hypervisor / VMM</b> (virtual machine monitor) hosts guest OSes, i.e. virtual machines.</li>
 <li><b>Native (bare-metal)</b>: hypervisor runs on the hardware, all guests on top of it. <b>Hosted</b>: hypervisor runs on a host OS.</li>
 </ul>
-<figure class="fig">
-<div class="fs"><svg class="d" viewBox="0 0 470 170" style="min-width:0" role="img" aria-label="Native versus hosted hypervisor stacks">
-<text x="125" y="18" text-anchor="middle" class="tb">Native (bare metal)</text>
-<rect x="20" y="30" width="95" height="40" rx="6" class="bx"/><text x="67" y="55" text-anchor="middle">Guest 1</text>
-<rect x="135" y="30" width="95" height="40" rx="6" class="bx"/><text x="182" y="55" text-anchor="middle">Guest 2</text>
-<rect x="20" y="80" width="210" height="34" rx="6" class="bt"/><text x="125" y="102" text-anchor="middle">Hypervisor</text>
-<rect x="20" y="124" width="210" height="30" rx="6" class="bx"/><text x="125" y="144" text-anchor="middle">Hardware</text>
-<g transform="translate(-44,0)"><text x="395" y="18" text-anchor="middle" class="tb">Hosted</text>
-<rect x="290" y="30" width="95" height="34" rx="6" class="bx"/><text x="337" y="52" text-anchor="middle">Guest 1</text>
-<rect x="405" y="30" width="95" height="34" rx="6" class="bx"/><text x="452" y="52" text-anchor="middle">Guest 2</text>
-<rect x="290" y="70" width="210" height="26" rx="6" class="bt"/><text x="395" y="88" text-anchor="middle">Hypervisor</text>
-<rect x="290" y="100" width="210" height="22" rx="6" class="bp2"/><text x="395" y="116" text-anchor="middle" class="ts">Host OS</text>
-<rect x="290" y="128" width="210" height="26" rx="6" class="bx"/><text x="395" y="146" text-anchor="middle">Hardware</text>
-</g></svg></div>
+<figure class="fig vf" id="f-hyp">
+<div class="ctl" role="group" aria-label="Hypervisor type"><button class="btn" data-pick="native" aria-pressed="true">Native (bare metal)</button><button class="btn" data-pick="hosted" aria-pressed="false">Hosted</button></div>
+<div class="fs" style="margin-top:12px"><svg class="d" viewBox="0 0 330 246" style="min-width:0" role="img" aria-label="Native and hosted hypervisor stacks">
+<g data-only="native">
+<rect x="10" y="10" width="150" height="84" rx="8" class="bx"/><text x="85" y="28" text-anchor="middle" class="tb">Guest 1</text>
+<rect x="20" y="36" width="130" height="22" rx="5" class="bx"/><text x="85" y="51" text-anchor="middle" class="ts">apps</text>
+<rect x="20" y="62" width="130" height="22" rx="5" class="bp2"/><text x="85" y="77" text-anchor="middle" class="ts">guest OS</text>
+<rect x="170" y="10" width="150" height="84" rx="8" class="bx"/><text x="245" y="28" text-anchor="middle" class="tb">Guest 2</text>
+<rect x="180" y="36" width="130" height="22" rx="5" class="bx"/><text x="245" y="51" text-anchor="middle" class="ts">apps</text>
+<rect x="180" y="62" width="130" height="22" rx="5" class="bp2"/><text x="245" y="77" text-anchor="middle" class="ts">guest OS</text>
+<path d="M245 84 L245 108" class="lt ar"/>
+<rect x="10" y="110" width="310" height="34" rx="6" class="bt"/><text x="165" y="132" text-anchor="middle" class="tb">Hypervisor</text>
+<path d="M165 144 L165 182" class="lt ar"/><text x="175" y="167" class="ts">nothing in between</text>
+<rect x="10" y="184" width="310" height="30" rx="6" class="bx"/><text x="165" y="204" text-anchor="middle">Hardware</text>
+<text x="165" y="240" text-anchor="middle" class="ts">e.g. VMware ESX, Xen</text>
+</g>
+<g data-only="hosted">
+<rect x="10" y="10" width="100" height="84" rx="8" class="bx"/><text x="60" y="28" text-anchor="middle" class="tb">Guest 1</text>
+<rect x="18" y="36" width="84" height="22" rx="5" class="bx"/><text x="60" y="51" text-anchor="middle" class="ts">apps</text>
+<rect x="18" y="62" width="84" height="22" rx="5" class="bp2"/><text x="60" y="77" text-anchor="middle" class="ts">guest OS</text>
+<rect x="118" y="10" width="100" height="84" rx="8" class="bx"/><text x="168" y="28" text-anchor="middle" class="tb">Guest 2</text>
+<rect x="126" y="36" width="84" height="22" rx="5" class="bx"/><text x="168" y="51" text-anchor="middle" class="ts">apps</text>
+<rect x="126" y="62" width="84" height="22" rx="5" class="bp2"/><text x="168" y="77" text-anchor="middle" class="ts">guest OS</text>
+<rect x="226" y="10" width="94" height="134" rx="8" class="bx"/><text x="273" y="74" text-anchor="middle" class="ts">host</text><text x="273" y="89" text-anchor="middle" class="ts">apps</text>
+<path d="M168 84 L168 108" class="lt ar"/>
+<rect x="10" y="110" width="208" height="34" rx="6" class="bt"/><text x="114" y="132" text-anchor="middle" class="tb">Hypervisor</text>
+<path d="M114 144 L114 152" class="lt"/>
+<rect x="10" y="152" width="310" height="24" rx="6" class="bp3"/><text x="165" y="169" text-anchor="middle" class="ts">Host OS</text>
+<rect x="10" y="184" width="310" height="30" rx="6" class="bx"/><text x="165" y="204" text-anchor="middle">Hardware</text>
+<text x="165" y="240" text-anchor="middle" class="ts">e.g. VMware Workstation, VirtualBox</text>
+</g>
+</svg></div>
 </figure>
 </div>
 <div>
@@ -560,87 +576,123 @@ svg.d .dotm{fill:var(--mut)}
 <section class="topic" id="mem-virt" data-part="2" data-mod="Virtualization" style="--c:var(--p2)">
 <h3>Memory virtualization <small>Shadow page tables, ballooning, page sharing</small></h3>
 <p class="gist">One more level of translation: VPN → PPN (guest) → MPN (hypervisor). The guest's notion of contiguous physical memory is an illusion, and the TLB caches VPN → MPN directly so the common case still runs at hardware speed.</p>
-<figure class="fig st" id="f-memv">
-<div class="fs"><svg class="d" viewBox="0 0 680 300" role="img" aria-label="Address translation under full and paravirtualization">
+<figure class="fig" id="f-memv">
+<div class="fs"><svg class="d" viewBox="0 0 680 306" role="img" aria-label="Address translation under full virtualization (guest page table plus the hypervisor's shadow page table) and under paravirtualization (the guest maps machine pages itself, checked by Xen)">
 <text x="20" y="20" class="tb">Full virtualization</text>
-<rect x="20" y="58" width="80" height="46" rx="6" class="bx" data-h="0"/><text x="60" y="78" text-anchor="middle" class="tb">VPN</text><text x="60" y="94" text-anchor="middle" class="ts">process</text>
-<rect x="140" y="58" width="130" height="46" rx="6" class="bx" data-h="1"/><text x="205" y="78" text-anchor="middle" class="tb">Guest PT</text><text x="205" y="94" text-anchor="middle" class="ts">VPN → PPN</text>
-<rect x="310" y="58" width="80" height="46" rx="6" class="bx" data-h="1"/><text x="350" y="78" text-anchor="middle" class="tb">PPN</text><text x="350" y="94" text-anchor="middle" class="ts">"physical"</text>
-<rect x="430" y="58" width="130" height="46" rx="6" class="bt" data-h="2"/><text x="495" y="78" text-anchor="middle" class="tb">Shadow PT</text><text x="495" y="94" text-anchor="middle" class="ts">PPN → MPN</text>
-<rect x="600" y="58" width="70" height="46" rx="6" class="bx" data-h="2"/><text x="635" y="78" text-anchor="middle" class="tb">MPN</text><text x="635" y="94" text-anchor="middle" class="ts">machine</text>
-<path d="M100 81 L138 81" class="ln ar" data-s="1"/><path d="M270 81 L308 81" class="ln ar" data-s="1"/><path d="M390 81 L428 81" class="ln ar" data-s="2"/><path d="M560 81 L598 81" class="ln ar" data-s="2"/>
-<path d="M60 58 L60 38 L635 38 L635 56" class="lt ar" data-s="3" data-h="3,4"/><text x="350" y="32" text-anchor="middle" class="tt" data-s="3">TLB / hardware PT: VPN → MPN</text>
-<text x="20" y="130" class="ts" data-s="1">Guest updates its PT or TLB (privileged) → trap → hypervisor updates the shadow PT and installs VPN → MPN.</text>
-<text x="20" y="148" class="tt" data-s="4">Next access to that page: TLB hit, no software at all.</text>
-<line x1="20" y1="168" x2="670" y2="168" class="rule" data-s="5"/>
-<text x="20" y="196" class="tb" data-s="5">Paravirtualization (Xen)</text>
-<rect x="20" y="214" width="80" height="46" rx="6" class="bx" data-s="5"/><text x="60" y="242" text-anchor="middle" class="tb" data-s="5">VPN</text>
-<rect x="140" y="214" width="250" height="46" rx="6" class="bp2" data-s="5"/><text x="265" y="234" text-anchor="middle" class="tb" data-s="5">Guest PT</text><text x="265" y="250" text-anchor="middle" class="ts" data-s="5">guest maps toward machine pages itself</text>
-<rect x="600" y="214" width="70" height="46" rx="6" class="bx" data-s="5"/><text x="635" y="242" text-anchor="middle" class="tb" data-s="5">MPN</text>
-<path d="M100 237 L138 237" class="ln ar" data-s="5"/><path d="M390 237 L598 237" class="ln ar" data-s="5"/>
-<rect x="500" y="262" width="150" height="32" rx="6" class="bt" data-s="6" data-h="6"/><text x="575" y="283" text-anchor="middle" data-s="6">Xen validates</text>
-<path d="M265 260 L265 278 L498 278" class="lt ar" data-s="6"/><text x="275" y="292" class="ts" data-s="6">hypercall: create / switch / update PT</text>
+<path d="M60 64 L60 44 L635 44 L635 62" class="lt ar"/><text x="350" y="38" text-anchor="middle" class="tt">TLB / hardware PT caches VPN → MPN: normal accesses run at hardware speed</text>
+<rect x="20" y="64" width="80" height="46" rx="6" class="bx"/><text x="60" y="84" text-anchor="middle" class="tb">VPN</text><text x="60" y="100" text-anchor="middle" class="ts">process</text>
+<rect x="140" y="64" width="130" height="46" rx="6" class="bp2"/><text x="205" y="84" text-anchor="middle" class="tb">Guest PT</text><text x="205" y="100" text-anchor="middle" class="ts">VPN → PPN</text>
+<rect x="310" y="64" width="80" height="46" rx="6" class="bx"/><text x="350" y="84" text-anchor="middle" class="tb">PPN</text><text x="350" y="100" text-anchor="middle" class="ts">"physical"</text>
+<rect x="430" y="64" width="130" height="46" rx="6" class="bt"/><text x="495" y="84" text-anchor="middle" class="tb">Shadow PT</text><text x="495" y="100" text-anchor="middle" class="ts">PPN → MPN</text>
+<rect x="600" y="64" width="70" height="46" rx="6" class="bx"/><text x="635" y="84" text-anchor="middle" class="tb">MPN</text><text x="635" y="100" text-anchor="middle" class="ts">machine</text>
+<path d="M100 87 L138 87" class="ln ar"/><path d="M270 87 L308 87" class="ln ar"/><path d="M390 87 L428 87" class="ln ar"/><path d="M560 87 L598 87" class="ln ar"/>
+<text x="205" y="128" text-anchor="middle" class="ts">guest OS, one per process</text><text x="350" y="128" text-anchor="middle" class="ts">looks contiguous</text><text x="495" y="128" text-anchor="middle" class="ts">hypervisor only</text>
+<text x="20" y="152" class="ts">The guest's PT and TLB updates are privileged: they trap, and the hypervisor updates the shadow PT.</text>
+<line x1="20" y1="168" x2="670" y2="168" class="rule"/>
+<text x="20" y="194" class="tb">Paravirtualization (Xen)</text>
+<rect x="20" y="206" width="80" height="46" rx="6" class="bx"/><text x="60" y="226" text-anchor="middle" class="tb">VPN</text><text x="60" y="242" text-anchor="middle" class="ts">process</text>
+<rect x="140" y="206" width="250" height="46" rx="6" class="bp2"/><text x="265" y="226" text-anchor="middle" class="tb">Guest PT</text><text x="265" y="242" text-anchor="middle" class="ts">VPN → MPN, kept by the guest itself</text>
+<rect x="600" y="206" width="70" height="46" rx="6" class="bx"/><text x="635" y="226" text-anchor="middle" class="tb">MPN</text><text x="635" y="242" text-anchor="middle" class="ts">machine</text>
+<path d="M100 229 L138 229" class="ln ar"/><path d="M390 229 L598 229" class="ln ar"/><text x="494" y="222" text-anchor="middle" class="ts">no shadow PT</text>
+<path d="M170 252 L170 280 L468 280" class="lt ar"/><text x="180" y="274" class="ts">hypercalls: create / switch / update PT</text>
+<rect x="470" y="260" width="170" height="40" rx="6" class="bt"/><text x="555" y="277" text-anchor="middle" class="tb">Xen validates</text><text x="555" y="292" text-anchor="middle" class="ts">only pages the guest owns</text>
+</svg></div>
+</figure>
+<ul>
+<li>In any OS, the OS keeps one page table per process. Under <b>full virtualization</b> the guest believes its PPNs are real, contiguous physical memory; only the hypervisor knows machine pages, and it knows nothing about the processes inside a guest.</li>
+<li>Not every access goes VPN → PPN → MPN in software: the hypervisor installs the combined VPN → MPN translation in the TLB / hardware page table.</li>
+<li>Under <b>paravirtualization</b> the guest knows its memory isn't contiguous and usually maintains the mapping to machine pages itself (it can be done in the hypervisor too). Xen's hypercalls create a PT (new process), switch PT (context switch) and update a PT (page fault).</li>
+</ul>
+
+<h4>Dynamically increasing memory: ballooning</h4>
+<ul>
+<li><b>Why</b>: load is bursty, so a guest can suddenly need more machine memory than it has. The hypervisor gets it on demand by coaxing another guest to give some up.</li>
+<li><b>How</b>: the hypervisor installs a balloon driver in every guest; only the hypervisor knows what it is. Works for full and para virtualization.</li>
+<li><b>Inflate</b> a guest's balloon → artificial memory pressure inside it → its own OS pages out its least important pages → the hypervisor takes back the machine memory behind the balloon.</li>
+<li><b>Deflate</b> the needy guest's balloon → its pages come back, backed by that machine memory.</li>
+</ul>
+<figure class="fig st" id="f-balloon">
+<div class="fs"><svg class="d" viewBox="0 0 680 370" role="img" aria-label="Ballooning: inflating Guest A's balloon puts A under memory pressure, A pages out low-priority pages, and the freed memory goes to Guest B">
+<rect x="10" y="10" width="320" height="206" rx="12" class="bx"/>
+<rect x="10" y="10" width="320" height="206" rx="12" style="fill:none;stroke:var(--warm);stroke-width:2.5" data-s="2" data-e="4"/>
+<text x="26" y="34" class="tb">Guest A</text><text x="26" y="52" class="ts">has idle, low-priority pages</text>
+<rect x="188" y="20" width="128" height="22" rx="11" class="bx" data-e="2"/><text x="252" y="35" text-anchor="middle" class="ts" data-e="1">1 free page</text><text x="252" y="35" text-anchor="middle" class="ts" data-s="1" data-e="2">no free pages</text>
+<rect x="188" y="20" width="128" height="22" rx="11" class="bw" data-s="2" data-e="4"/><text x="252" y="35" text-anchor="middle" class="tw" data-s="2" data-e="4">memory pressure</text>
+<rect x="188" y="20" width="128" height="22" rx="11" class="bx" data-s="4"/><text x="252" y="35" text-anchor="middle" class="ts" data-s="4">4 pages pinned</text>
+<rect x="26" y="64" width="30" height="28" rx="4" class="bt"/><rect x="62" y="64" width="30" height="28" rx="4" class="bt"/><rect x="98" y="64" width="30" height="28" rx="4" class="bt"/><rect x="134" y="64" width="30" height="28" rx="4" class="bt"/>
+<g data-e="3"><rect x="170" y="64" width="30" height="28" rx="4" class="bx"/><rect x="206" y="64" width="30" height="28" rx="4" class="bx"/><rect x="242" y="64" width="30" height="28" rx="4" class="bx"/></g>
+<g data-s="3"><rect x="170" y="64" width="30" height="28" rx="4" class="bw"/><rect x="206" y="64" width="30" height="28" rx="4" class="bw"/><rect x="242" y="64" width="30" height="28" rx="4" class="bw"/></g>
+<rect x="278" y="64" width="30" height="28" rx="4" class="bx" style="fill:none;stroke-dasharray:4 3" data-e="1"/>
+<rect x="278" y="64" width="30" height="28" rx="4" class="bw" data-s="1"/>
+<text x="221" y="108" text-anchor="middle" class="ts" data-e="3">low priority</text><text x="293" y="108" text-anchor="middle" class="ts" data-e="1">free</text>
+<rect x="26" y="140" width="104" height="58" rx="8" class="bx"/><text x="78" y="160" text-anchor="middle" class="ts">swap disk</text>
+<g data-s="3"><rect x="40" y="172" width="20" height="14" rx="3" class="bx" style="fill:var(--bg2)"/><rect x="68" y="172" width="20" height="14" rx="3" class="bx" style="fill:var(--bg2)"/><rect x="96" y="172" width="20" height="14" rx="3" class="bx" style="fill:var(--bg2)"/></g>
+<path d="M221 96 C214 120 176 134 136 144" class="lw ar" data-s="3" data-e="4"/><text x="228" y="124" class="tw" data-s="3" data-e="4">page out</text>
+<ellipse cx="250" cy="172" rx="18" ry="9" class="bw" data-e="1"/>
+<ellipse cx="250" cy="172" rx="32" ry="15" class="bw" data-s="1" data-e="3"/><text x="250" y="176" text-anchor="middle" class="ts" data-s="1" data-e="3">balloon</text>
+<text x="250" y="146" text-anchor="middle" class="tw" data-s="2" data-e="3">wants 3 more pages</text>
+<ellipse cx="250" cy="172" rx="60" ry="26" class="bw" data-s="3"/><text x="250" y="168" text-anchor="middle" class="tb" data-s="3">balloon</text><text x="250" y="184" text-anchor="middle" class="ts" data-s="3">4 pinned pages</text>
+<rect x="350" y="10" width="320" height="206" rx="12" class="bx"/>
+<rect x="350" y="10" width="320" height="206" rx="12" style="fill:none;stroke:var(--warm);stroke-width:2.5" data-e="5"/>
+<text x="366" y="34" class="tb">Guest B</text><text x="366" y="52" class="ts">bursty load</text>
+<rect x="528" y="20" width="128" height="22" rx="11" class="bw" data-e="5"/><text x="592" y="35" text-anchor="middle" class="tw" data-e="5">memory pressure</text>
+<rect x="528" y="20" width="128" height="22" rx="11" class="bt" data-s="5"/><text x="592" y="35" text-anchor="middle" class="tt" data-s="5">pressure relieved</text>
+<rect x="366" y="64" width="30" height="28" rx="4" class="bt"/><rect x="402" y="64" width="30" height="28" rx="4" class="bt"/><rect x="438" y="64" width="30" height="28" rx="4" class="bt"/><rect x="474" y="64" width="30" height="28" rx="4" class="bt"/>
+<g data-e="5"><rect x="510" y="64" width="30" height="28" rx="4" class="bw"/><rect x="546" y="64" width="30" height="28" rx="4" class="bw"/><rect x="582" y="64" width="30" height="28" rx="4" class="bw"/><rect x="618" y="64" width="30" height="28" rx="4" class="bw"/></g>
+<g data-s="5"><rect x="510" y="64" width="30" height="28" rx="4" class="bt"/><rect x="546" y="64" width="30" height="28" rx="4" class="bt"/><rect x="582" y="64" width="30" height="28" rx="4" class="bt"/><rect x="618" y="64" width="30" height="28" rx="4" class="bt"/></g>
+<text x="579" y="108" text-anchor="middle" class="ts" data-e="5">in its balloon:</text><text x="579" y="123" text-anchor="middle" class="ts" data-e="5">B can't use them</text><text x="579" y="108" text-anchor="middle" class="tt" data-s="5">back to B</text>
+<ellipse cx="600" cy="172" rx="52" ry="24" class="bw" data-e="5"/><text x="600" y="176" text-anchor="middle" class="tb" data-e="5">balloon</text>
+<ellipse cx="600" cy="172" rx="18" ry="9" class="bw" data-s="5"/>
+<rect x="10" y="250" width="660" height="84" rx="12" class="bt"/><text x="340" y="270" text-anchor="middle" class="tb" data-e="4">Hypervisor: machine memory, all in use</text><text x="340" y="270" text-anchor="middle" class="tb" data-s="4" data-e="5">Hypervisor: machine memory, 4 pages free</text><text x="340" y="270" text-anchor="middle" class="tb" data-s="5">Hypervisor: machine memory, all in use</text>
+<rect x="124" y="280" width="30" height="26" rx="4" class="bx"/><text x="139" y="298" text-anchor="middle" class="tb">A</text><rect x="160" y="280" width="30" height="26" rx="4" class="bx"/><text x="175" y="298" text-anchor="middle" class="tb">A</text><rect x="196" y="280" width="30" height="26" rx="4" class="bx"/><text x="211" y="298" text-anchor="middle" class="tb">A</text><rect x="232" y="280" width="30" height="26" rx="4" class="bx"/><text x="247" y="298" text-anchor="middle" class="tb">A</text><g data-e="4"><rect x="268" y="280" width="30" height="26" rx="4" class="bx"/><text x="283" y="298" text-anchor="middle" class="tb">A</text></g><rect x="268" y="280" width="30" height="26" rx="4" style="fill:none;stroke:var(--warm);stroke-width:1.6;stroke-dasharray:4 3" data-s="4" data-e="5"/><g data-s="5"><rect x="268" y="280" width="30" height="26" rx="4" class="bx" data-h="5"/><text x="283" y="298" text-anchor="middle" class="tb">B</text></g><g data-e="4"><rect x="304" y="280" width="30" height="26" rx="4" class="bx"/><text x="319" y="298" text-anchor="middle" class="tb">A</text></g><rect x="304" y="280" width="30" height="26" rx="4" style="fill:none;stroke:var(--warm);stroke-width:1.6;stroke-dasharray:4 3" data-s="4" data-e="5"/><g data-s="5"><rect x="304" y="280" width="30" height="26" rx="4" class="bx" data-h="5"/><text x="319" y="298" text-anchor="middle" class="tb">B</text></g><g data-e="4"><rect x="340" y="280" width="30" height="26" rx="4" class="bx"/><text x="355" y="298" text-anchor="middle" class="tb">A</text></g><rect x="340" y="280" width="30" height="26" rx="4" style="fill:none;stroke:var(--warm);stroke-width:1.6;stroke-dasharray:4 3" data-s="4" data-e="5"/><g data-s="5"><rect x="340" y="280" width="30" height="26" rx="4" class="bx" data-h="5"/><text x="355" y="298" text-anchor="middle" class="tb">B</text></g><g data-e="4"><rect x="376" y="280" width="30" height="26" rx="4" class="bx"/><text x="391" y="298" text-anchor="middle" class="tb">A</text></g><rect x="376" y="280" width="30" height="26" rx="4" style="fill:none;stroke:var(--warm);stroke-width:1.6;stroke-dasharray:4 3" data-s="4" data-e="5"/><g data-s="5"><rect x="376" y="280" width="30" height="26" rx="4" class="bx" data-h="5"/><text x="391" y="298" text-anchor="middle" class="tb">B</text></g><rect x="412" y="280" width="30" height="26" rx="4" class="bx"/><text x="427" y="298" text-anchor="middle" class="tb">B</text><rect x="448" y="280" width="30" height="26" rx="4" class="bx"/><text x="463" y="298" text-anchor="middle" class="tb">B</text><rect x="484" y="280" width="30" height="26" rx="4" class="bx"/><text x="499" y="298" text-anchor="middle" class="tb">B</text><rect x="520" y="280" width="30" height="26" rx="4" class="bx"/><text x="535" y="298" text-anchor="middle" class="tb">B</text>
+<text x="265" y="324" text-anchor="middle" class="ts" data-e="4">back A's pages</text><text x="193" y="324" text-anchor="middle" class="ts" data-s="4">back A's pages</text><text x="337" y="324" text-anchor="middle" class="tw" data-s="4" data-e="5">freed from A's balloon</text><text x="481" y="324" text-anchor="middle" class="ts" data-e="5">back B's pages</text><text x="409" y="324" text-anchor="middle" class="tt" data-s="5">now back B's pages</text>
+<path d="M236 248 L236 200" class="lt ar" data-s="1" data-h="1"/><text x="228" y="236" text-anchor="end" class="ts" data-s="1">inflate</text>
+<path d="M268 200 L268 246" class="lt ar" data-s="4" data-h="4"/><text x="280" y="236" class="ts" data-s="4">4 machine pages</text>
+<path d="M584 248 L584 186" class="lt ar" data-s="5" data-h="5"/><text x="576" y="236" text-anchor="end" class="ts" data-s="5">deflate</text>
+<rect x="20" y="348" width="12" height="12" rx="2" class="bt"/><text x="38" y="358" class="ts">in use</text>
+<rect x="96" y="348" width="12" height="12" rx="2" class="bx"/><text x="114" y="358" class="ts">low priority</text>
+<rect x="196" y="348" width="12" height="12" rx="2" class="bw"/><text x="214" y="358" class="ts">in a balloon (the guest can't use it)</text>
+<rect x="430" y="348" width="12" height="12" rx="2" class="bx" style="fill:none;stroke-dasharray:3 2"/><text x="448" y="358" class="ts">free</text>
 </svg></div>
 <div class="cap"></div>
 <ol class="caps">
-<li>A process generates a virtual page number. In any OS, the OS keeps one page table per process.</li>
-<li>The guest OS maps VPN → PPN as usual. It believes PPNs are real, contiguous physical memory.</li>
-<li>Full virtualization: the hypervisor's shadow page table maps PPN → MPN. Only the hypervisor knows machine pages; it knows nothing about processes inside a guest.</li>
-<li>To be efficient, the hypervisor installs the combined VPN → MPN translation into the TLB / hardware page table.</li>
-<li>Not every address goes through VPN → PPN → MPN in software: the TLB holds VPN → MPN, so normal accesses run at hardware speed.</li>
-<li>Paravirtualization shifts the burden to the guest: it knows its memory is not contiguous and usually maintains the mapping to machine pages itself (it can be done in the hypervisor too).</li>
-<li>Xen provides hypercalls to create a PT (new process), switch PT (context switch) and update a PT (page fault). Xen checks the guest only maps machine pages it owns.</li>
+<li>B's load bursts. 4 of its pages are still in its balloon from when it was idle, with no machine memory behind them, and the hypervisor has none free.</li>
+<li>The hypervisor <b>inflates</b> A's balloon by 4 pages. The driver asks A's OS for memory and gets A's one free page.</li>
+<li>A's memory is full and the balloon wants 3 more: <b>memory pressure</b>.</li>
+<li>A's OS <b>pages out</b> its low-priority pages to disk and gives the freed pages to the balloon. A picks which pages, since only A knows its processes.</li>
+<li>The balloon pins its 4 pages, and the hypervisor takes back the machine pages behind them.</li>
+<li>The hypervisor <b>deflates</b> B's balloon and backs B's 4 pages with those machine pages: RAM that held A's idle pages now holds B's data, and neither guest knows.</li>
 </ol>
-<div class="ctl"><button class="btn" data-a="prev">Back</button><button class="btn pr" data-a="next">Next</button><button class="btn" data-a="play">Play</button><span class="ct"></span></div>
-</figure>
-
-<h4>Dynamically increasing memory: ballooning</h4>
-<p>Load is bursty, so the hypervisor must hand machine memory to a guest on demand, often by coaxing another guest to give some up. It installs a balloon driver in every guest; only the hypervisor knows what it is. Works for full and para virtualization.</p>
-<figure class="fig st" id="f-balloon">
-<div class="fs"><svg class="d" viewBox="0 0 680 290" role="img" aria-label="Ballooning: inflate one guest's balloon, deflate another's">
-<rect x="10" y="10" width="320" height="180" rx="12" class="bx"/><text x="26" y="34" class="tb">Guest A</text><text x="26" y="52" class="ts">has idle memory</text>
-<rect x="350" y="10" width="320" height="180" rx="12" class="bx"/><text x="366" y="34" class="tb">Guest B</text><text x="366" y="52" class="ts">bursty: under memory pressure</text>
-<g><rect x="26" y="66" width="30" height="26" rx="4" class="bt"/><rect x="62" y="66" width="30" height="26" rx="4" class="bt"/><rect x="98" y="66" width="30" height="26" rx="4" class="bt"/><rect x="134" y="66" width="30" height="26" rx="4" class="bt"/></g>
-<g data-e="2"><rect x="170" y="66" width="30" height="26" rx="4" class="bp2"/><rect x="206" y="66" width="30" height="26" rx="4" class="bp2"/><rect x="242" y="66" width="30" height="26" rx="4" class="bp2"/><rect x="278" y="66" width="30" height="26" rx="4" class="bp2"/></g>
-<text x="240" y="108" text-anchor="middle" class="ts" data-e="2">cold pages</text>
-<ellipse cx="240" cy="150" rx="26" ry="14" class="bw" data-e="1"/>
-<ellipse cx="240" cy="148" rx="64" ry="28" class="bw" data-s="1" data-h="1,2"/><text x="240" y="152" text-anchor="middle" class="tb" data-s="1">balloon (pinned)</text>
-<rect x="30" y="130" width="96" height="40" rx="6" class="bx" data-s="2"/><text x="78" y="155" text-anchor="middle" class="ts" data-s="2">swap disk</text>
-<path d="M200 92 C173.3 110.7 159.5 120.3 138.2 133.6 L128 140" class="lw ar" data-s="2" data-h="2"/><text x="30" y="120" class="ts" data-s="2">guest pages out</text>
-<g><rect x="366" y="66" width="30" height="26" rx="4" class="bt"/><rect x="402" y="66" width="30" height="26" rx="4" class="bt"/><rect x="438" y="66" width="30" height="26" rx="4" class="bt"/><rect x="474" y="66" width="30" height="26" rx="4" class="bt"/><rect x="510" y="66" width="30" height="26" rx="4" class="bt"/><rect x="546" y="66" width="30" height="26" rx="4" class="bt"/></g>
-<g data-s="4"><rect x="582" y="66" width="30" height="26" rx="4" class="bt" data-h="4"/><rect x="618" y="66" width="30" height="26" rx="4" class="bt" data-h="4"/></g>
-<ellipse cx="610" cy="150" rx="44" ry="20" class="bw" data-e="4"/><text x="610" y="154" text-anchor="middle" class="ts" data-e="4">balloon</text>
-<ellipse cx="610" cy="155" rx="18" ry="9" class="bw" data-s="4"/>
-<rect x="10" y="228" width="660" height="52" rx="12" class="bt"/><text x="340" y="251" text-anchor="middle" class="tb">Hypervisor</text><text x="340" y="269" text-anchor="middle" class="ts">knows machine memory, not what's inside each guest</text>
-<path d="M240 226 L240 180" class="lt ar" data-s="1" data-h="1"/><text x="230" y="212" text-anchor="end" class="ts" data-s="1">inflate</text>
-<path d="M270 178 L270 226" class="lt ar" data-s="3" data-h="3"/><text x="280" y="212" class="ts" data-s="3">freed machine pages</text>
-<path d="M600 226 L600 176" class="lt ar" data-s="4" data-h="4"/><text x="590" y="212" text-anchor="end" class="ts" data-s="4">deflate</text>
-</svg></div>
-<div class="cap"></div>
-<ol class="caps"><li>Guest B needs more memory and the hypervisor has none free. Guest A has idle pages.</li><li>The hypervisor tells A's balloon driver to <b>inflate</b>: it asks A's OS for pinned pages, raising memory pressure inside A.</li><li>A's own memory manager pages out what it considers least valuable. The hypervisor couldn't make that call; A knows its processes.</li><li>The balloon hands those pages to the hypervisor. Inflating takes memory <i>from</i> a guest.</li><li>The hypervisor <b>deflates</b> B's balloon, which releases pages to B's OS. Deflating gives memory <i>to</i> a guest.</li></ol>
 <div class="ctl"><button class="btn" data-a="prev">Back</button><button class="btn pr" data-a="next">Next</button><button class="btn" data-a="play">Play</button><span class="ct"></span></div>
 </figure>
 
 <h4>Sharing memory across VMs: oblivious page sharing</h4>
 <figure class="fig st" id="f-share">
-<div class="fs"><svg class="d" viewBox="0 0 680 250" role="img" aria-label="Content-based page sharing between two VMs">
-<text x="80" y="22" text-anchor="middle" class="tb">VM 1 PPN</text><text x="80" y="140" text-anchor="middle" class="tb">VM 2 PPN</text><text x="560" y="22" text-anchor="middle" class="tb">Machine pages</text>
-<rect x="30" y="34" width="100" height="40" rx="6" class="bx"/><text x="80" y="59" text-anchor="middle" class="mono">ppn 7</text>
-<rect x="30" y="152" width="100" height="40" rx="6" class="bx"/><text x="80" y="177" text-anchor="middle" class="mono">ppn 3</text>
-<rect x="500" y="34" width="120" height="40" rx="6" class="bx" data-h="2,3"/><text x="560" y="59" text-anchor="middle" class="mono">mpn A: libc</text>
-<rect x="500" y="100" width="120" height="40" rx="6" class="bx" data-e="4" data-h="2"/><text x="560" y="125" text-anchor="middle" class="mono" data-e="4">mpn B: libc</text>
-<rect x="500" y="100" width="120" height="40" rx="6" class="bx dash" style="stroke-dasharray:5 4" data-s="4"/><text x="560" y="125" text-anchor="middle" class="ts" data-s="4">freed</text>
-<rect x="500" y="170" width="120" height="40" rx="6" class="bw" data-s="5"/><text x="560" y="195" text-anchor="middle" class="mono" data-s="5">mpn C: copy</text>
-<path d="M130 54 L498 54" class="ln ar"/>
-<path d="M130 172 L498 122" class="ln ar" data-e="3"/>
-<path d="M130 172 L498 60" class="lt ar" data-s="3" data-e="5" data-h="3"/>
-<path d="M130 176 L498 190" class="lw ar" data-s="5"/>
-<rect x="250" y="84" width="150" height="56" rx="8" class="bt" data-s="1" data-h="1"/><text x="325" y="106" text-anchor="middle" class="tb" data-s="1">hash table</text><text x="325" y="124" text-anchor="middle" class="mono" data-s="1">0x9f2 → mpn A</text>
-<text x="325" y="240" text-anchor="middle" class="tt" data-s="3">both entries marked copy-on-write</text>
-<text x="325" y="222" text-anchor="middle" class="tw" data-s="5">VM 2 writes → fault → private copy</text>
+<div class="fs"><svg class="d" viewBox="0 0 680 194" role="img" aria-label="Content-based page sharing between two VMs">
+<text x="85" y="18" text-anchor="middle" class="ts">guest pages (PPN)</text><text x="600" y="18" text-anchor="middle" class="ts">machine pages</text>
+<rect x="20" y="28" width="130" height="34" rx="6" class="bx"/><text x="85" y="50" text-anchor="middle"><tspan class="tb">VM 1</tspan> <tspan class="mono">ppn 7</tspan></text>
+<rect x="20" y="80" width="130" height="34" rx="6" class="bx" data-h="2"/><text x="85" y="102" text-anchor="middle"><tspan class="tb">VM 2</tspan> <tspan class="mono">ppn 3</tspan></text>
+<rect x="540" y="28" width="120" height="34" rx="6" class="bx" data-h="2,3"/><text x="600" y="50" text-anchor="middle" class="mono">mpn A: libc</text>
+<rect x="540" y="80" width="120" height="34" rx="6" class="bx" data-e="3" data-h="2"/><text x="600" y="102" text-anchor="middle" class="mono" data-e="3">mpn B: libc</text>
+<rect x="540" y="80" width="120" height="34" rx="6" class="bx" style="fill:none;stroke-dasharray:5 4" data-s="3" data-e="4"/><text x="600" y="102" text-anchor="middle" class="ts" data-s="3" data-e="4">freed</text>
+<rect x="540" y="80" width="120" height="34" rx="6" class="bw" data-s="4"/><text x="600" y="102" text-anchor="middle" class="mono" data-s="4">mpn C: copy</text>
+<path d="M150 45 L538 45" class="ln ar"/><text x="344" y="38" text-anchor="middle" class="tt" data-s="3">copy-on-write</text>
+<path d="M150 97 L538 97" class="ln ar" data-e="3"/>
+<path d="M150 99 C330 99 390 56 538 54" class="lt ar" data-s="3" data-e="4" data-h="3"/><text x="462" y="90" text-anchor="middle" class="tt" data-s="3" data-e="4">copy-on-write</text>
+<path d="M150 97 L538 97" class="lw ar" data-s="4"/><text x="344" y="90" text-anchor="middle" class="tw" data-s="4">write → fault → private copy</text>
+<rect x="200" y="126" width="280" height="62" rx="8" class="bt" data-s="1" data-h="1"/><text x="340" y="143" text-anchor="middle" class="tb" data-s="1">hypervisor's hash table</text>
+<text x="340" y="162" text-anchor="middle" class="mono" data-s="1">0x9f2 → mpn A (VM 1, ppn 7)</text>
+<text x="340" y="180" text-anchor="middle" class="tw" data-s="2" data-e="3">VM 2's ppn 3 hashes to 0x9f2 too</text>
+<text x="340" y="180" text-anchor="middle" class="tt" data-s="3" data-e="4">full contents match: share mpn A</text>
 </svg></div>
 <div class="cap"></div>
-<ol class="caps"><li>Guests running the same OS and apps hold identical, immutable pages like code. Could they point at one machine page?</li><li>The hypervisor scans pages and saves a content hash per page. Nothing changes in the guests, so it works for full and para virtualization.</li><li>A hash match is only a hint (the page may have changed since hashing), so compare the full contents.</li><li>On a full match, change VM 2's PPN → MPN mapping to the existing page and mark both entries copy-on-write.</li><li>Free the duplicate machine page.</li><li>If either guest writes the shared page, it faults and gets its own copy. Isolation holds: guests never see each other's data, only the hypervisor compares hashes.</li></ol>
+<ol class="caps">
+<li>Guests running the same OS and apps hold identical, immutable pages like code, each in its own machine page. Could they point at one machine page?</li>
+<li>The hypervisor scans pages and saves a content hash per page. Nothing changes in the guests, so it works for full and para virtualization.</li>
+<li>VM 2's page hashes to the same value. A hash match is only a hint (the page may have changed since hashing), so compare the full contents.</li>
+<li>On a full match, change VM 2's PPN → MPN mapping to the existing page, mark both entries copy-on-write, and free the duplicate machine page.</li>
+<li>If either guest writes the shared page, it faults and gets its own copy. Isolation holds: guests never see each other's data, only the hypervisor compares hashes.</li>
+</ol>
 <div class="ctl"><button class="btn" data-a="prev">Back</button><button class="btn pr" data-a="next">Next</button><button class="btn" data-a="play">Play</button><span class="ct"></span></div>
 </figure>
 <div class="two">
@@ -652,7 +704,7 @@ svg.d .dotm{fill:var(--mut)}
 <li><b>Dynamic idle-adjusted shares</b>: tax idle pages more than active ones, reclaim most idle memory, but keep the tax under 100% so a guest can absorb a sudden working-set increase.</li>
 </ul>
 </div>
-<div class="callout"><b>Office hours.</b> Does oblivious page sharing compromise isolation? No: the hypervisor only knows the hash, not what the page means, and a write gets a new machine page. The hashing cost is acceptable because it runs in the background (my TA framed it as hiding under the latency of bringing a missing page from disk).</div>
+<div class="callout"><b>Sharing and isolation.</b> Oblivious page sharing doesn't compromise isolation: the hypervisor only knows the hash, not what the page means, and a write gets a new machine page. The hashing cost is acceptable because it runs in the background, hidden under the latency of bringing a missing page from disk.</div>
 </div>
 <p class="link">Borrowing idle memory from neighbors comes back across a LAN in <a href="#gms">Global Memory Systems</a>.</p>
 </section>
@@ -745,30 +797,17 @@ svg.d .dotm{fill:var(--mut)}
 
 
 </div>
-<figure class="fig st" id="f-falseshare">
-<div class="fs"><svg class="d" viewBox="0 0 680 220" role="img" aria-label="False sharing: two CPUs write different variables on one cache line">
-<rect x="20" y="20" width="290" height="96" rx="10" class="bx" data-h="1,3"/><text x="36" y="44" class="tb">CPU 0's cache</text><text x="294" y="44" text-anchor="end" class="ts">writes only a</text>
-<rect x="370" y="20" width="290" height="96" rx="10" class="bx" data-h="2"/><text x="386" y="44" class="tb">CPU 1's cache</text><text x="644" y="44" text-anchor="end" class="ts">writes only b</text>
-<g data-e="4"><rect x="36" y="60" width="126" height="36" rx="6" class="bt"/><text x="99" y="83" text-anchor="middle" class="mono">a</text><rect x="168" y="60" width="126" height="36" rx="6" class="bx"/><text x="231" y="83" text-anchor="middle" class="mono">b</text>
-<rect x="386" y="60" width="126" height="36" rx="6" class="bx"/><text x="449" y="83" text-anchor="middle" class="mono">a</text><rect x="518" y="60" width="126" height="36" rx="6" class="bt"/><text x="581" y="83" text-anchor="middle" class="mono">b</text></g>
-<g data-s="1" data-e="2"><rect x="382" y="56" width="266" height="44" rx="8" class="bw" style="fill:none"/><text x="515" y="134" text-anchor="middle" class="tt">line invalidated</text></g>
-<g data-s="2" data-e="3"><rect x="32" y="56" width="266" height="44" rx="8" class="bw" style="fill:none"/><text x="165" y="134" text-anchor="middle" class="tt">line invalidated</text><path d="M440 116 L440 160" class="lt ar"/></g>
-<g data-s="3" data-e="4"><rect x="382" y="56" width="266" height="44" rx="8" class="bw" style="fill:none"/><text x="515" y="134" text-anchor="middle" class="tt">invalidated again</text><path d="M90 116 L90 160" class="lt ar"/></g>
-<g data-s="4"><rect x="36" y="60" width="126" height="36" rx="6" class="bt"/><text x="99" y="83" text-anchor="middle" class="mono">a</text><rect x="168" y="60" width="126" height="36" rx="6" class="bx dash" style="fill:none;stroke-dasharray:4 4"/><text x="231" y="83" text-anchor="middle" class="ts">padding</text>
-<rect x="386" y="60" width="126" height="36" rx="6" class="bt"/><text x="449" y="83" text-anchor="middle" class="mono">b</text><rect x="518" y="60" width="126" height="36" rx="6" class="bx dash" style="fill:none;stroke-dasharray:4 4"/><text x="581" y="83" text-anchor="middle" class="ts">padding</text></g>
-<line x1="20" y1="166" x2="660" y2="166" class="ln" style="stroke-width:3"/><text x="660" y="158" text-anchor="end" class="ts">bus</text>
-<text x="340" y="196" text-anchor="middle" class="ts" data-e="4">one cache line holds both a and b</text>
-<text x="340" y="196" text-anchor="middle" class="tt" data-s="4">a and b on separate lines: no coherence traffic</text>
+<figure class="fig vf" id="f-falseshare">
+<div class="ctl" role="group" aria-label="Data layout"><button class="btn" data-pick="same" aria-pressed="true">Same cache line</button><button class="btn" data-pick="pad" aria-pressed="false">Padded</button></div>
+<div class="fs" style="margin-top:12px"><svg class="d" viewBox="0 0 680 210" role="img" aria-label="False sharing: two CPUs write different variables on one cache line, and the padded fix">
+<g data-only="same"><rect x="20" y="20" width="290" height="96" rx="10" class="bx"/><text x="36" y="44" class="tb">CPU 0's cache</text><text x="294" y="44" text-anchor="end" class="ts">writes only a</text><rect x="370" y="20" width="290" height="96" rx="10" class="bx"/><text x="386" y="44" class="tb">CPU 1's cache</text><text x="644" y="44" text-anchor="end" class="ts">writes only b</text><rect x="36" y="60" width="126" height="36" rx="6" class="bt"/><text x="99" y="83" text-anchor="middle" class="mono">a</text><rect x="168" y="60" width="126" height="36" rx="6" class="bx"/><text x="231" y="83" text-anchor="middle" class="mono">b</text><rect x="386" y="60" width="126" height="36" rx="6" class="bx"/><text x="449" y="83" text-anchor="middle" class="mono">a</text><rect x="518" y="60" width="126" height="36" rx="6" class="bt"/><text x="581" y="83" text-anchor="middle" class="mono">b</text><rect x="32" y="56" width="266" height="44" rx="8" class="bw" style="fill:none"/><rect x="382" y="56" width="266" height="44" rx="8" class="bw" style="fill:none"/>
+<line x1="20" y1="168" x2="660" y2="168" class="ln" style="stroke-width:3"/><path d="M150 118 L150 168 L530 168 L530 120" class="lw" style="stroke-width:3;marker-start:url(#mw);marker-end:url(#mw)"/><text x="340" y="158" text-anchor="middle" class="tw">coherence traffic: invalidate ⇄ refetch on every write</text><text x="660" y="186" text-anchor="end" class="ts">bus</text>
+<text x="20" y="200" class="ts">one line holds both a and b, so it ping-pongs as if they were shared</text></g>
+<g data-only="pad"><rect x="20" y="20" width="290" height="96" rx="10" class="bx"/><text x="36" y="44" class="tb">CPU 0's cache</text><text x="294" y="44" text-anchor="end" class="ts">writes only a</text><rect x="370" y="20" width="290" height="96" rx="10" class="bx"/><text x="386" y="44" class="tb">CPU 1's cache</text><text x="644" y="44" text-anchor="end" class="ts">writes only b</text><rect x="36" y="60" width="126" height="36" rx="6" class="bt"/><text x="99" y="83" text-anchor="middle" class="mono">a</text><rect x="168" y="60" width="126" height="36" rx="6" class="bx" style="fill:none;stroke-dasharray:4 4"/><text x="231" y="83" text-anchor="middle" class="ts">padding</text><rect x="386" y="60" width="126" height="36" rx="6" class="bt"/><text x="449" y="83" text-anchor="middle" class="mono">b</text><rect x="518" y="60" width="126" height="36" rx="6" class="bx" style="fill:none;stroke-dasharray:4 4"/><text x="581" y="83" text-anchor="middle" class="ts">padding</text>
+<line x1="20" y1="168" x2="660" y2="168" class="ln" style="stroke-width:3"/><text x="660" y="186" text-anchor="end" class="ts">bus</text>
+<text x="20" y="200" class="tt">a and b on separate lines: no coherence traffic</text></g>
 </svg></div>
-<div class="cap"></div>
-<ol class="caps">
-<li>Two threads, no programmatic sharing: CPU 0 only uses <code>a</code>, CPU 1 only uses <code>b</code>. But both variables sit in the same cache block.</li>
-<li>CPU 0 writes <code>a</code>. Coherence works on whole lines, so CPU 1's copy of the line is invalidated, even though <code>b</code> didn't change.</li>
-<li>CPU 1 writes <code>b</code>: miss, refetch the line, and now CPU 0's copy is invalidated.</li>
-<li>CPU 0 writes <code>a</code> again: another miss. The line ping-pongs on every write, as if the data were shared. Larger cache blocks make this more likely.</li>
-<li>Fix: pad or align the data so each variable gets its own cache line, and the traffic disappears.</li>
-</ol>
-<div class="ctl"><button class="btn" data-a="prev">Back</button><button class="btn pr" data-a="next">Next</button><button class="btn" data-a="play">Play</button><span class="ct"></span></div>
+<figcaption>Two threads, no programmatic sharing: CPU 0 only uses <code>a</code>, CPU 1 only uses <code>b</code>. Coherence works on whole lines, so each write invalidates the other CPU's copy even though its variable didn't change. Larger cache blocks make this more likely. Fix: pad or align the data so each variable gets its own line.</figcaption>
 </figure>
 </section>
 
@@ -1210,25 +1249,22 @@ else: while sense != local_sense: spin</pre>
 <li>Core IP routers stay unchanged; active nodes sit at the edges.</li>
 </ul>
 </div>
-<figure class="fig st" id="f-ants">
-<div class="fs"><svg class="d" viewBox="0 0 460 300" style="min-width:400px" role="img" aria-label="What an active node does when a capsule arrives">
-<rect x="20" y="16" width="170" height="40" rx="8" class="bx" data-h="0"/><text x="105" y="41" text-anchor="middle" class="tb">Capsule arrives</text>
-<rect x="240" y="16" width="200" height="40" rx="8" class="bx" data-h="1"/><text x="340" y="41" text-anchor="middle">type in my soft-store?</text>
-<path d="M190 36 L238 36" class="ln ar" data-s="1"/>
-<rect x="240" y="88" width="200" height="40" rx="8" class="bt" data-s="2" data-h="2"/><text x="340" y="113" text-anchor="middle" data-s="2">run it, set prev = me, forward</text>
-<path d="M340 56 L340 86" class="ln ar" data-s="2"/><text x="348" y="76" class="ts" data-s="2">yes</text>
-<rect x="20" y="88" width="190" height="40" rx="8" class="bx" data-s="3" data-h="3"/><text x="115" y="113" text-anchor="middle" data-s="3">ask prev node for the code</text>
-<path d="M240 46 C200 60 159.7 56.9 129.7 78.9 L120 86" class="ln ar" data-s="3"/><text x="200" y="78" class="ts" data-s="3">no</text>
-<rect x="20" y="160" width="190" height="40" rx="8" class="bt" data-s="4" data-h="4"/><text x="115" y="185" text-anchor="middle" data-s="4">store in soft-store, run</text>
-<path d="M115 128 L115 158" class="ln ar" data-s="4"/><text x="123" y="148" class="ts" data-s="4">prev has it</text>
-<rect x="240" y="160" width="200" height="40" rx="8" class="bw" data-s="5" data-h="5"/><text x="340" y="185" text-anchor="middle" data-s="5">drop the capsule</text>
-<path d="M210 112 C260 120 314 119.6 330 147.6 L336 158" class="lw ar" data-s="5"/><text x="226" y="150" class="ts" data-s="5">prev doesn't</text>
-<text x="230" y="236" text-anchor="middle" class="ts" data-s="5">higher-level end-to-end acks make the source resend</text>
-<text x="230" y="262" text-anchor="middle" class="tt" data-s="4">soft-store exploits locality: the next capsule of this type hits</text>
+<figure class="fig" id="f-ants">
+<div class="fs"><svg class="d" viewBox="0 0 420 240" style="min-width:0" role="img" aria-label="What an active node does when a capsule arrives">
+<rect x="10" y="10" width="180" height="36" rx="8" class="bx"/><text x="100" y="33" text-anchor="middle" class="tb">Capsule arrives</text>
+<path d="M190 28 L228 28" class="ln ar"/>
+<rect x="230" y="10" width="180" height="36" rx="8" class="bx"/><text x="320" y="33" text-anchor="middle">type in my soft-store?</text>
+<path d="M320 46 L320 80" class="ln ar"/><text x="328" y="67" class="ts">yes</text>
+<rect x="230" y="82" width="180" height="36" rx="8" class="bt"/><text x="320" y="105" text-anchor="middle">run, set prev = me, forward</text>
+<path d="M262 46 L142 80" class="ln ar"/><text x="186" y="58" text-anchor="end" class="ts">no</text>
+<rect x="10" y="82" width="180" height="36" rx="8" class="bx"/><text x="100" y="105" text-anchor="middle">ask prev for the code</text>
+<path d="M60 118 L60 162" class="ln ar"/><text x="68" y="145" class="ts">prev has it</text>
+<rect x="10" y="164" width="180" height="36" rx="8" class="bt"/><text x="100" y="187" text-anchor="middle">store in soft-store, run</text>
+<path d="M150 118 L280 162" class="lw ar"/><text x="236" y="138" class="ts">prev doesn't</text>
+<rect x="230" y="164" width="180" height="36" rx="8" class="bw"/><text x="320" y="187" text-anchor="middle">drop: source resends</text>
+<text x="210" y="230" text-anchor="middle" class="tt">soft-store exploits locality: the next capsule of this type hits</text>
 </svg></div>
-<div class="cap"></div>
-<ol class="caps"><li>A capsule arrives at an active node.</li><li>Its type field is the fingerprint of its code. If this node has seen the type before, the code is probably in the soft-store.</li><li>Found: run the code, record myself as prev, forward.</li><li>Not found: demand-load the code from the prev node.</li><li>Store it in the soft-store and run it.</li><li>If prev doesn't have it either, drop the capsule; higher-level acks make the source resend.</li></ol>
-<div class="ctl"><button class="btn" data-a="prev">Back</button><button class="btn pr" data-a="next">Next</button><button class="btn" data-a="play">Play</button><span class="ct"></span></div>
+<figcaption>Type is the fingerprint of the capsule's code, so a type seen before is probably already in the soft-store. A dropped capsule is resent by higher-level end-to-end acks.</figcaption>
 </figure>
 </div>
 <div class="tbl"><table class="stack"><thead><tr><th>Concern</th><th>ANTS answer</th></tr></thead><tbody>
@@ -1275,27 +1311,31 @@ else: while sense != local_sense: spin</pre>
 <li><b>Secure objects</b>: a <b>front object</b> between the door and the underlying object implements policy, giving different clients different privileges.</li>
 </ul>
 </div>
-<figure class="fig st" id="f-spring">
+<figure class="fig" id="f-spring">
 <div class="fs"><svg class="d" viewBox="0 0 470 330" style="min-width:0" role="img" aria-label="Cross-machine object invocation through doors and network proxies">
-<rect x="10" y="10" width="210" height="310" rx="12" class="bx dash" style="fill:none;stroke-dasharray:6 5"/><text x="22" y="30" class="ts">Node A</text>
-<rect x="250" y="10" width="210" height="310" rx="12" class="bx dash" style="fill:none;stroke-dasharray:6 5"/><text x="262" y="30" class="ts">Node B</text>
-<rect x="24" y="44" width="180" height="46" rx="8" class="bx" data-h="0"/><text x="114" y="64" text-anchor="middle" class="tb">Client domain</text><text x="114" y="81" text-anchor="middle" class="ts">invoice.submit()</text>
-<rect x="24" y="150" width="180" height="46" rx="8" class="bt" data-h="1,2"/><text x="114" y="170" text-anchor="middle" class="tb">Network proxy A</text><text x="114" y="187" text-anchor="middle" class="ts">has a door entry</text>
-<rect x="24" y="262" width="180" height="40" rx="8" class="bx" data-h="1"/><text x="114" y="287" text-anchor="middle">Nucleus A (doors)</text>
-<rect x="264" y="150" width="180" height="46" rx="8" class="bt" data-h="2,3"/><text x="354" y="170" text-anchor="middle" class="tb">Network proxy B</text><text x="354" y="187" text-anchor="middle" class="ts">makes a door call</text>
-<rect x="264" y="262" width="180" height="40" rx="8" class="bx" data-h="3"/><text x="354" y="287" text-anchor="middle">Nucleus B</text>
-<rect x="264" y="96" width="180" height="38" rx="8" class="bp2" data-h="4"/><text x="354" y="120" text-anchor="middle">Front object (policy)</text>
-<rect x="264" y="44" width="180" height="40" rx="8" class="bx" data-h="4"/><text x="354" y="69" text-anchor="middle" class="tb">Invoice object</text>
-<path d="M24 67 L16 67 L16 282 L22 282" class="lt ar" data-s="1"/>
-<path d="M150 262 L150 198" class="lt ar" data-s="1"/>
-<path d="M204 173 L262 173" class="lt ar" data-s="2"/><text x="233" y="166" text-anchor="middle" class="ts" data-s="2">LAN</text>
-<path d="M330 196 L330 260" class="lt ar" data-s="3"/>
-<path d="M444 282 L452 282 L452 115 L446 115" class="lt ar" data-s="3"/>
-<path d="M354 96 L354 86" class="lt ar" data-s="4"/>
+<rect x="10" y="10" width="220" height="310" rx="12" class="bx dash" style="fill:none;stroke-dasharray:6 5"/><text x="22" y="30" class="ts">Node A</text>
+<rect x="240" y="10" width="220" height="310" rx="12" class="bx dash" style="fill:none;stroke-dasharray:6 5"/><text x="252" y="30" class="ts">Node B</text>
+<rect x="50" y="40" width="160" height="46" rx="8" class="bx"/><text x="130" y="60" text-anchor="middle" class="tb">Client domain</text><text x="130" y="77" text-anchor="middle" class="ts">invoice.submit()</text>
+<rect x="50" y="150" width="160" height="46" rx="8" class="bt"/><text x="130" y="170" text-anchor="middle" class="tb">Network proxy A</text><text x="130" y="187" text-anchor="middle" class="ts">has a door entry</text>
+<rect x="50" y="262" width="160" height="40" rx="8" class="bx"/><text x="130" y="287" text-anchor="middle">Nucleus A (doors)</text>
+<rect x="260" y="38" width="160" height="36" rx="8" class="bx"/><text x="340" y="61" text-anchor="middle" class="tb">Invoice object</text>
+<rect x="260" y="104" width="160" height="36" rx="8" class="bp2"/><text x="340" y="127" text-anchor="middle">Front object (policy)</text>
+<rect x="260" y="150" width="160" height="46" rx="8" class="bt"/><text x="340" y="170" text-anchor="middle" class="tb">Network proxy B</text><text x="340" y="187" text-anchor="middle" class="ts">makes a door call</text>
+<rect x="260" y="262" width="160" height="40" rx="8" class="bx"/><text x="340" y="287" text-anchor="middle">Nucleus B</text>
+<path d="M50 63 L22 63 L22 282 L48 282" class="lt ar"/><circle cx="36" cy="120" r="8.5" class="bt"/><text x="36" y="124" text-anchor="middle" class="ts" style="font-weight:600;fill:var(--ink)">1</text>
+<path d="M170 262 L170 198" class="lt ar"/><circle cx="186" cy="230" r="8.5" class="bt"/><text x="186" y="234" text-anchor="middle" class="ts" style="font-weight:600;fill:var(--ink)">2</text>
+<path d="M210 173 L258 173" class="lt ar"/><text x="235" y="165" text-anchor="middle" class="ts">LAN</text><circle cx="235" cy="191" r="8.5" class="bt"/><text x="235" y="195" text-anchor="middle" class="ts" style="font-weight:600;fill:var(--ink)">3</text>
+<path d="M320 196 L320 260" class="lt ar"/><circle cx="336" cy="228" r="8.5" class="bt"/><text x="336" y="232" text-anchor="middle" class="ts" style="font-weight:600;fill:var(--ink)">4</text>
+<path d="M420 282 L448 282 L448 122 L422 122" class="lt ar"/><circle cx="434" cy="210" r="8.5" class="bt"/><text x="434" y="214" text-anchor="middle" class="ts" style="font-weight:600;fill:var(--ink)">5</text>
+<path d="M340 104 L340 76" class="lt ar"/>
 </svg></div>
-<div class="cap"></div>
-<ol class="caps"><li>The client invokes a method on what looks like a local object.</li><li>Its door call goes through nucleus A, which delivers it to the door of network proxy A.</li><li>Proxy A forwards the invocation to proxy B on the other node.</li><li>Proxy B makes an ordinary door call through nucleus B toward the server.</li><li>The front object checks this client's privileges, then the underlying object runs. Neither side knew the other was remote.</li></ol>
-<div class="ctl"><button class="btn" data-a="prev">Back</button><button class="btn pr" data-a="next">Next</button><button class="btn" data-a="play">Play</button><span class="ct"></span></div>
+<figcaption><ol style="margin:6px 0 0;padding-left:22px">
+<li>The client invokes a method on what looks like a local object.</li>
+<li>Its door call goes through nucleus A to the door of network proxy A.</li>
+<li>Proxy A forwards the invocation to proxy B on the other node.</li>
+<li>Proxy B makes an ordinary door call through nucleus B toward the server.</li>
+<li>The front object checks this client's privileges, then the invoice object runs. Neither side knew the other was remote.</li>
+</ol></figcaption>
 </figure>
 </div>
 <div class="two">
@@ -1659,11 +1699,11 @@ else: while sense != local_sense: spin</pre>
 <text x="40" y="76" class="ts">input splits (M)</text><text x="210" y="76" class="ts">map workers</text><text x="360" y="76" class="ts">local disk: R files each</text><text x="540" y="76" class="ts">reducers (R)</text>
 <g data-s="0"><rect x="30" y="90" width="90" height="34" rx="6" class="bx"/><text x="75" y="112" text-anchor="middle" class="ts">split 1</text><rect x="30" y="140" width="90" height="34" rx="6" class="bx"/><text x="75" y="162" text-anchor="middle" class="ts">split 2</text><rect x="30" y="190" width="90" height="34" rx="6" class="bx"/><text x="75" y="212" text-anchor="middle" class="ts">split 3</text></g>
 <g data-s="1"><rect x="190" y="90" width="100" height="34" rx="6" class="bt" data-h="1,2"/><text x="240" y="112" text-anchor="middle">map()</text><rect x="190" y="140" width="100" height="34" rx="6" class="bt" data-h="1,2"/><text x="240" y="162" text-anchor="middle">map()</text><rect x="190" y="190" width="100" height="34" rx="6" class="bt" data-h="1,2"/><text x="240" y="212" text-anchor="middle">map()</text>
-<path d="M120 107 L188 107 M120 157 L188 157 M120 207 L188 207" class="ln ar"/></g>
+<path d="M120 107 L188 107" class="ln ar"/><path d="M120 157 L188 157" class="ln ar"/><path d="M120 207 L188 207" class="ln ar"/></g>
 <g data-s="2"><rect x="350" y="90" width="44" height="34" rx="5" class="bp2"/><rect x="400" y="90" width="44" height="34" rx="5" class="bp3"/><rect x="350" y="140" width="44" height="34" rx="5" class="bp2"/><rect x="400" y="140" width="44" height="34" rx="5" class="bp3"/><rect x="350" y="190" width="44" height="34" rx="5" class="bp2"/><rect x="400" y="190" width="44" height="34" rx="5" class="bp3"/>
-<path d="M290 107 L348 107 M290 157 L348 157 M290 207 L348 207" class="ln ar"/></g>
+<path d="M290 107 L348 107" class="ln ar"/><path d="M290 157 L348 157" class="ln ar"/><path d="M290 207 L348 207" class="ln ar"/></g>
 <g data-s="4"><rect x="540" y="110" width="110" height="34" rx="6" class="bp2" data-h="4,5"/><text x="595" y="132" text-anchor="middle">reduce()</text><rect x="540" y="170" width="110" height="34" rx="6" class="bp3" data-h="4,5"/><text x="595" y="192" text-anchor="middle">reduce()</text>
-<path d="M394 107 L538 124 M394 157 L538 128 M394 207 L538 132" class="ln ar dash"/><path d="M444 107 L538 184 M444 157 L538 187 M444 207 L538 190" class="ln ar dash"/></g>
+<path d="M394 107 L538 124" class="ln ar dash"/><path d="M394 157 L538 128" class="ln ar dash"/><path d="M394 207 L538 132" class="ln ar dash"/><path d="M444 107 L538 184" class="ln ar dash"/><path d="M444 157 L538 187" class="ln ar dash"/><path d="M444 207 L538 190" class="ln ar dash"/></g>
 <text x="491" y="250" text-anchor="middle" class="ts" data-s="4">remote read (RPC) of each reducer's partition</text>
 <text x="595" y="230" text-anchor="middle" class="tt" data-s="5">sort → reduce → file</text>
 <text x="340" y="282" text-anchor="middle" class="tt" data-s="6">master renames outputs; user program wakes up</text>
