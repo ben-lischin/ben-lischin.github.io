@@ -1651,6 +1651,11 @@ $$('figure.st').forEach(fig=>{
     timer=setInterval(()=>{ if(i<n-1){i++;render()} if(i===n-1) stop() }, reduce?3200:2600);
   };
   render();
+  /* keep the caption box as tall as the longest step, so Back/Next never move */
+  const fit=()=>{ if(!cap||!cap.offsetWidth) return; cap.style.minHeight=''; let h=0;
+    caps.forEach(li=>{ cap.innerHTML=li.innerHTML; h=Math.max(h,cap.getBoundingClientRect().height) });
+    cap.style.minHeight=Math.ceil(h)+'px'; cap.innerHTML=caps[i]?caps[i].innerHTML:'' };
+  if(cap){ let w=-1; new ResizeObserver(()=>{ if(cap.offsetWidth!==w){ w=cap.offsetWidth; fit() } }).observe(cap); document.fonts&&document.fonts.ready.then(fit) }
 });
 
 /* ---------- variant figures ---------- */
@@ -1719,12 +1724,11 @@ const LINKS=[
  ['stream','Count-Min','bio','reads & k-mers','counting k-mer frequencies to drop sequencing errors'],
 ];
 const IDEAS=[
- ['Randomness buys guarantees','A random choice of hash function turns worst-case inputs into rare events, so bounds hold in expectation or with high probability.',[['hash-families','Hash families'],['balls-bins','Balls & bins'],['cuckoo','Cuckoo'],['consistent','Consistent hashing'],['random-trees','Random trees'],['aspen','C-tree heads'],['lsh','LSH']]],
+ ['Randomness buys guarantees (WHP)','A random choice of hash function turns worst-case inputs into rare events. Bounds then hold in expectation or with high probability: the fullest bucket, chain or machine stays within a log factor of the average.',[['hash-families','Hash families'],['balls-bins','Balls & bins'],['two-choice','Two choices'],['cuckoo','Cuckoo'],['consistent','Consistent hashing'],['random-trees','Random trees'],['lsh','LSH'],['sketches','Count-Min confidence']]],
  ['Trade exactness for space','Allow a small, bounded error (ε false positives, ±ε counts, (1+ε) distance) and the structure shrinks from words per item to bits per item, or to sublinear space.',[['exact-approx','Exact vs approximate'],['bloom','Bloom'],['quotient','Quotient filter'],['sketches','Count-Min'],['cardinality','HyperLogLog'],['nn-search','ε-NN']]],
  ['Small summary + local detail','Keep a coarse summary that says where to look, then do the exact work in one small piece: summary bits over clusters, chunk ranks over sub-chunks, a RAM filter over a disk table.',[['veb','vEB summary'],['yfast','Y-fast'],['rank-select','Rank chunks'],['fm-index','FM checkpoints'],['quotient','Quotient / remainder'],['adaptive','RAM + disk']]],
  ['The memory hierarchy decides','At scale the cost model is cache lines and I/Os, not comparisons: contiguous layouts win even when their big-O is the same or worse.',[['io-model','I/O model'],['mem-hier','Memory hierarchy'],['btree','B-trees'],['collisions','Probing'],['graph-rep','CSR'],['stream-graphs','Stinger'],['terrace','PMA']]],
  ['Close to the information-theoretic bound','n items need log n bits each to tell apart; the goal is to get within a lower-order term of that bound and still answer queries fast.',[['succinct','Implicit · succinct · compact'],['levelorder','2n + 1 bits'],['rank-select','o(n) rank'],['bwt','BWT'],['bloom','1.44 log(1/ε)']]],
- ['With high probability','Balls-and-bins style bounds: the fullest bucket, chain, chunk or machine stays within a log factor of the average, with probability 1 − 1/poly(n).',[['balls-bins','log n / log log n'],['two-choice','log log n'],['consistent','O(log n / n) arc'],['random-trees','Random trees'],['aspen','C-tree chunks'],['sketches','Count-Min confidence']]],
  ['Static structures get smaller','If every key is known up front, there is nothing to leave room for: succinct trees, perfect hashing, the FM index, CSR and SuRF are all built once and read many times.',[['succinct','Succinct'],['perfect','Perfect hashing'],['fm-index','FM index'],['graph-rep','CSR'],['range-filters','SuRF']]],
  ['Laziness and amortization','Defer work until it is forced, then pay for it rarely: lazy vEB minimums and allocation, Y-fast splits, PMA rebalancing, tombstones instead of deletes.',[['veb-ops','Lazy vEB'],['yfast','Y-fast splits'],['terrace','PMA'],['cuckoo','Cuckoo rehash'],['adaptive','Tombstones']]],
 ];

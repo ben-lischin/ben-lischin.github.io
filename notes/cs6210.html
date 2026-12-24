@@ -120,8 +120,7 @@ mark{background:var(--tealbg);color:var(--ink);border-radius:3px;padding:0 .1em}
 <div class="wrap">
 <section class="tl ov-hide" id="threads" aria-label="Themes">
   <div class="tlg">
-    <div class="tlc"><h4>Border crossings cost</h4><p>Switching protection domains or address spaces is the recurring tax. Monolithic kernels minimize it, microkernels pay it, SPIN and exokernel dodge it, L3 shrinks it, LRPC and RPC trim it.</p><div class="chips"><a class="chip" href="#os-structure">OS structure</a><a class="chip" href="#l3">L3</a><a class="chip" href="#lrpc">LRPC</a><a class="chip" href="#rpc-latency">RPC latency</a></div></div>
-    <div class="tlc"><h4>Implicit costs beat explicit ones</h4><p>The switch instruction is cheap; cold caches and TLBs afterward are what hurt. Hence cache affinity, warm server domains and processor-specific kernels.</p><div class="chips"><a class="chip" href="#l3">L3</a><a class="chip" href="#scheduling">Scheduling</a><a class="chip" href="#lrpc">LRPC on SMP</a></div></div>
+    <div class="tlc"><h4>Border crossings cost</h4><p>Switching protection domains or address spaces is the recurring tax. Monolithic kernels minimize it, microkernels pay it, SPIN and exokernel dodge it, L3 shrinks it, LRPC and RPC trim it. The switch itself is cheap; cold caches and TLBs afterward are the real cost, hence cache affinity, warm server domains and processor-specific kernels.</p><div class="chips"><a class="chip" href="#os-structure">OS structure</a><a class="chip" href="#l3">L3</a><a class="chip" href="#lrpc">LRPC</a><a class="chip" href="#rpc-latency">RPC latency</a><a class="chip" href="#scheduling">Scheduling</a></div></div>
     <div class="tlc"><h4>Pay once, then run at hardware speed</h4><p>Do the expensive checking at setup so the common case is fast: secure bindings, SPIN resolve, LRPC binding, shadow page tables, AFS session keys.</p><div class="chips"><a class="chip" href="#exokernel">Exokernel</a><a class="chip" href="#spin">SPIN</a><a class="chip" href="#mem-virt">Shadow PT</a><a class="chip" href="#afs">AFS</a></div></div>
     <div class="tlc"><h4>Mechanism in, policy out</h4><p>Keep the privileged core tiny and let replaceable code make decisions. Microkernels, exokernel library OSes, Quicksilver's recovery mechanisms all follow it.</p><div class="chips"><a class="chip" href="#os-structure">Microkernel</a><a class="chip" href="#exokernel">Exokernel</a><a class="chip" href="#quicksilver">Quicksilver</a></div></div>
     <div class="tlc"><h4>Don't share what you don't have to</h4><p>Shared hot spots kill scaling. Give each waiter its own spin spot, replicate kernel data, partition directories, spread metadata.</p><div class="chips"><a class="chip" href="#locks">Queue locks</a><a class="chip" href="#barriers">Barriers</a><a class="chip" href="#mp-os">Tornado</a><a class="chip" href="#gms">GMS</a><a class="chip" href="#cdn">Coral</a></div></div>
@@ -784,11 +783,11 @@ svg.d .dotm{fill:var(--mut)}
 <rect x="20" y="20" width="120" height="44" rx="6" class="bx"/><text x="80" y="47" text-anchor="middle" class="tb">CPU 1</text>
 <rect x="175" y="20" width="120" height="44" rx="6" class="bx"/><text x="235" y="47" text-anchor="middle" class="tb">CPU 2</text>
 <rect x="330" y="20" width="120" height="44" rx="6" class="bx"/><text x="390" y="47" text-anchor="middle" class="tb">CPU 3</text>
-<rect x="20" y="76" width="120" height="34" rx="6" class="bt"/><text x="80" y="98" text-anchor="middle" class="mono">x = 7 (wrote)</text>
+<rect x="20" y="76" width="120" height="34" rx="6" class="bt"/><text x="80" y="98" text-anchor="middle" class="mono" data-v="w">x = 7 (wrote)</text>
 <g data-only="inv"><rect x="175" y="76" width="120" height="34" rx="6" class="bw"/><text x="235" y="98" text-anchor="middle" class="mono">x invalid</text><rect x="330" y="76" width="120" height="34" rx="6" class="bw"/><text x="390" y="98" text-anchor="middle" class="mono">x invalid</text></g>
 <g data-only="upd"><rect x="175" y="76" width="120" height="34" rx="6" class="bt"/><text x="235" y="98" text-anchor="middle" class="mono">x = 7</text><rect x="330" y="76" width="120" height="34" rx="6" class="bt"/><text x="390" y="98" text-anchor="middle" class="mono">x = 7</text></g>
 <line x1="20" y1="150" x2="450" y2="150" class="ln" style="stroke-width:3"/><text x="450" y="166" text-anchor="end" class="ts">system bus</text>
-<path d="M80 110 L80 148" class="lt ar"/><path d="M235 150 L235 112" class="lt ar"/><path d="M390 150 L390 112" class="lt ar"/>
+<g class="still"><path d="M80 110 L80 148" class="lt ar"/><path d="M235 150 L235 112" class="lt ar"/><path d="M390 150 L390 112" class="lt ar"/></g><path d="M80 110 L80 150 M235 150 L235 110 M390 150 L390 110" class="ln" style="opacity:.35"/><g class="anim" data-anim="coh"></g><text x="20" y="204" class="ts" data-cnt="1"></text>
 <text x="235" y="172" text-anchor="middle" class="tt" data-only="inv">broadcast invalidate(x)</text>
 <text x="235" y="172" text-anchor="middle" class="tt" data-only="upd">broadcast update(x, 7)</text>
 <rect x="150" y="184" width="170" height="30" rx="6" class="bx"/><text x="235" y="204" text-anchor="middle" class="mono">memory: x</text>
@@ -801,11 +800,11 @@ svg.d .dotm{fill:var(--mut)}
 <div class="ctl" role="group" aria-label="Data layout"><button class="btn" data-pick="same" aria-pressed="true">Same cache line</button><button class="btn" data-pick="pad" aria-pressed="false">Padded</button></div>
 <div class="fs" style="margin-top:12px"><svg class="d" viewBox="0 0 680 210" role="img" aria-label="False sharing: two CPUs write different variables on one cache line, and the padded fix">
 <g data-only="same"><rect x="20" y="20" width="290" height="96" rx="10" class="bx"/><text x="36" y="44" class="tb">CPU 0's cache</text><text x="294" y="44" text-anchor="end" class="ts">writes only a</text><rect x="370" y="20" width="290" height="96" rx="10" class="bx"/><text x="386" y="44" class="tb">CPU 1's cache</text><text x="644" y="44" text-anchor="end" class="ts">writes only b</text><rect x="36" y="60" width="126" height="36" rx="6" class="bt"/><text x="99" y="83" text-anchor="middle" class="mono">a</text><rect x="168" y="60" width="126" height="36" rx="6" class="bx"/><text x="231" y="83" text-anchor="middle" class="mono">b</text><rect x="386" y="60" width="126" height="36" rx="6" class="bx"/><text x="449" y="83" text-anchor="middle" class="mono">a</text><rect x="518" y="60" width="126" height="36" rx="6" class="bt"/><text x="581" y="83" text-anchor="middle" class="mono">b</text><rect x="32" y="56" width="266" height="44" rx="8" class="bw" style="fill:none"/><rect x="382" y="56" width="266" height="44" rx="8" class="bw" style="fill:none"/>
-<line x1="20" y1="168" x2="660" y2="168" class="ln" style="stroke-width:3"/><path d="M150 118 L150 168 L530 168 L530 120" class="lw" style="stroke-width:3;marker-start:url(#mw);marker-end:url(#mw)"/><text x="340" y="158" text-anchor="middle" class="tw">coherence traffic: invalidate ⇄ refetch on every write</text><text x="660" y="186" text-anchor="end" class="ts">bus</text>
+<line x1="20" y1="168" x2="660" y2="168" class="ln" style="stroke-width:3"/><path d="M150 118 L150 168 L530 168 L530 120" class="lw still" style="stroke-width:3;marker-start:url(#mw);marker-end:url(#mw)"/><path d="M150 116 L150 168 M530 168 L530 116" class="ln" style="opacity:.35"/><g class="anim" data-anim="fs-same"></g><text x="340" y="158" text-anchor="middle" class="tw">coherence traffic: invalidate ⇄ refetch on every write</text><text x="660" y="186" text-anchor="end" class="ts">bus</text>
 <text x="20" y="200" class="ts">one cache line holds both a and b, so it ping-pongs as if they were shared</text></g>
 <g data-only="pad"><rect x="20" y="20" width="290" height="96" rx="10" class="bx"/><text x="36" y="44" class="tb">CPU 0's cache</text><text x="294" y="44" text-anchor="end" class="ts">writes only a</text><rect x="370" y="20" width="290" height="96" rx="10" class="bx"/><text x="386" y="44" class="tb">CPU 1's cache</text><text x="644" y="44" text-anchor="end" class="ts">writes only b</text><rect x="36" y="60" width="126" height="36" rx="6" class="bt"/><text x="99" y="83" text-anchor="middle" class="mono">a</text><rect x="168" y="60" width="126" height="36" rx="6" class="bx" style="fill:none;stroke-dasharray:4 4"/><text x="231" y="83" text-anchor="middle" class="ts">padding</text><rect x="386" y="60" width="126" height="36" rx="6" class="bt"/><text x="449" y="83" text-anchor="middle" class="mono">b</text><rect x="518" y="60" width="126" height="36" rx="6" class="bx" style="fill:none;stroke-dasharray:4 4"/><text x="581" y="83" text-anchor="middle" class="ts">padding</text>
 <line x1="20" y1="168" x2="660" y2="168" class="ln" style="stroke-width:3"/><text x="660" y="186" text-anchor="end" class="ts">bus</text>
-<text x="340" y="158" text-anchor="middle" class="tt">a and b on separate cache lines: no coherence traffic</text></g>
+<text x="340" y="158" text-anchor="middle" class="tt">a and b on separate cache lines: no coherence traffic</text><g class="anim" data-anim="fs-pad"></g></g>
 </svg></div>
 <figcaption>Two threads, no programmatic sharing: CPU 0 only uses <code>a</code>, CPU 1 only uses <code>b</code>. Coherence works on whole lines, so each write invalidates the other CPU's copy even though its variable didn't change. Larger cache blocks make this more likely. Fix: pad or align the data so each variable gets its own line.</figcaption>
 </figure>
@@ -2133,6 +2132,11 @@ $$('figure.st').forEach(fig=>{
     timer=setInterval(()=>{ if(i<n-1){i++;render()} if(i===n-1) stop() }, reduce?3200:2600);
   };
   render();
+  /* keep the caption box as tall as the longest step, so Back/Next never move */
+  const fit=()=>{ if(!cap||!cap.offsetWidth) return; cap.style.minHeight=''; let h=0;
+    caps.forEach(li=>{ cap.innerHTML=li.innerHTML; h=Math.max(h,cap.getBoundingClientRect().height) });
+    cap.style.minHeight=Math.ceil(h)+'px'; cap.innerHTML=caps[i]?caps[i].innerHTML:'' };
+  if(cap){ let w=-1; new ResizeObserver(()=>{ if(cap.offsetWidth!==w){ w=cap.offsetWidth; fit() } }).observe(cap); document.fonts&&document.fonts.ready.then(fit) }
 });
 
 /* ---------- variant figures ---------- */
@@ -2546,6 +2550,66 @@ function setup(v){
 $$('[data-pick]',fig).forEach(b=>b.addEventListener('click',()=>setup(b.dataset.pick)));
 new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(fig);
 setup('mono');
+}
+
+
+/* ---------- coherence animations: write-invalidate vs write-update, false sharing ---------- */
+{ const NS='http://www.w3.org/2000/svg', RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const mk=(n,a,par)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(par)par.append(e);return e};
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const run=(fig,step)=>{ if(RM) return; fig.querySelectorAll('.still').forEach(g=>g.style.display='none');
+    let on=false,last=0; const loop=ts=>{ if(!on) return; const dt=Math.min(50,ts-(last||ts)); last=ts; step(dt); requestAnimationFrame(loop) };
+    new IntersectionObserver(es=>es.forEach(e=>{ const was=on; on=e.isIntersecting; if(on&&!was){ last=0; requestAnimationFrame(loop) } })).observe(fig) };
+  /* a dot following a polyline */
+  const movers=()=>{ const L=[]; return { add(el,pts,dur,done){ const seg=[];let tot=0; for(let i=1;i<pts.length;i++){const d=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(d);tot+=d} L.push({el,pts,seg,tot,dur,t:0,done}) },
+    tick(dt){ for(let i=L.length-1;i>=0;i--){ const m=L[i]; m.t+=dt; let d=ease(Math.min(1,m.t/m.dur))*m.tot, k=0; while(k<m.seg.length-1&&d>m.seg[k]){d-=m.seg[k];k++}
+      const a=m.pts[k],b=m.pts[k+1],f=m.seg[k]?Math.min(1,d/m.seg[k]):1, x=a[0]+(b[0]-a[0])*f, y=a[1]+(b[1]-a[1])*f;
+      if(m.el.tagName==='rect'){m.el.setAttribute('x',x-7);m.el.setAttribute('y',y-5)}else{m.el.setAttribute('cx',x);m.el.setAttribute('cy',y)}
+      if(m.t>=m.dur){ L.splice(i,1); m.el.remove(); m.done&&m.done() } } } } };
+  const flash=(el,ms=500)=>{ if(!el) return; el.style.transition='none'; el.style.strokeWidth='3.5'; requestAnimationFrame(()=>{ el.style.transition=`stroke-width ${ms}ms`; el.style.strokeWidth='' }) };
+
+  const coh=document.querySelector('[data-anim="coh"]');
+  if(coh){ const fig=coh.closest('figure'), M=movers(), cnt=fig.querySelector('[data-cnt]'), w=fig.querySelector('[data-v="w"]');
+    const G={inv:fig.querySelector('g[data-only="inv"]'),upd:fig.querySelector('g[data-only="upd"]')};
+    const O={}; for(const k in G){ O[k]={r:[...G[k].querySelectorAll('rect')],t:[...G[k].querySelectorAll('text')]} }
+    const PATHS=[[[80,110],[80,150],[235,150],[235,112]],[[80,110],[80,150],[390,150],[390,112]]];
+    const mode=()=>fig.querySelector('[data-pick][aria-pressed="true"]').dataset.pick;
+    let t=0, step=0, x=6, msgs=0, cur='';
+    const reset=()=>{ x=6; msgs=0; step=0; t=0; w.textContent='x = 6';
+      for(const k in O){ O[k].r.forEach(r=>r.setAttribute('class','bt')); O[k].t.forEach(e=>e.textContent='x = 6') } };
+    reset();
+    run(fig,dt=>{ M.tick(dt); const m=mode(); if(m!==cur){ cur=m; reset() }
+      t+=dt; cnt.textContent=`bus messages: ${msgs}`;
+      if(step<3&&t>=900+step*1500){ step++; x++; w.textContent=`x = ${x} (wrote)`; flash(w.previousElementSibling);
+        const send=m==='upd'||step===1, val=x;
+        if(send){ msgs++; PATHS.forEach((p,i)=>M.add(mk('circle',{r:5,class:'dot'},coh),p,800,()=>{ const r=O[m].r[i], tx=O[m].t[i];
+          if(m==='inv'){ r.setAttribute('class','bw'); tx.textContent='x invalid' } else { tx.textContent=`x = ${val}`; flash(r) } })) } }
+      if(step===3&&t>=900+3*1500+1600) reset();
+    }) }
+
+  const fs=document.querySelector('[data-anim="fs-same"]'), fp=document.querySelector('[data-anim="fs-pad"]');
+  if(fs&&fp){ const fig=fs.closest('figure'), M=movers();
+    const gS=fig.querySelector('g[data-only="same"]'), gP=fig.querySelector('g[data-only="pad"]');
+    const C=[...gS.querySelectorAll('rect.bt')], CP=[...gP.querySelectorAll('rect.bt')];
+    const lbl=[...gS.querySelectorAll('text.tw')].find(t=>t.textContent.startsWith('coherence')); lbl.classList.add('still');
+    const say=mk('text',{x:340,y:158,'text-anchor':'middle',class:'tw'},gS);
+    const cntS=mk('text',{x:20,y:186,class:'ts'},gS), cntP=mk('text',{x:20,y:186,class:'ts'},gP);
+    const inv=[mk('g',{},gS),mk('g',{},gS)];
+    [[32,56],[382,56]].forEach(([x,y],i)=>{ mk('rect',{x,y,width:266,height:44,rx:8,style:'fill:var(--bg2);opacity:.85'},inv[i]); mk('text',{x:x+133,y:y+27,'text-anchor':'middle',class:'tw'},inv[i]) });
+    const setInv=(i,v,txt)=>{ inv[i].style.display=v?'':'none'; if(txt) inv[i].querySelector('text').textContent=txt };
+    const P=[[150,116],[150,168],[530,168],[530,116]], R=[...P].reverse(), V=['a','b'];
+    let who=1, msgs=0, ph=0, t=0, tp=0, wp=0, mp=0, wait=0;
+    setInv(0,false); setInv(1,true,'invalid');
+    const next=()=>{ ph++; t=0 };
+    run(fig,dt=>{ M.tick(dt); cntS.textContent=`bus messages: ${msgs}`; cntP.textContent=`bus messages: 0 · writes: ${mp}`;
+      const me=who, other=1-who; t+=dt;
+      if(ph===0&&t>900){ say.textContent=`CPU ${me} wants to write ${V[me]}, but its copy of the line is invalid`; setInv(me,true,`wants to write ${V[me]}: copy invalid`); next() }
+      else if(ph===1&&t>1600){ say.textContent=`CPU ${me} asks for the line on the bus`; ph=9; M.add(mk('circle',{r:6,class:'dotw'},fs),me?R:P,1500,()=>{ msgs++; ph=2; t=0 }) }
+      else if(ph===2){ if(!t||t===dt){ say.textContent=`CPU ${other}'s copy is invalidated, though it only uses ${V[other]}`; setInv(other,true,'invalid') } if(t>1300){ ph=9; say.textContent='the whole line moves over the bus';
+          M.add(mk('rect',{width:16,height:12,rx:2,class:'bt'},fs),me?P:R,1500,()=>{ msgs++; ph=3; t=0 }) } }
+      else if(ph===3){ if(t===dt||!wait){ wait=1; setInv(me,false); flash(C[me],900); say.textContent=`CPU ${me} writes ${V[me]}. Next, CPU ${other} needs the line back`; } if(t>2200){ wait=0; who=other; ph=0; t=0 } }
+      tp+=dt; if(tp>=1200){ tp=0; flash(CP[wp],700); wp=1-wp; mp++ }
+    }) }
 }
 
 /* ---------- main page tabs ---------- */
