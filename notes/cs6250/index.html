@@ -2582,8 +2582,25 @@ const topics=$$('section.topic'), toc=$('#toc');
 let html='';
 COLS.forEach(c=>{html+=`<a class="tp" href="#part-${c.p}" data-tp="${c.p}" style="--c:var(--p${c.p})">${c.h}</a>`;c.g.forEach(([m,ids])=>{html+=`<div class="tm" data-tm="${m}">${m}</div>`+ids.map(id=>`<a href="#${id}" data-t="${id}" style="--c:var(--p${c.p})">${LBL[id]}</a>`).join('')})});
 toc.innerHTML=html;
-const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){$$('a.cur',toc).forEach(a=>a.classList.remove('cur'));const a=$(`a[data-t="${e.target.id}"]`,toc);if(a){a.classList.add('cur');const y=a.offsetTop-toc.clientHeight/3;if(Math.abs(toc.scrollTop-y)>toc.clientHeight/3)toc.scrollTo({top:y,behavior:reduce?'auto':'smooth'})}}})},{rootMargin:'-20% 0px -70% 0px'});
-topics.forEach(t=>io.observe(t));
+/* current topic = the last one whose top has passed a reading line 25% down the screen; a clicked
+   TOC link stays current until the reader scrolls by hand, so the highlight always matches the click */
+let curId=null, pin=null;
+const setCur=id=>{ if(id===curId) return; curId=id; $$('a.cur',toc).forEach(a=>a.classList.remove('cur'));
+  const a=id&&$(`a[data-t="${id}"]`,toc); if(a){ a.classList.add('cur'); const y=a.offsetTop-toc.clientHeight/3; if(Math.abs(toc.scrollTop-y)>toc.clientHeight/3) toc.scrollTo({top:y,behavior:reduce?'auto':'smooth'}) } };
+const spy=()=>{ const nv=document.getElementById('nv'); if(nv&&nv.hidden) return;
+  if(pin){ setCur(pin); return }
+  const L=innerHeight*.25, vis=topics.filter(t=>!t.hidden); let best=vis[0]||null;
+  for(const t of vis){ if(t.getBoundingClientRect().top<=L) best=t; else break }
+  if(innerHeight+scrollY>=document.documentElement.scrollHeight-2){ const inView=vis.filter(t=>t.getBoundingClientRect().top<innerHeight*.6); if(inView.length) best=inView[inView.length-1] }
+  if(best) setCur(best.id) };
+let spyQ=0; addEventListener('scroll',()=>{ if(!spyQ){ spyQ=1; requestAnimationFrame(()=>{ spyQ=0; spy() }) } },{passive:true});
+addEventListener('resize',spy);
+toc.addEventListener('click',e=>{ const a=e.target.closest('a[data-t]'); if(a){ pin=a.dataset.t; setCur(pin) } });
+const unpin=()=>{ if(pin){ pin=null; requestAnimationFrame(spy) } };
+['wheel','touchstart','mousedown'].forEach(ev=>addEventListener(ev,e=>{ if(!(e.target.closest&&e.target.closest('#toc'))) unpin() },{passive:true}));
+addEventListener('keydown',e=>{ if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key)&&!(e.target.closest&&e.target.closest('input'))) unpin() });
+document.addEventListener('click',e=>{ if(e.target.closest&&e.target.closest('a[href^="#"]')&&!e.target.closest('#toc a[data-t]')) unpin() },true);
+requestAnimationFrame(spy);
 
 /* ---------- search + part filter ---------- */
 const q=$('#q'), qc=$('#qc'), empty=$('#empty');
